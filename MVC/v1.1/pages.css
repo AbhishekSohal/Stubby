@@ -1,0 +1,275 @@
+
+/* ============================================
+   Global styling
+   ============================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #18212e;
+    color: #ffffff;
+}
+
+h1 {
+    margin: 0 0 10px;
+}
+
+header {
+    margin-bottom: 24px;
+}
+
+#summary {
+    color: #b9c2cf;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ============================================
+   Popup layout
+   ============================================ */
+
+.popup {
+    width: 350px;
+    padding: 18px;
+}
+
+.popup h1 {
+    font-size: 22px;
+}
+
+.popup header {
+    margin-bottom: 16px;
+}
+
+.popup #watchlist {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+
+/* ============================================
+   Dashboard layout
+   ============================================ */
+
+.dashboard {
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.dashboard-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.dashboard h1 {
+    font-size: 32px;
+}
+
+
+/* ============================================
+   Statistics
+   ============================================ */
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    padding: 20px;
+    background: #253244;
+    border: 1px solid #39485c;
+    border-radius: 12px;
+}
+
+.stat-card span {
+    display: block;
+    color: #b9c2cf;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.stat-card strong {
+    font-size: 30px;
+    color: #80d9b6;
+}
+
+
+/* ============================================
+   Media cards
+   ============================================ */
+
+.media-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: #253244;
+    border: 1px solid #39485c;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 12px;
+}
+
+.media-info {
+    flex: 1;
+    min-width: 140px;
+    overflow-wrap: anywhere;
+}
+
+.media-info h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0 0 7px;
+}
+
+.media-info p {
+    color: #c5ceda;
+    font-size: 13px;
+    margin: 0 0 10px;
+}
+
+.popup .media-card {
+    padding: 12px;
+}
+
+.popup .media-info h2 {
+    font-size: 16px;
+}
+
+
+/* ============================================
+   Status labels
+   ============================================ */
+
+.status {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.plan_to_watch {
+    background: #203d63;
+    color: #9ec5ff;
+}
+
+.watching {
+    background: #594521;
+    color: #ffda86;
+}
+
+.watched {
+    background: #174739;
+    color: #79dfb9;
+}
+
+
+/* ============================================
+   Buttons and controls
+   ============================================ */
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button,
+select {
+    font: inherit;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.primary-button {
+    width: 100%;
+    margin-top: 16px;
+    background: #80d9b6;
+    color: #15251f;
+    font-weight: bold;
+}
+
+.remove-button {
+    background: transparent;
+    color: #ffb4b4;
+    border: 1px solid #a96767;
+}
+
+select {
+    background: #344152;
+    color: #ffffff;
+    border: 1px solid #526175;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button:disabled,
+select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+select:focus-visible {
+    outline: 2px solid #80d9b6;
+    outline-offset: 3px;
+}
+
+
+/* ============================================
+   Empty state and messages
+   ============================================ */
+
+.empty {
+    color: #b9c2cf;
+    padding: 24px 10px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+#message {
+    color: #ffb4b4;
+    font-size: 13px;
+}
+
+#message:empty {
+    display: none;
+}
+
+
+/* ============================================
+   Responsive layout
+   ============================================ */
+
+@media (max-width: 700px) {
+
+    .statistics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard {
+        padding: 20px 12px;
+    }
+
+    .dashboard .actions {
+        width: 100%;
+    }
+}

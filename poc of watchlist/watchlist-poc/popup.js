@@ -1,0 +1,1 @@
+console.log("This is a popup script for the Hello Extensions Chrome extension.");
