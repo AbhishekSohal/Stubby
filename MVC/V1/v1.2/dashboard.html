@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Watchlist Dashboard</title>
+
+    <link rel="stylesheet" href="pages.css">
+
+    <script src="domain/media.js" defer></script>
+    <script src="storage.js" defer></script>
+    <script src="pages.js" defer></script>
+</head>
+
+<body data-page="dashboard" class="dashboard">
+
+    <div class="dashboard-container">
+
+        <header>
+            <h1>My Watchlist</h1>
+            <p id="summary">Loading...</p>
+        </header>
+
+        <section class="statistics">
+
+            <div class="stat-card">
+                <span>Total Titles</span>
+                <strong id="total-count">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>To Watch</span>
+                <strong id="pending-count">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Watching</span>
+                <strong id="watching-count">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Watched</span>
+                <strong id="watched-count">0</strong>
+            </div>
+
+        </section>
+
+        <p id="message" role="status"></p>
+
+        <main id="watchlist"></main>
+
+    </div>
+
+</body>
+
+</html>
