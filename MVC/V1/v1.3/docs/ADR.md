@@ -1,0 +1,266 @@
+# Watchlist · Architecture Decision Records
+
+**Baseline 1.0 · 21 December 2026 · Current work V1.3 · Owner Abhishek Sohal**
+
+[Requirements](SRS.md) · [Traceability and tests](RTM.md) · [Architecture decisions](ADR.md)
+
+## Reading the register
+
+This is one register containing 12 decisions. **Accepted** records a design direction, not a claim that every test passed. **Proposed** requires review at its named stage. **Deferred** reserves the question for a future version. Where status is mixed, the unresolved part is explicit. All entries were consolidated on 2026-12-21.
+
+## V1.2 integration
+
+The Google manifest, popup and dashboard now load domain/media.js before storage.js. WatchlistMedia creates plain objects and validates status changes without browser dependencies. Reads project a versioned copy of a legacy record without rewriting it. An actual status edit persists the new shape. Future or malformed rows are skipped with a count warning in the console and protected from normal edits. Concurrent writes remain a V1.3 concern.
+
+## V1.1 implementation boundary
+
+Keep the current project root. Only the Google split and manifest wiring belong in this refactor.
+
+```text
+watchlist-poc/
+├── manifest.json
+├── storage.js
+├── content.js
+├── google/
+│   ├── media-detector.js
+│   ├── watchlist-view.js
+│   └── watchlist-button.js
+├── pages.js
+├── pages.css
+├── popup.html
+└── dashboard.html
+```
+
+| Load order on Google | Responsibilities and state |
+|---|---|
+| 1. storage.js | Existing CRUD, generateMediaId, isMediaSaved and subscribeWatchlistChanges. |
+| 2. google/media-detector.js | getSearchQuery, isWatchlistQuery, detectMedia, readPanel, samePanel. |
+| 3. google/watchlist-view.js | createMediaRow, showWatchlist, watchlistRenderVersion and watchlistRenderPending. |
+| 4. google/watchlist-button.js | injectWatchlistButton, clearMediaButton, activeButtonKey and activeButtonRefresh. |
+| 5. content.js | activeQuery, lastPanel, stalePanel, reconcileTimer, cleanup, reconciliation, observer, navigation checks and storage subscription. |
+
+Popup and dashboard load storage.js before pages.js. They do not load the Google controller. Each context owns its in-memory state. The shared storage record connects them. A button click calls back into the controller to schedule reconciliation, and the controller touches view state. These dependencies remain explicit technical debt. Avoid claiming full dependency inversion at V1.1.
+
+### Runtime flows to defend in a design review
+
+1. **Save** · read the current panel, validate the current button identity, request a local save, then refresh the affected views from storage. A failed write must not produce a success indication.
+2. **Read** · the exact watchlist query selects the embedded panel. Popup and dashboard read independently. An old read result cannot replace a newer render. New contexts must perform their own initial read.
+3. **Navigate** · invalidate pending work, remove old UI and wait for a valid panel. Repeated observer callbacks must not inject duplicates. A layout failure stays local to detection.
+4. **Concurrent edit** · two contexts can read the same record before either writes. A status update based on an old read can undo a deletion. Treat this as a V1.3 write coordination issue, separate from UI versioning.
+
+## ADR-01 · Split the Google integration by responsibility
+
+**Accepted · V1.1**
+
+**Context** — The PoC combined parsing, rendering, storage callbacks and page coordination. Google markup can change independently of our dashboard.
+
+**Decision or proposed direction** — Keep classic scripts in manifest order. Extract five detection helpers, two view functions and two button functions. Keep orchestration in content.js and keep popup/dashboard code intact.
+
+**Alternatives** — A single script was quick for feasibility. A full framework or build pipeline would expand the current change beyond the tested split.
+
+**Consequences and checks** — Shared names and script order remain dependencies. A missing function can break startup. Review R-01 through R-12, especially the dashboard click handler.
+
+**Revisit when** — Revisit explicit modules or bundling when globals collide, tests require extensive setup or multiple providers share the logic.
+
+**Primary requirements** — NFR-09, NFR-10
+
+## ADR-02 · Local-first persistence
+
+**Accepted · V1**
+
+**Context** — Users need quick saves without accounts and access to titles when offline.
+
+**Decision or proposed direction** — Use chrome.storage.local as the authoritative local record store. Share storage.js across extension contexts and keep one media key per title.
+
+**Alternatives** — A server-first design adds accounts, network dependency and hosting. A single array requires rewriting unrelated entries on each update.
+
+**Consequences and checks** — No automatic cross-device recovery. Local data may be lost on uninstall or profile loss. Verify restart, offline and upgrade scenarios.
+
+**Revisit when** — Revisit export at V2.9 and authenticated synchronization at V3.6. Preserve local access through migration.
+
+**Primary requirements** — FR-05.1, FR-05.2, FR-05.4, NFR-04
+
+## ADR-03 · Google detection and UI recovery
+
+**Accepted · V1.1, harden V1.4–V1.5**
+
+**Context** — Google may load information late, replace a result or leave stale metadata while navigating.
+
+**Decision or proposed direction** — Read title and subtitle attributes, identify type from the available signals and use the submitted query for routing. Observe DOM changes, coalesce work and compare the active media key. Preserve existing PoC behavior during extraction.
+
+**Alternatives** — One-time parsing missed late panels. Repeated full DOM scans waste work. External lookups introduce network dependencies.
+
+**Consequences and checks** — English metadata and selectors are fragile. The PoC uses a 150 ms scheduling window and a 500 ms query check. An unchanged reused panel can suppress an action. Test rapid navigation and unsupported layouts.
+
+**Revisit when** — If fixtures or field reports show false matches, narrow selectors and add explicit disambiguation. Manual entry is the V1 fallback. Provider matching belongs to V2.
+
+**Primary requirements** — FR-01.1, FR-01.2, FR-01.3, FR-01.4, FR-01.5, FR-01.6, FR-01.7, FR-02.1, FR-02.7, FR-03.1, NFR-02, NFR-15, ADD-01, ADD-02
+
+## ADR-04 · Separate business rules from persistence
+
+**V1.2 domain rules and V1.3 repository implemented · live V1.3 checks pending**
+
+**Context** — Current storage helpers mix identity, validation and I/O. Tests and future cloud migration need a stable boundary.
+
+**Decision or proposed direction** — Keep current keys during V1.1. In V1.2 define identity and transitions. In V1.3 pass a repository with get, list, save and remove operations into a watchlist service. Test using a fake repository before moving callers.
+
+**Alternatives** — Continuing direct storage calls is simpler initially. A full Clean Architecture implementation adds many types before their need is clear.
+
+**Consequences and checks** — A contract needs consistent missing-record, conflict and error semantics. A repository swap alone cannot deliver offline cloud synchronization. Validate migration twice against a legacy fixture.
+
+**Revisit when** — Revisit identity at V2.3 and ownership at V3.3. Do not introduce a new ID scheme without a collision and rollback plan.
+
+**Primary requirements** — FR-02.2, FR-02.4, FR-04.2, FR-04.3, FR-04.4, FR-04.5, FR-04.10, FR-05.3, NFR-11, NFR-14
+
+## ADR-05 · Event-driven local synchronization
+
+**Accepted for reads and serialized worker operations · live V1.3 checks pending**
+
+**Context** — Multiple interfaces can be open at once. An older asynchronous read can finish last.
+
+**Decision or proposed direction** — Subscribe once per active script context and react to relevant local media changes. Use render versions and connected-element checks. Maintain a single active button reference per page.
+
+**Alternatives** — Polling all records adds repeated reads. A message hub would add routing and lifecycle concerns now.
+
+**Consequences and checks** — A stale-render check cannot prevent two writers from overwriting changes. Exercise two-tab edits, duplicate adds and delete-versus-update. Proposed invariant is that a stale status update must never resurrect a removed title.
+
+**Revisit when** — Choose a write policy in V1.3. Consider a worker with serialized per-key commands if races persist. A worker alone provides no transaction guarantee. Document restart behavior.
+
+**Primary requirements** — FR-02.5, FR-02.6, FR-03.5, NFR-03
+
+## ADR-06 · Limit permissions and private data exposure
+
+**Accepted intent · audit V1.8**
+
+**Context** — The content script runs on search results that may reveal sensitive interests.
+
+**Decision or proposed direction** — Retain only storage and the existing Google search match for V1. Process the current query transiently. Persist explicitly saved media only. Render text safely and remove watchlist dumps from production logs.
+
+**Alternatives** — Broad site access or storing all queries would simplify diagnostics while exposing unrelated data.
+
+**Consequences and checks** — The embedded list is part of a shared page DOM. An open shadow root isolates styling but does not hide titles from page scripts. Explain this exposure and offer the extension dashboard as a separate viewing surface. Review whether an opt-out or isolated embed is needed before publication.
+
+**Revisit when** — Reassess permissions, consent and disclosures before new hosts, telemetry, remote providers or AI. Test with synthetic input and inspect extension-originated data flows.
+
+**Primary requirements** — FR-05.5, NFR-05, NFR-06, NFR-07
+
+## ADR-07 · Three interfaces for one list
+
+**Accepted · V1.5–V1.7**
+
+**Context** — The original pain point was losing direct search access. A dedicated management surface is also useful.
+
+**Decision or proposed direction** — Keep exact my watchlist routing, a compact five-title popup and a local dashboard covering the full collection. Let the popup open the dashboard. Keep counts collection-wide.
+
+**Alternatives** — A popup alone sacrifices the search workflow. A full dashboard embedded in every result increases distraction and page exposure.
+
+**Consequences and checks** — Three views can disagree. Share storage and status semantics. Exercise counts, focus, light/dark layouts, popup closure and cross-view actions. Quick popup edits remain planned.
+
+**Revisit when** — Review shared UI components when duplicated rendering causes inconsistent behavior. Standalone web dashboard remains V3.8.
+
+**Primary requirements** — FR-02.3, FR-03.2, FR-03.3, FR-03.4, FR-03.6, FR-04.1, FR-04.6, FR-04.7, FR-04.8, FR-04.9, NFR-08, NFR-13, ADD-03, ADD-04
+
+## ADR-08 · External metadata through a provider adapter
+
+**Deferred · V2**
+
+**Context** — Rich posters, availability and ratings require reliable catalogue identity and provider terms.
+
+**Decision or proposed direction** — Evaluate TMDB and alternatives. Normalize provider data and keep provider type and ID distinct from the local key. Store provenance and freshness. Keep the saved record usable during outages.
+
+**Alternatives** — Direct provider responses in every view bind rendering to vendor fields. Matching solely by title can confuse remakes.
+
+**Consequences and checks** — Before integration, review credentials, licensing, caching, attribution and permitted data. Never distribute a private developer secret in client code. A small credential-protecting backend may move forward only through a recorded decision.
+
+**Revisit when** — V2.1 is the selection gate. Test no match, ambiguity, unavailable India data and timeouts. V2.10 may end with a documented no-go.
+
+**Primary requirements** — FR-05.6
+
+## ADR-09 · Cloud and full-stack boundary
+
+**Deferred · V3**
+
+**Context** — Accounts and multi-device synchronization require ownership and a policy for conflicting changes.
+
+**Decision or proposed direction** — Evaluate a modular backend with FastAPI and PostgreSQL. Preserve local records and opt-in migration. Specify authorization, retries, operation IDs, versions and deletion propagation before enabling sync.
+
+**Alternatives** — Local-only remains suitable for V1. Independent microservices need a demonstrated deployment or scaling reason.
+
+**Consequences and checks** — Requires operational ownership and privacy review. Test two accounts, interrupted migration and offline edits. Redis is conditional on measured need.
+
+**Revisit when** — Choose sync policy before V3.6–V3.7. Document recovery, backup restore and limits against measured load.
+
+**Primary requirements** — FR-05.7
+
+## ADR-10 · Measure performance before optimization
+
+**Accepted goal · V1.9–V1.10**
+
+**Context** — The list may grow to 1,000 items. The PoC rereads local storage and rebuilds visible rows.
+
+**Decision or proposed direction** — Capture local render timings, Google overhead and stress results separately. Compare optimizations on the same fixtures. See the RTM protocols.
+
+**Alternatives** — Immediate virtualization or server caching would add complexity without measured benefit.
+
+**Consequences and checks** — The original 500 ms target applies to normal conditions. The proposed 100-record fixture and p95 convention need review. The 1,000-title capacity goal has a separate test.
+
+**Revisit when** — Use measurements to choose incremental rendering, pagination or virtualization. Re-test keyboard and filter behavior after changes.
+
+**Primary requirements** — NFR-01, NFR-12
+
+## ADR-11 · Release in four versions with evidence
+
+**Accepted · ongoing**
+
+**Context** — Earlier stage numbering drifted and provider work moved into MVP planning.
+
+**Decision or proposed direction** — Keep the four-version SRS authoritative. Publish the local product when V1 gates pass. Document significant changes by recording a decision and updating traceability.
+
+**Alternatives** — Waiting for AI delays feedback. Moving features silently invalidates tests and creates confusing interview claims.
+
+**Consequences and checks** — The team maintains three linked documents. A checked-off PoC, store submission and published release are separate evidence states.
+
+**Revisit when** — Revisit scope with recorded user feedback, technical blockers or changes to distribution requirements. Track alternatives and affected tests.
+
+**Primary requirements** — See the stage gates in the RTM.
+
+## ADR-12 · Consent and evaluation for AI
+
+**Deferred · V4**
+
+**Context** — Recommendations may use viewing history. Models can produce irrelevant results or unsupported availability claims.
+
+**Decision or proposed direction** — Start with consent and a reproducible content baseline. Ground answers in authorized data. Validate filters and tool inputs. Require confirmation for destructive actions.
+
+**Alternatives** — Simple filters and ranking may already satisfy some use cases. Introduce embedding search or generative features only where evaluation shows value.
+
+**Consequences and checks** — Track retrieval relevance, unsupported claims, privacy, latency and cost. Include new users, withdrawal and malicious metadata. Keep ordinary CRUD independent.
+
+**Revisit when** — Set acceptance thresholds before experiments. Do not ship a model that fails the approved privacy or quality checks.
+
+**Primary requirements** — See the stage gates in the RTM.
+
+## How to make a new decision
+
+Use the next unused ID. Keep earlier rationale intact. Mark a replaced record as superseded and link its replacement in both directions. If a stage moves, update the SRS and RTM in the same change. No proposal silently changes the V1.1 task list.
+
+### ADR template
+
+- ID, short title, date, owner and status
+- Requirement IDs and affected stages
+- Problem, constraints and evidence
+- Alternatives compared against the same criteria
+- Decision, rationale and explicitly excluded work
+- Costs, risks, failure behavior and rollback
+- Test IDs, evidence and review trigger
+- Approval or superseding record
+
+**Interview reminder.** Describe the constraint, the alternative you considered, the choice and its cost, then show evidence. Use the RTM for observed results. Never quote a target as measured performance.
+
+## V1.3 decision addendum · ADR-04 and ADR-05
+
+The application service takes a repository, domain module and clock. ChromeWatchlistRepository implements get, list, save and remove; an in-memory implementation passes the same service tests. The existing storage.js becomes a message facade. No client-side write path remains in normal UI use. The manifest adds a local worker without new permissions. The worker constructs the service and registers an internal message listener synchronously. A single FIFO promise queue serializes entire operations, including reads, across extension contexts in the same worker instance. Storage events and render counters remain unchanged.
+
+Alternatives: tab-local queues cannot coordinate different tabs; per-key queues offer concurrency but complicate list and future multi-key operations; IndexedDB transactions would require changing persistence. For V1 choose the small global queue and measure contention at V1.9. A failed command is reported to the caller without stopping the next command. Storage is authoritative on worker restart, not the in-memory queue. If the worker terminates mid-command, the result may be unknown; reload/re-read before retrying. No durable queue, cross-device synchronization, database transaction guarantee or protection against direct out-of-band writes. Status commands affect the record present at execution time; a remove followed by a deliberate re-add starts a new entry under the same ID. Strong generation-based conflict detection remains future work. Live Chrome idle/wake and offline verification still required.
+
+Legacy normalization is performed on read without writes; successful status changes upgrade the individual record. Unreadable records remain untouched and are excluded with a console count warning. User-facing reporting belongs to V1.8. Full schema-rewrite migration is deliberately unnecessary for these additive fields.

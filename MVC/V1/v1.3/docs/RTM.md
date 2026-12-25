@@ -1,0 +1,233 @@
+# Watchlist · Requirements Traceability Matrix
+
+**Baseline 1.0 · 21 December 2026 · Current work V1.3 · Owner Abhishek Sohal**
+
+[Requirements](SRS.md) · [Traceability and tests](RTM.md) · [Architecture decisions](ADR.md)
+
+## How to use this file
+
+V1.1 closed for refactoring. V1.2 developer confirmed. V1.3 implemented and tested locally. Live V1.3 verification pending. NAV-01 remains open for V1.4. For each requirement, find its SRS ID, primary stage, decision and test. Update progress and evidence after running the test. The short test codes are permanent. Each test is defined by the action and expected result in its row.
+
+**Initial snapshot** uses the PoC code and developer feedback. P = prototype behavior exists or is partially evidenced. G = gap or stronger acceptance test needed. W = current work. D = deferred beyond V1. These are planning states only. Every verification entry starts as **NR** (no documented baseline run). Use PASS, FAIL or BLOCKED with a run ID after testing. Never convert a PoC report directly into a release pass.
+
+**Coverage** · 37 functional requirements + 15 quality requirements + 4 MVP additions = 56 tracked items. 54 apply to V1. File portability and cloud synchronization have separate later gates. All V1 rows also feed V1.10 and V1.12.
+
+## Google detection
+
+| SRS ID | Stage | Decision | State | Test | Action and expected result | Result / run |
+|---|---|---|---|---|---|---|
+| FR-01.1 | V1.4 | ADR-03 | P | T-001 | Interstellar with 2014 and 2h 49m produces one movie candidate. | NR |
+| FR-01.2 | V1.4 | ADR-03 | P | T-002 | Breaking Bad with 2008 and 5 seasons produces one TV candidate. | NR |
+| FR-01.3 | V1.4 | ADR-03 | P | T-003 | Search interstellar movie. The saved title is Interstellar when the panel says Interstellar. | NR |
+| FR-01.4 | V1.4 | ADR-03 | P | T-004 | Parse CBFC U/A 2023 · Thriller · 3 hours. Year is numeric 2023. | NR |
+| FR-01.5 | V1.4 | ADR-03 | P | T-005 | Try 3 hours, 2h 49m and 1 season. Only TV has a season count. | NR |
+| FR-01.6 | V1.4 | ADR-03 | P | T-006 | Try Virat Kohli, Python programming and an empty query. No media action appears. | NR |
+| FR-01.7 | V1.4 | ADR-03 | G | T-007 | Present conflicting panels or two plausible titles. No silent save. Manual entry remains available. | NR |
+
+## Saving and feedback
+
+| SRS ID | Stage | Decision | State | Test | Action and expected result | Result / run |
+|---|---|---|---|---|---|---|
+| FR-02.1 | V1.5 | ADR-03 | G | T-008 | Resize the results page and trigger repeated mutations. Exactly one action remains and covers no Google controls. | NR |
+| FR-02.2 | V1.3 | ADR-04 | P | T-009 | Click once and inspect the key and default plan_to_watch status. Searching alone writes nothing. | PASS simulated / UNIT3 |
+| FR-02.3 | V1.5 | ADR-07 | G | T-010 | Save and keep typing. Confirmation follows a successful write and no modal alert interrupts. | NR |
+| FR-02.4 | V1.2 | ADR-04 | P | T-011 | Save case and whitespace variants. One record remains with the original date and status. | PASS simulated / UNIT2 |
+| FR-02.5 | V1.5 | ADR-05 | P | T-012 | Revisit a saved movie. The action shows Added before another save is attempted. | NR |
+| FR-02.6 | V1.5 | ADR-05 | P | T-013 | Remove the movie from the dashboard. The open movie tab offers Add again. | NR |
+| FR-02.7 | V1.5 | ADR-03 | G | T-014 | Navigate A to B and back while metadata is delayed. No action can save the previous result. | NR |
+
+## Access and synchronization
+
+| SRS ID | Stage | Decision | State | Test | Action and expected result | Result / run |
+|---|---|---|---|---|---|---|
+| FR-03.1 | V1.4 | ADR-03 | P | T-015 | Try My Watchlist and my watchlist ideas. Only the first opens the embedded list. | NR |
+| FR-03.2 | V1.5 | ADR-07 | P | T-016 | Query my watchlist with two records. Both appear once and regular results remain usable. | NR |
+| FR-03.3 | V1.6 | ADR-07 | P | T-017 | With six titles the popup shows the five newest and the correct overall count. | NR |
+| FR-03.4 | V1.6 | ADR-07 | P | T-018 | Use Open Dashboard. A single working extension tab shows all six titles. | NR |
+| FR-03.5 | V1.3 | ADR-05 | P | T-019 | Change a status from each writable view. Other open views converge without reload. Reopened popup agrees. | PASS simulated / UNIT3 |
+| FR-03.6 | V1.6 | ADR-07 | P | T-020 | Start empty and remove the last title. All counts are zero and each view gives an actionable message. | NR |
+
+## Managing the list
+
+| SRS ID | Stage | Decision | State | Test | Action and expected result | Result / run |
+|---|---|---|---|---|---|---|
+| FR-04.1 | V1.6 | ADR-07 | P | T-021 | Display a movie and a TV show with missing optional fields. No undefined or null labels. | NR |
+| FR-04.2 | V1.7 | ADR-04 | P | T-022 | Move a watched item back. Counts change and watchedAt clears under the proposed model. | NR |
+| FR-04.3 | V1.7 | ADR-04 | P | T-023 | Set Watching in the dashboard. Reload and check the status and summary. | NR |
+| FR-04.4 | V1.7 | ADR-04 | P | T-024 | Mark watched from Google. Confirm dashboard status and watchedAt after the model upgrade. | NR |
+| FR-04.5 | V1.7 | ADR-04 | P | T-025 | Cancel a removal then confirm it. Only the intended record disappears. | NR |
+| FR-04.6 | V1.7 | ADR-07 | G | T-026 | Search STELLAR. Interstellar matches. Clearing restores all rows without changing storage. | NR |
+| FR-04.7 | V1.7 | ADR-07 | G | T-027 | Select Watching. Only matching rows remain. A zero-match state differs from an empty library. | NR |
+| FR-04.8 | V1.7 | ADR-07 | G | T-028 | Combine TV and Watching filters. Every result satisfies both and clearing resets them. | NR |
+| FR-04.9 | V1.7 | ADR-07 | G | T-029 | Change each sort on known fixtures including ties. Order is deterministic and records are unchanged. | NR |
+| FR-04.10 | V1.7 | ADR-04 | G | T-030 | Remove then undo. Original identity, dates and status return once. Re-adding before undo never overwrites newer data. | NR |
+
+## Persistence and portability
+
+| SRS ID | Stage | Decision | State | Test | Action and expected result | Result / run |
+|---|---|---|---|---|---|---|
+| FR-05.1 | V1.3 | ADR-02 | P | T-031 | Save in profile A. Profile B has no records. No application server receives the save. | NR |
+| FR-05.2 | V1.3 | ADR-02 | P | T-032 | Restart Chrome with the same profile and installation. Compare IDs, fields and counts. | NR |
+| FR-05.3 | V1.3 | ADR-04 | G | T-033 | Load legacy fixtures, run migration twice and compare. Preserve valid fields and unrelated keys. | PASS simulated / UNIT3 |
+| FR-05.4 | V1.3 | ADR-02 | P | T-034 | Disable networking and reopen the popup and dashboard. View and update a title locally. | NR |
+| FR-05.5 | V1.8 | ADR-06 | G | T-035 | Simulate read rejection, quota failure and malformed data. No false success, mass reset or loss of unaffected rows. | NR |
+| FR-05.6 | V2.9 | ADR-08 | D | T-036 | Round-trip a mixed list. Report invalid records and conflicts before changes. No silent overwrite. | NR |
+| FR-05.7 | V3.6 | ADR-09 | D | T-037 | Sync two signed-in clients and verify isolation from a second account. Include the V3.7 offline conflict test. | NR |
+
+## Quality requirements
+
+| SRS ID | Stage | Decision | State | Test | Action and expected result | Result / run |
+|---|---|---|---|---|---|---|
+| NFR-01 | V1.9 | ADR-10 | G | T-038 | Run PERF-1 below. Record timing distribution, environment and fixture. | NR |
+| NFR-02 | V1.9 | ADR-03 | G | T-039 | Run PERF-2 with extension enabled and disabled. Investigate sustained work or input lag. | NR |
+| NFR-03 | V1.3 | ADR-05 | P | T-040 | Double-click and save from two tabs. Verify one key and no reset of a pre-existing status. | PASS simulated / UNIT3 |
+| NFR-04 | V1.3 | ADR-02 | P | T-041 | Compare a mixed 20-record snapshot after a full close and reopen on the same profile. | NR |
+| NFR-05 | V1.8 | ADR-06 | G | T-042 | Use a fixture title containing HTML-like text. It displays literally without creating elements or running scripts. | NR |
+| NFR-06 | V1.8 | ADR-06 | G | T-043 | Search an unrelated phrase. Inspect extension logs, storage and extension-originated requests for the phrase. | NR |
+| NFR-07 | V1.8 | ADR-06 | P | T-044 | Audit manifest against ADR-06. Document each permission and verify unrelated sites receive no injection. | NR |
+| NFR-08 | V1.5 | ADR-07 | P | T-045 | From an unambiguous result, one activation persists the title without a second confirmation step. | NR |
+| NFR-09 | V1.1 | ADR-01 | P | T-046 | Review module boundaries and run the V1.1 regression suite below. No duplicate declarations. | PASS / REVIEW1 |
+| NFR-10 | V1.10 | ADR-01 | G | T-047 | Record OS and Chrome build. Clean install and upgrade from PoC both pass the core flow. | NR |
+| NFR-11 | V1.3 | ADR-04 | G | T-048 | Run the service against an in-memory repository without modifying business logic. | PASS simulated / UNIT3 |
+| NFR-12 | V1.9 | ADR-10 | G | T-049 | Run PERF-3. Verify count, retrieval, updates and deletion without loss, hangs or duplicate rows. | NR |
+| NFR-13 | V1.6 | ADR-07 | G | T-050 | Tab through each view. Activate actions by keyboard, check focus after redraw and test both themes. | NR |
+| NFR-14 | V1.2 | ADR-04 | P | T-051 | Run identity, validation and transition tests without a live Google page or Chrome storage. | PASS / UNIT2 |
+| NFR-15 | V1.4 | ADR-03 | G | T-052 | Remove selectors and change metadata order. No wrong title is saved. Popup and dashboard stay usable. | NR |
+
+## MVP additions
+
+| SRS ID | Stage | Decision | State | Test | Action and expected result | Result / run |
+|---|---|---|---|---|---|---|
+| ADD-01 | V1.7 | ADR-03 | G | T-053 | Use the dashboard to add a valid missing title. Check validation and duplicates against a Google-saved entry. | NR |
+| ADD-02 | V1.5 | ADR-03 | P | T-054 | Insert metadata late, remove the button and panel separately, then navigate away. Restore once only on eligible pages. | NR |
+| ADD-03 | V1.6 | ADR-07 | G | T-055 | Change a status from the popup. Dashboard and embedded summary update with no duplicate save. | NR |
+| ADD-04 | V1.6 | ADR-07 | G | T-056 | Check narrow popup, wide dashboard and Google in both themes under slow and failed reads. Controls remain accessible. | NR |
+
+## Completed checkpoint · V1.1 regression run
+
+Use the working PoC as the reference. Run in a separate Chrome test profile with synthetic records for destructive cases. Keep the same unpacked extension path for upgrade testing. Compare records before and after. Mark future features as pending in their own rows. V1.1 is complete when behavior survives the split, even though later requirements remain open.
+
+| Check | Procedure and expected baseline | Result |
+|---|---|---|
+| R-01 | Load the refactored manifest. Open a fresh results tab. No missing scripts, duplicate declarations or undefined functions. | PASS / USER1 + SIM1 |
+| R-02 | Search Interstellar and Breaking Bad. Verify one correctly typed action for each. | PASS / USER1 + SIM1 |
+| R-03 | Search Virat Kohli and Python programming. No action remains. | PASS / USER1 + SIM1 |
+| R-04 | Save both titles, try to re-add, refresh and compare keys. Exactly two records remain. | PASS / USER1 + SIM1 |
+| R-05 | Search my watchlist. The embedded list appears once, with correct details and totals. | PASS / USER1 + SIM1 |
+| R-06 | Open the toolbar popup and click Open Dashboard. Confirm one dashboard tab opens. This guards the previously lost click listener. | PASS / USER1 + SIM1 |
+| R-07 | Change a title to Watching in the dashboard and mark it watched on Google. Verify the dashboard, Google and reopened popup agree. | PASS / USER1 + SIM1 |
+| R-08 | Cancel removal then confirm it. Verify the movie button resets and the record disappears in all views. | PASS / USER1 + SIM1 |
+| R-09 | On a recognized result remove the injected button in DevTools. On my watchlist remove the panel. Each returns once. | PASS / USER1 + SIM1 |
+| R-10 | Use back/forward and change queries while a panel is delayed. Do not save a previous title. Record pre-existing issues separately. | Known limitation NAV-01 / SIM1 |
+| R-11 | Load the same profile after a restart. Valid keys, timestamps and status survive. Verify an empty list after removing the remaining fixture. | Restart confirmed / USER1, exact snapshot unverified |
+| R-12 | Compare the diff. No schema, permissions, popup behavior or service-worker change was introduced in V1.1. | PASS / REVIEW1 |
+
+## Performance and resilience protocol
+
+These procedures make the original goals reproducible. Sample sizes and percentile choices are proposed measurement conventions, not measured results.
+
+- **PERF-1** · Use 100 mixed local records as the proposed normal fixture. On the dashboard measure from the start of the list read until the first painted, usable list with correct counts. Use browser performance marks and a trace to confirm paint. Record a cold run separately and 20 repeat runs with median and p95. Proposed pass rule is p95 at or below 500 ms. Report popup and embedded-list times separately, excluding Google's network load.
+- **PERF-2** · Compare the same scripted searches and mutations with the extension enabled and disabled on the same device. Capture a trace, observer callback count, long tasks and typing responsiveness. Check that updates settle and no repeated storage reads continue on an idle page. No numeric slowdown threshold was agreed. Record reviewer judgment and agree a budget before claiming a quantitative pass.
+- **PERF-3** · Run at 100, 500 and 1,000 distinct records. Mix status, movie/TV, title collisions across years and missing optional fields. Compare exact IDs after browse, filter, update, delete, undo and restart. Count all entries even if rendering is paginated. The 1,000-record test checks correctness and usability separately from the normal 500 ms goal.
+- **Failure injection** · Independently delay a read until after a newer read, reject a write, simulate quota failure, supply a malformed row, remove a selector and race two updates. Confirm outdated reads do not repaint, failed writes never report success, and unrelated records survive. Document the write conflict policy tested. Never run fault injection against a personal list.
+
+## V1.3 extra verification
+
+| Check | Evidence / outcome |
+|---|---|
+| Concurrent duplicate save, both delete/update orders, FIFO status changes | PASS in simulated worker, UNIT3 |
+| Failure recovery and repository portability | PASS in UNIT3; simulated quota, read error, in-memory repository |
+| Restart behavior | Simulated reactivation PASS; actual Chrome stop/wake and browser restart pending |
+| Offline operations and profile isolation | Real Chrome check pending |
+| Legacy normalization | Repeat reads and lazy upgrade PASS; no bulk rewrite |
+| NAV-01 | Still open for V1.4 |
+
+## Stage-to-evidence index
+
+The SRS defines the exact exit check for each stage. This index tracks stage evidence independently of individual tests. Future stage checks are planning commitments, not additional V1 requirements.
+
+| Stage | Deliverable | Decision | Evidence ID | Run |
+|---|---|---|---|---|
+| V1.1 | Architecture and restructuring | ADR-01 | E-V1.1 | Closed / REVIEW1, USER1, SIM1 |
+| V1.2 | Data model and business rules | ADR-04 | E-V1.2 | Closed / UNIT2 + USER2 |
+| V1.3 | Storage and repository | ADR-04 | E-V1.3 | Implemented / UNIT3, live check pending |
+| V1.4 | Reliable detection | ADR-03 | E-V1.4 | NR |
+| V1.5 | Google interface | ADR-03 | E-V1.5 | NR |
+| V1.6 | Popup and dashboard | ADR-07 | E-V1.6 | NR |
+| V1.7 | Management | ADR-07 | E-V1.7 | NR |
+| V1.8 | Privacy, security and failures | ADR-06 | E-V1.8 | NR |
+| V1.9 | Performance | ADR-10 | E-V1.9 | NR |
+| V1.10 | Tests and regression | ADR-10 | E-V1.10 | NR |
+| V1.11 | Documentation | ADR-11 | E-V1.11 | NR |
+| V1.12 | Beta and release | ADR-11 | E-V1.12 | NR |
+| V2.1 | Provider evaluation | ADR-08 | E-V2.1 | NR |
+| V2.2 | TMDB integration | ADR-08 | E-V2.2 | NR |
+| V2.3 | Stable matching | ADR-08 | E-V2.3 | NR |
+| V2.4 | Posters and backdrops | ADR-08 | E-V2.4 | NR |
+| V2.5 | Details and ratings | ADR-08 | E-V2.5 | NR |
+| V2.6 | India streaming availability | ADR-08 | E-V2.6 | NR |
+| V2.7 | Title detail view | ADR-08 | E-V2.7 | NR |
+| V2.8 | Advanced filtering | ADR-08 | E-V2.8 | NR |
+| V2.9 | File import and export | ADR-08 | E-V2.9 | NR |
+| V2.10 | Google import feasibility | ADR-08 | E-V2.10 | NR |
+| V2.11 | API resilience | ADR-08 | E-V2.11 | NR |
+| V2.12 | Release | ADR-11 | E-V2.12 | NR |
+| V3.1 | Backend and API design | ADR-09 | E-V3.1 | NR |
+| V3.2 | Backend setup | ADR-09 | E-V3.2 | NR |
+| V3.3 | Database modelling | ADR-09 | E-V3.3 | NR |
+| V3.4 | Authentication and authorization | ADR-09 | E-V3.4 | NR |
+| V3.5 | Watchlist APIs | ADR-09 | E-V3.5 | NR |
+| V3.6 | Cloud synchronization | ADR-09 | E-V3.6 | NR |
+| V3.7 | Offline conflict handling | ADR-09 | E-V3.7 | NR |
+| V3.8 | Standalone web dashboard | ADR-09 | E-V3.8 | NR |
+| V3.9 | Season and episode progress | ADR-09 | E-V3.9 | NR |
+| V3.10 | Notifications | ADR-09 | E-V3.10 | NR |
+| V3.11 | Personal analytics | ADR-09 | E-V3.11 | NR |
+| V3.12 | Rate limiting and caching | ADR-09 | E-V3.12 | NR |
+| V3.13 | Docker and CI/CD | ADR-11 | E-V3.13 | NR |
+| V3.14 | Deployment and monitoring | ADR-11 | E-V3.14 | NR |
+| V3.15 | Load testing and release | ADR-10 | E-V3.15 | NR |
+| V4.1 | Consent and data strategy | ADR-12 | E-V4.1 | NR |
+| V4.2 | Preference model | ADR-12 | E-V4.2 | NR |
+| V4.3 | Content-based baseline | ADR-12 | E-V4.3 | NR |
+| V4.4 | Embeddings | ADR-12 | E-V4.4 | NR |
+| V4.5 | Semantic search | ADR-12 | E-V4.5 | NR |
+| V4.6 | Personalization | ADR-12 | E-V4.6 | NR |
+| V4.7 | Natural-language filters | ADR-12 | E-V4.7 | NR |
+| V4.8 | Mood recommendations | ADR-12 | E-V4.8 | NR |
+| V4.9 | Assistant | ADR-12 | E-V4.9 | NR |
+| V4.10 | Tool calling | ADR-12 | E-V4.10 | NR |
+| V4.11 | Evaluation | ADR-12 | E-V4.11 | NR |
+| V4.12 | Guardrails and release readiness | ADR-12 | E-V4.12 | NR |
+ 
+## Evidence log
+
+Copy the blank row for each run. Use the same Run ID in the applicable test and stage rows. Keep redacted artifacts in the repository or CI. Include actual values, not just a screenshot of a success message.
+
+| Run ID / date | Test IDs | Commit / build | Chrome / OS / fixture | Expected vs observed | Result | Evidence or defect | Retest |
+|---|---|---|---|---|---|---|---|
+| USER1 / 2026-12-21 | R-01–09, R-11 | V1.1 | User Chrome, build unrecorded | Developer confirmed previous flows, console, restart persistence and both recovery checks as a group | Pass reported | No separate per-step logs or field comparison | Repeat on release candidate |
+| SIM1 / 2026-12-21 | R-01–10, partial | V1.1 and PoC8 | Node simulated DOM and storage | Matching flows for save, management, opening, recovery and the same rapid-return defect | Baseline parity | NAV-01 | V1.4 |
+| REVIEW1 / 2026-12-21 | R-12, T-046 | V1.1 | Uploaded sources | Split matches ADR-01, storage and permissions unchanged, dashboard handler present | PASS | No new regression identified | V1.10 |
+| UNIT1 / 2026-12-21 | T-051 | V1.2 draft | Node, synthetic inputs | Six standalone tests passed across identity, creation, validation, transitions, legacy and corrupt data | PASS | tests/media.test.cjs | Repeat after integration |
+| UNIT2 / 2026-12-21 | T-011, T-051, entry points, legacy compatibility | V1.2 | Node 24, mocked storage | 13 tests passed. Simulated Google and popup/dashboard regression also passed except known NAV-01. | PASS within test scope | tests/media.test.cjs and tests/storage.test.cjs | Confirm on installed extension |
+
+**NAV-01 · Open · V1.4 · NFR-15 / FR-02.7.** Transition from a movie to an unrelated query and immediately back while the same title and subtitle nodes and text remain. In simulation the add button stays missing in both PoC8 and V1.1. Recheck with delayed and reused panels. Require exactly one correct action after recovery and no stale saves. No fix claimed.
+
+## Release gates
+
+- **V1.1** · R-01 through R-12 documented. Preserve known PoC limitations as tracked issues. Stop for newly introduced regressions.
+- **V1.10** · Recheck all 54 V1 items on a release candidate. Include isolated unit tests, repository integration, real browser flows and test results for PERF-1 to PERF-3. Keep noisy live Google tests separate from deterministic fixture tests.
+- **V1.11** · Confirm architecture and data documentation match the actual code and each exception has an owner and a follow-up.
+- **V1.12** · Test clean install and upgrade, review permissions and disclosures, resolve blocking beta issues, and record the submitted build and store outcome separately.
+- **V2–V4** · Add detailed feature tests when each stage is designed. Require the corresponding SRS exit checks, any deferred FRs now in scope and regression evidence for prior releases. Future scope must not manufacture a V1 failure.
+
+## Change and exception log
+
+| Date | Affected IDs | Before / after | Reason and risk | Approved by | Follow-up / link |
+|---|---|---|---|---|---|
+| 2026-12-21 | Baseline 1.0 | Initial mapping | No release runs recorded | — | V1.1 first |
+
+## New evidence
+
+USER2 — developer confirmed V1.2 complete in chat, exact per-test logs not supplied. UNIT3 — Node 24, 20 tests passed, full simulated UI smoke run passed except NAV-01. See tests/media.test.cjs, tests/storage.test.cjs and tests/ui-smoke.cjs. Live checks are not marked as passed.
