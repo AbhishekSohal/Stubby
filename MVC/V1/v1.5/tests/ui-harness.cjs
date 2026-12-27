@@ -1,0 +1,216 @@
+// Run real extension scripts in separate JS contexts. Timers, Google DOM,
+// extension messaging and storage are simulated, with no external requests.
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
+const { node } = require("./panel-fixture.cjs");
+const load = file => fs.readFileSync(path.join(__dirname, "..", file), "utf8");
+const manifest = JSON.parse(load("manifest.json"));
+const run = (file, context) => vm.runInContext(load(file), context, { filename: file });
+const flush = () => new Promise(resolve => setImmediate(resolve));
+
+// Each test can open several tabs that share one simulated extension worker.
+function makeBrowser() {
+    const db = {};
+    const events = [], tabs = [], errors = [], messages = [];
+    const notify = changes => events.forEach(fn => fn(changes, "local"));
+    let listener;
+    const chrome = {
+        runtime: {
+            id: "test-extension",
+            onMessage: { addListener: fn => { listener = fn; } },
+            sendMessage(message) {
+                messages.push(structuredClone(message));
+                return new Promise((resolve, reject) => {
+                    const handled = listener(structuredClone(message), { id: this.id },
+                        reply => resolve(structuredClone(reply)));
+                    if (handled !== true) reject(new Error("No receiver"));
+                });
+            },
+            getURL: file => file
+        },
+        tabs: { create: async tab => tabs.push(tab.url) },
+        storage: {
+            local: {
+                async get(key) {
+                    if (key === null) return structuredClone(db);
+                    return Object.hasOwn(db, key) ? { [key]: structuredClone(db[key]) } : {};
+                },
+                async set(data) { Object.assign(db, structuredClone(data)); notify(data); },
+                async remove(key) { delete db[key]; notify({ [key]: {} }); }
+            },
+            onChanged: { addListener: fn => events.push(fn) }
+        }
+    };
+    const worker = vm.createContext({ chrome, console: { warn() {} } });
+    const workerFile = manifest.background.service_worker;
+    worker.importScripts = (...paths) => paths.forEach(p =>
+        run(path.posix.join(path.posix.dirname(workerFile), p), worker));
+    run(workerFile, worker);
+
+    return { db, tabs, errors, messages, chrome,
+        open: (...args) => openPage(chrome, errors, ...args) };
+}
+
+// Minimal tree model. document.getElementById does not cross shadow roots.
+// Mutation and resize callbacks are driven explicitly by the tests.
+class Element {
+    constructor(tag, attrs = {}) {
+        Object.assign(this, node(null, attrs, tag));
+        this.children = [];
+        this.style = {};
+        this.dataset = {};
+        this.clientWidth = 652;
+        this.scrollWidth = 131;
+    }
+    get isConnected() {
+        return this.tag === "body" || Boolean((this.parentElement || this.host)?.isConnected);
+    }
+    get previousElementSibling() {
+        const children = this.parentElement?.children || [];
+        return children[children.indexOf(this) - 1] || null;
+    }
+    get nextElementSibling() {
+        const children = this.parentElement?.children || [];
+        return children[children.indexOf(this) + 1] || null;
+    }
+    getBoundingClientRect() { return { left: 124, width: this.scrollWidth }; }
+    addEventListener(event, handler) {
+        this[event] = () => handler({ stopPropagation() {} });
+    }
+    setAttribute(key, value) { this.attributes[key] = String(value); }
+    attachShadow() {
+        this.shadowRoot = new Element("shadow");
+        this.shadowRoot.host = this;
+        return this.shadowRoot;
+    }
+    focus() {
+        let root = this;
+        while (root.parentElement) root = root.parentElement;
+        root.activeElement = this;
+    }
+    remove() {
+        if (!this.parentElement) return;
+        const siblings = this.parentElement.children;
+        siblings.splice(siblings.indexOf(this), 1);
+        this.parentElement = null;
+    }
+    append(...nodes) {
+        for (const n of nodes) {
+            n.remove();
+            n.parentElement = this;
+            this.children.push(n);
+        }
+    }
+    appendChild(n) { this.append(n); return n; }
+    prepend(n) { n.remove(); n.parentElement = this; this.children.unshift(n); }
+    insertSibling(n, offset) {
+        n.remove();
+        n.parentElement = this.parentElement;
+        const siblings = this.parentElement.children;
+        siblings.splice(siblings.indexOf(this) + offset, 0, n);
+    }
+    before(n) { this.insertSibling(n, 0); }
+    after(n) { this.insertSibling(n, 1); }
+    replaceChildren(...nodes) {
+        for (const child of this.children) child.parentElement = null;
+        this.children = [];
+        this.textContent = "";
+        this.append(...nodes);
+    }
+    all(shadow = true) {
+        const inside = shadow && this.shadowRoot ? this.shadowRoot.all() : [];
+        return [this, ...this.children.flatMap(n => n.all(shadow)), ...inside];
+    }
+}
+
+function openPage(chrome, errors, query, title, subtitle, { results = true, width = 1100 } = {}) {
+    const body = new Element("body");
+    const get = id => body.all(false).find(n => n.id === id);
+    const byClass = css => body.all().filter(n => n.className === css);
+    const doc = { body, documentElement: body, getElementById: get, createElement: tag => new Element(tag),
+        querySelectorAll: selector => body.all(false).filter(n => n.matches(selector)) };
+    const search = new Element("div", { id: "search" });
+    search.id = "search";
+    const native = new Element("a");
+    native.textContent = "Native result";
+    search.append(native);
+
+    let panel;
+    function install(name, details) {
+        panel?.header.remove();
+        const header = new Element("div");
+        const heading = new Element("div", { "data-attrid": "title", role: "heading" });
+        const metadata = new Element("div", { "data-attrid": "subtitle" });
+        heading.textContent = name || "";
+        metadata.textContent = details || "";
+        // Real Google layout verified for Interstellar and Breaking Bad.
+        for (const field of [heading, metadata]) {
+            const outer = new Element("div"), inner = new Element("div");
+            inner.layout = { display: "flex", flexDirection: "row" };
+            header.append(outer);
+            outer.append(inner);
+            if (field.textContent) inner.append(field);
+        }
+        search.append(header);
+        panel = { header, heading, details: metadata };
+        return panel;
+    }
+
+    let scripts = manifest.content_scripts[0].js;
+    if (["popup", "dashboard"].includes(query)) {
+        const html = load(query + ".html");
+        body.dataset.page = html.match(/data-page="(.*?)"/)[1];
+        for (const [, id] of html.matchAll(/ id="(.*?)"/g)) body.append(Object.assign(new Element(), { id }));
+        scripts = [...html.matchAll(/script src="(.*?)"/g)].map(match => match[1]);
+    } else {
+        if (results) body.append(search);
+        install(title, subtitle);
+    }
+    const w = {
+        location: { search: "?q=" + encodeURIComponent(query) }, innerWidth: width,
+        addEventListener(event, fn) { w[event] = fn; },
+        alert() { throw new Error("Unexpected blocking alert"); },
+        confirm() { throw new Error("Unexpected blocking confirmation"); }, close() {}
+    };
+    let pending;
+    const context = vm.createContext({
+        window: w, document: doc, chrome, URLSearchParams,
+        getComputedStyle: node => node.layout || { display: "block", flexDirection: "row" },
+        console: { log() {}, table() {}, error(...args) { errors.push(args); } },
+        setInterval(fn) { w.poll = fn; },
+        setTimeout(fn) {
+            assert.equal(pending, undefined, "one pending reconciliation per page");
+            pending = fn;
+            return 1;
+        },
+        MutationObserver: class {
+            constructor(fn) { this.fn = fn; }
+            observe(target) { this.target = target; target.signal = this.fn; }
+            disconnect() { delete this.target.signal; }
+        }
+    });
+    for (const script of scripts) run(script, context);
+    function tick() {
+        const fn = pending;
+        pending = undefined;
+        assert.ok(fn, "expected a scheduled reconciliation");
+        fn();
+    }
+    function navigate(q) {
+        w.location.search = "?q=" + encodeURIComponent(q);
+        w.popstate();
+        tick();
+    }
+    const byButtonId = () => body.all().filter(n => n.id === "watchlist-add-button");
+    return {
+        w, body, get, byClass, search, native, install, get panel() { return panel; }, tick, navigate,
+        mutate(target = body) { target.signal(); tick(); },
+        button: () => byButtonId()[0], buttonCount: () => byButtonId().length,
+        rows: () => byClass("media-row"),
+        findText: text => body.all().find(n => n.textContent === text)
+    };
+}
+
+module.exports = { makeBrowser, flush, Element };
