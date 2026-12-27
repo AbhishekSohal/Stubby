@@ -1,0 +1,287 @@
+// The embedded list lives in its own shadow root. Only the extension's
+// container is moved or removed. Google's result nodes are never replaced.
+function createWatchlistView() {
+    const host = document.createElement("section");
+    host.id = "watchlist-container";
+    host.setAttribute("aria-label", "My Watchlist");
+    const shadow = host.attachShadow({ mode: "open" });
+    const style = document.createElement("style");
+    style.textContent = `
+
+        :host {
+            all:initial; display:block; box-sizing:border-box; margin:10px 0 24px;
+            width:100%; max-width:560px; min-width:0;
+            font:14px/1.45 system-ui,sans-serif; font-variant-numeric:tabular-nums;
+        }
+        :host {
+            color-scheme: light;
+            --canvas: #f9f6ee; --paper: #fffdf7; --soft: #f4ece0; --ink: #231d16;
+            --muted: #635b50; --line: #ded6c9; --strong: #aa9d8a;
+            --brand: #a2330d; --on-brand: #fffaf3; --ring: #ba410e;
+            --plan: #35536b; --plan-bg: #e0eaf2;
+            --active: #774d08; --active-bg: #fbe9c6;
+            --done: #2f6440; --done-bg: #deedda;
+            --danger: #9a271e; --danger-bg: #fce4db;
+            --serif: "Instrument Serif", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+            --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            --grain: #31190008;
+        }
+        @media (prefers-color-scheme: dark) {
+            :host {
+                color-scheme: dark;
+                --canvas: #11100e; --paper: #1a1815; --soft: #1e1b17; --ink: #f2ece1;
+                --muted: #9e988c; --line: #2e2a24; --strong: #433d35;
+                --brand: #e05a2b; --on-brand: #11100e; --ring: #e05a2b;
+                --plan: #8ca6be; --plan-bg: #252a2e;
+                --active: #e5a93b; --active-bg: #362b1a;
+                --done: #78b186; --done-bg: #222b20;
+                --danger: #f39a7a; --danger-bg: #382019;
+                --grain: #ffffff08;
+            }
+        }
+        * { box-sizing:border-box; }
+        [hidden] { display:none !important; }
+
+        h2,h3,p { margin:0; }
+        .watchlist { background:var(--canvas); color:var(--ink); border:1px solid var(--strong);
+            border-radius:8px; overflow-wrap:anywhere; }
+        .heading,.media-row,.actions,.message,.error,.footer,.undo-bar {
+            display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+        .heading,.media-row,.footer { justify-content:space-between; }
+        .heading { padding:15px 16px 4px; }
+        h2 { font:400 25px/1.15 var(--serif); letter-spacing:-.5px; }
+        h3 { font-size:15px; font-weight:600; line-height:1.35; }
+        .summary,.details,.empty,.footer { color:var(--muted); font-size:12px; }
+        .summary { padding:0 16px 14px; }
+        .details { margin-top:4px; font:12px/1.5 var(--mono); }
+        .media-row,.empty,.footer,.undo-bar { padding:13px 16px; border-top:1px solid var(--line); }
+        .media-row:hover { background:var(--soft); }
+        .media-info { min-width:0; flex:1 1 195px; }
+        .actions { min-width:0; gap:5px; }
+        .message:not(:empty),.error:not(:empty) { color:var(--danger); padding:0 16px 12px; }
+        .footer,.undo-bar { padding:9px 16px; background:var(--paper); }
+        .footer { min-height:45px; border-radius:0 0 8px 8px; }
+        .undo-bar { position:sticky; top:88px; z-index:2; border-bottom:1px solid var(--line); }
+        .media-row { scroll-margin-block-start:155px; }
+        .undo-text { flex:1 1 160px; }
+        button,select { padding:6px; min-height:33px; max-width:100%; font:600 12px/1.45 var(--sans);
+            cursor:pointer; border:1px solid transparent; border-radius:4px; background:transparent;
+            color:var(--brand); overflow-wrap:anywhere; }
+        button:hover { border-color:currentColor; }
+        button:focus-visible,select:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
+        button:disabled,select:disabled { opacity:.7; cursor:progress; }
+        .remove,.dismiss { color:var(--muted); font-weight:500; }
+        .remove:hover,.confirm { color:var(--danger); }
+        .confirm { background:var(--danger-bg); }
+        .expand { border:1px solid var(--line); padding:6px 10px; }
+
+        .picker { --tone:var(--plan); --tint:var(--plan-bg); position:relative; color:var(--tone); }
+        .picker[data-status="watching"] { --tone:var(--active); --tint:var(--active-bg); }
+        .picker[data-status="watched"] { --tone:var(--done); --tint:var(--done-bg); }
+        .picker::before,.picker::after { content:""; position:absolute; top:50%; pointer-events:none; }
+        .picker::before { left:10px; transform:translateY(-50%); width:6px; height:6px; border-radius:50%; background:currentColor; }
+        .picker::after { right:10px; width:6px; height:6px; border:solid currentColor; border-width:0 1px 1px 0; transform:translateY(-70%) rotate(45deg); }
+        .status-select {
+            appearance:none; background:var(--tint); border:1px solid color-mix(in srgb,var(--tone) 38%,transparent);
+            color:var(--tone); min-height:33px; padding:6px 23px; font-size:12px; font-weight:550;
+        }
+        @media (pointer:coarse) { button,select { min-height:44px; } }
+    `;
+
+    const { element, statusControl, setStatus } = WatchlistControls;
+    const undo = WatchlistControls.undoBar(connected);
+    const panel = element("div", "watchlist");
+    const heading = element("div", "heading");
+    const title = element("h2", "", "My Watchlist");
+    title.tabIndex = -1;
+    const open = makeButton("Open dashboard ↗", "open", async () => {
+        open.disabled = true;
+        message.replaceChildren();
+        try {
+            await openDashboardFromGoogle();
+        } catch {
+            if (connected()) message.textContent = "Could not open the dashboard. Try again.";
+        } finally {
+            open.disabled = false;
+        }
+    });
+    heading.append(title, open);
+    const summary = element("p", "summary", "Loading watchlist…");
+    summary.setAttribute("role", "status");
+    const message = element("div", "message");
+    message.setAttribute("role", "alert");
+    const error = element("div", "error");
+    error.setAttribute("role", "alert");
+    const rows = element("div", "rows");
+    rows.id = "titles";
+    const footer = element("div", "footer");
+    const expand = makeButton("Expand watchlist", "expand", () => {
+        expanded = !expanded;
+        render(snapshot);
+        if (!expanded) title.scrollIntoView?.({ block: "nearest" });
+    });
+    expand.setAttribute("aria-controls", rows.id);
+    expand.hidden = true;
+    footer.append(element("span", "", "Saved in this browser"), expand);
+    panel.append(heading, summary, error, message, undo.bar, rows, footer);
+    shadow.append(style, panel);
+
+    const previewSize = 3;
+    let snapshot = null;
+    let expanded = false;
+    let renderVersion = 0;
+    let controls = [];
+
+    function place() {
+        const results = document.getElementById("search") || document.getElementById("rso");
+        if (results) {
+            if (results.previousElementSibling !== host) results.before(host);
+        } else {
+            const column = document.getElementById("center_col") || document.body;
+            if (host.parentElement !== column) column.prepend(host);
+        }
+    }
+
+    function connected() {
+        return host.isConnected && panel.isConnected && isWatchlistQuery(getSearchQuery());
+    }
+
+    function makeButton(label, className, handler) {
+        const button = element("button", className, label);
+        button.type = "button";
+        button.addEventListener("click", event => {
+            event.stopPropagation();
+            if (event.isTrusted !== false && !button.disabled && !button.hidden && button.isConnected && connected()) return handler();
+        });
+        return button;
+    }
+
+    function createRow(media) {
+        const row = element("article", "media-row");
+        const info = element("div", "media-info");
+        info.append(element("h3", "", media.title),
+            element("p", "details", WatchlistCollection.describe(media)));
+        const actions = element("div", "actions");
+        const { picker, select } = statusControl();
+        setStatus({ picker, select }, media.status);
+        select.setAttribute("aria-label", "Watch status for " + media.title + " (" + media.year + ")");
+        const cancel = makeButton("Cancel", "cancel", () => {
+            confirmRemoval(false);
+            remove.focus({ preventScroll: true });
+        });
+        const remove = makeButton("Remove", "remove", () => {
+            if (cancel.hidden) {
+                confirmRemoval(true);
+                cancel.focus({ preventScroll: true });
+                return;
+            }
+            confirmRemoval(false);
+            remove.focus({ preventScroll: true });
+            return change(async () => {
+                const removed = await removeMedia(media.id);
+                if (connected()) {
+                    if (removed) undo.offer(removed);
+                    else await refresh();
+                }
+            });
+        });
+        function confirmRemoval(value) {
+            picker.hidden = value;
+            cancel.hidden = !value;
+            remove.textContent = value ? "Remove now" : "Remove";
+            remove.className = value ? "confirm" : "remove";
+            remove.setAttribute("aria-label", remove.textContent + " — " + media.title);
+        }
+
+        async function change(operation) {
+            message.replaceChildren();
+            const hadFocus = shadow.activeElement === select;
+            select.disabled = remove.disabled = true;
+            try {
+                await operation();
+            } catch {
+                if (connected() && row.isConnected) {
+                    message.textContent = "Could not update this title. Try again.";
+                    setStatus({ picker, select }, media.status);
+                }
+            } finally {
+                select.disabled = remove.disabled = false;
+                if (hadFocus && !shadow.activeElement && document.activeElement === document.body && connected()) {
+                    controls.find(c => c.id === media.id)?.select.focus({ preventScroll: true });
+                }
+            }
+        }
+        select.addEventListener("change", event => {
+            if (event.isTrusted === false || select.disabled || picker.hidden || !row.isConnected || !connected()) return;
+            const status = select.value;
+            if (status === media.status) return;
+            picker.dataset.status = status;
+            return change(() => updateMediaStatus(media.id, status));
+        });
+        confirmRemoval(false);
+        controls.push({ id: media.id, select, cancel, remove });
+        actions.append(picker, cancel, remove);
+        row.append(info, actions);
+        return row;
+    }
+
+    function render(entries) {
+        const focused = shadow.activeElement;
+        const index = controls.findIndex(c => [c.select, c.cancel, c.remove].includes(focused));
+        const previous = controls[index];
+        const counts = WatchlistCollection.totals(entries);
+        summary.textContent = [
+            entries.length + (entries.length === 1 ? " title" : " titles"),
+            counts.plan_to_watch + " to watch", counts.watching + " watching", counts.watched + " watched"
+        ].join(" · ");
+        controls = [];
+        if (entries.length <= previewSize) expanded = false;
+        expand.hidden = entries.length <= previewSize;
+        expand.textContent = expanded ? "Collapse watchlist" : "Expand watchlist";
+        expand.setAttribute("aria-expanded", String(expanded));
+        const visible = expanded ? entries : entries.slice(0, previewSize);
+        if (visible.length) rows.replaceChildren(...visible.map(createRow));
+        else rows.replaceChildren(element("p", "empty",
+            "Search for a movie or TV show, then choose Add to Watchlist to save it here."));
+
+        // Never take focus from Google's search box.
+        if (previous) {
+            const same = controls.find(c => c.id === previous.id);
+            const nearby = controls[Math.min(index, controls.length - 1)];
+            const target = same && previous.remove === focused ? same.remove : (same || nearby)?.select;
+            (target || title).focus({ preventScroll: true });
+        } else if (focused === expand && expand.hidden) {
+            title.focus({ preventScroll: true });
+        }
+    }
+
+    async function refresh() {
+        const version = ++renderVersion;
+        try {
+            const entries = await getWatchlist();
+            if (version !== renderVersion || !connected()) return;
+            const retryFocused = shadow.activeElement?.className === "retry";
+            snapshot = WatchlistCollection.query(entries);
+            error.replaceChildren();
+            message.replaceChildren();
+            render(snapshot);
+            if (retryFocused) title.focus({ preventScroll: true });
+        } catch {
+            if (version !== renderVersion || !connected()) return;
+            if (!snapshot) summary.textContent = "Watchlist unavailable";
+            const retry = makeButton("Retry", "retry", refresh);
+            const text = snapshot ? "Could not refresh. Showing the last list." : "Could not load the watchlist.";
+            error.replaceChildren(element("span", "", text), retry);
+        }
+    }
+
+    place();
+    const inside = new MutationObserver(scheduleReconcile);
+    inside.observe(shadow, { childList: true });
+    return { connected, place, refresh, destroy() {
+        ++renderVersion;
+        inside.disconnect();
+        host.remove();
+    } };
+}
