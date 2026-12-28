@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" class="popup-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Watchlist</title>
+    <link rel="stylesheet" href="pages.css">
+    <script src="domain/media.js" defer></script>
+    <script src="storage.js" defer></script>
+    <script src="domain/collection.js" defer></script>
+    <script src="ui/controls.js" defer></script>
+    <script src="pages.js" defer></script>
+</head>
+<body data-page="popup" class="popup">
+<main class="shell">
+    <header class="masthead">
+        <h1 id="page-title" tabindex="-1">Watchlist</h1>
+        <span id="total-count">—</span>
+    </header>
+    <p id="summary" class="sr-only" role="status">Loading watchlist…</p>
+    <div id="read-error" class="notice" hidden>
+        <p id="read-message" role="alert"></p>
+        <button type="button" id="retry">Retry</button>
+    </div>
+    <p id="record-warning" class="notice record-warning" role="status" hidden></p>
+    <p id="message" class="notice" role="alert" hidden></p>
+    <section aria-label="Recently added" id="collection" aria-busy="true">
+        <div id="list-heading" class="list-heading" hidden>
+            <h2>Recently added</h2><span id="caption"></span>
+        </div>
+        <div id="watchlist"><p class="loading">Loading watchlist…</p></div>
+    </section>
+    <footer>
+        <button id="open-dashboard" class="primary">Open Dashboard <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></button>
+        <button id="quick-add" aria-label="Add a title in the dashboard">+</button>
+    </footer>
+</main>
+</body>
+</html>
