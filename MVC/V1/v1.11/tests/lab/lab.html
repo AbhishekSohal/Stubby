@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Watchlist · Performance Lab</title>
+    <link rel="stylesheet" href="lab.css">
+    <script src="fixtures.js" defer></script>
+    <script src="lab.js" defer></script>
+</head>
+<body>
+<main>
+    <p class="kicker">Watchlist &nbsp; / &nbsp; V1.9</p>
+    <h1>Performance Lab</h1>
+    <p id="status" role="status">Use this separate test extension with synthetic titles. It has its own storage and no website access.</p>
+    <section id="intro">
+        <h2>Before you start</h2>
+        <p>Keep this tab in front. The test opens the dashboard, popup layout and a local search fixture several times in this tab. It finishes with 1,000 sample titles. Avoid clicking in the pages until this report returns.</p>
+        <p>To capture paint events, start a recording in DevTools → Performance before the run. Stop it when the results appear.</p>
+        <button id="run">Run local checks</button>
+    </section>
+    <section id="results" hidden>
+        <h2>List readiness</h2>
+        <p>Time from requesting the list through two animation frames after rendering. Verify the first usable paint against the recording. The dashboard target is p95 ≤ 500 ms at 100 titles.</p>
+        <table><thead><tr><th>Surface</th><th>Titles</th><th>First (ms)</th><th>Median (ms)</th><th>p95 (ms)</th></tr></thead><tbody id="timings"></tbody></table>
+        <h2>Scripted search activity</h2>
+        <p>Both runs use the same synthetic input and page changes. Frame delays include display refresh time. Real Google results and physical keystrokes require a separate check.</p>
+        <table><thead><tr><th>Scripts</th><th>Observer calls</th><th>Panel scans</th><th>Long tasks</th><th>Input p95 (ms)</th><th>Idle reads</th></tr></thead><tbody id="overhead"></tbody></table>
+        <p><button id="save">Save JSON report</button> <a href="dashboard.html">Browse the 1,000-title fixture ↗</a></p>
+    </section>
+</main>
+</body></html>
