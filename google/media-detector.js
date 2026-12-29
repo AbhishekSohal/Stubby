@@ -119,7 +119,7 @@ function parseMediaPanel(panel) {
 
 // Match whole normalized titles, including title numbers such as "1917".
 // A matching year or type can qualify the title, but cannot replace it.
-function queryMatchesMedia(query, media) {
+function matchMediaQuery(query, media) {
     function words(text) {
         return text.normalize("NFKC").toLowerCase()
             .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
@@ -127,37 +127,48 @@ function queryMatchesMedia(query, media) {
 
     const search = words(query);
     const title = words(media.title);
-    if (!title) return false;
-    if (search === title) return true;
+    if (!title) return null;
+    if (search === title) return { media, yearQualified: false };
 
-    function matchesQualifiedTitle(candidate) {
-        if (!search.startsWith(candidate + " ")) return false;
+    function matchQualifiedTitle(candidate) {
+        if (!search.startsWith(candidate + " ")) return null;
         const suffix = search.slice(candidate.length + 1);
         const year = String(media.year);
         const types = media.type === "movie"
             ? ["movie", "film"]
             : ["tv", "show", "series", "tv show", "tv series", "web series"];
-        return suffix === year || types.some(type =>
-            suffix === type || suffix === type + " " + year || suffix === year + " " + type
-        );
+        if (types.includes(suffix)) return { media, yearQualified: false };
+        if (suffix === year || types.some(type =>
+            suffix === type + " " + year || suffix === year + " " + type
+        )) return { media, yearQualified: true };
+        return null;
     }
 
     // "bear series" can match "The Bear" with a TV panel. A bare "bear"
     // is ambiguous. Only shorten the comparison, never the saved title.
-    if (matchesQualifiedTitle(title)) return true;
-    return title.startsWith("the ") && matchesQualifiedTitle(title.slice(4));
+    return matchQualifiedTitle(title) ||
+        (title.startsWith("the ") ? matchQualifiedTitle(title.slice(4)) : null);
 }
 
-function detectMedia(query, panel, previousPanel = null) {
+function queryMatchesMedia(query, media) {
+    return matchMediaQuery(query, media) !== null;
+}
+
+// Keep query evidence outside the media object sent to the worker.
+function detectMediaMatch(query, panel, previousPanel = null) {
     if (!query.trim() || isWatchlistQuery(query)) return null;
     const media = parseMediaPanel(panel);
-    if (!media || !queryMatchesMedia(query, media)) return null;
+    if (!media) return null;
 
     // During navigation the title may change a frame before the old metadata.
     // Keep the last good snapshot until a complete new pair can be accepted.
     if (previousPanel && panel.title.toLowerCase() !== previousPanel.title.toLowerCase() &&
         panel.subtitle === previousPanel.subtitle) return null;
-    return media;
+    return matchMediaQuery(query, media);
+}
+
+function detectMedia(query, panel, previousPanel = null) {
+    return detectMediaMatch(query, panel, previousPanel)?.media ?? null;
 }
 
 if (typeof module !== "undefined") {

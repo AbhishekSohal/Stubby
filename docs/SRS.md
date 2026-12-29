@@ -383,3 +383,9 @@ Test the clean ZIP and the same-path upgrade independently, including a full res
 FR-03.5, FR-04.2–04.5, FR-04.10 and ADD-04 apply even if a write succeeds and the next list read fails. Keep the last readable list and a visible Retry action. After recovery, an explicit status reversal must reach the worker even when it matches that older list. Check the saved status, visible selection, counts and reopened view together.
 
 A confirmed Remove or Undo must update the initiating view even if the change notification never arrives. If a follow-up read fails, Retry must read the current list without repeating the write. Keep a newer re-add and honor the user's current keyboard focus. These examples clarify the existing requirements.
+
+### V1.12 · Same-title navigation · 30 December 2026
+
+FR-02.7 and FR-01.7 apply when the query changes before the result does. In a single document, if the user drops a matching year and Google still displays the previously qualified edition, the first activation may only choose the visible year. Saving requires a separate explicit Add for that year and a fresh check of the query and panel. If the result changes before Add, the old control must do nothing.
+
+A matching new edition, an explicit matching year and a fresh ordinary title search keep one-click Add. A conflicting year gives no action. Check both orders of arrival, unchanged results, Back and the existing TV aliases. See [T-014](RTM.md) for evidence and outstanding live checks.

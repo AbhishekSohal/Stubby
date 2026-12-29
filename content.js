@@ -29,16 +29,22 @@ function clearInjectedUI() {
 }
 
 // The same check runs before rendering and immediately before a save.
-// Retain only the last accepted text, never the previous result's DOM nodes.
+// Only reconciliation commits the snapshot. A stale click cannot change it.
 function currentPageMatch() {
     const query = getSearchQuery();
     if (query !== activeQuery || !query.trim() || isWatchlistQuery(query)) return null;
     const fields = readPanelElements();
     const panel = readPanel(document, fields);
-    const media = detectMedia(query, panel, lastAcceptedPanel);
-    if (!media) return null;
-    lastAcceptedPanel = panel;
-    return { media, fields, key: "media:" + generateMediaId(media) };
+    const match = detectMediaMatch(query, panel, lastAcceptedPanel);
+    if (!match) return null;
+    const { media, yearQualified } = match;
+    const key = "media:" + generateMediaId(media);
+
+    // A broader query can still match the previous edition. Keep asking about
+    // that key across mutations, even if Google clones the old panel.
+    const confirmYear = !yearQualified && lastAcceptedPanel?.qualifiedKey === key;
+    const snapshot = { ...panel, qualifiedKey: yearQualified || confirmYear ? key : null };
+    return { media, fields, key, confirmYear, snapshot };
 }
 
 function reconcilePage() {
@@ -65,7 +71,10 @@ function reconcileView() {
     }
 
     const match = currentPageMatch();
-    if (match && action?.matches(match)) return;
+    if (match) {
+        lastAcceptedPanel = match.snapshot;
+        if (action?.matches(match)) return;
+    }
     action?.destroy();
     action = null;
     if (match) {

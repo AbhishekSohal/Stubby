@@ -1,5 +1,5 @@
 // One instance per accepted result. Its state and pending reads belong to that result.
-function createWatchlistAction({ media, fields, key }) {
+function createWatchlistAction({ media, fields, key, confirmYear }) {
     const query = getSearchQuery();
     const { title, header } = fields;
     const host = document.createElement("span");
@@ -80,15 +80,19 @@ function createWatchlistAction({ media, fields, key }) {
     }
 
     function matches(match) {
-        return live() && key === match.key && title === match.fields.title &&
+        return live() && key === match.key && confirmYear === match.confirmYear &&
+            title === match.fields.title &&
             header === match.fields.header && fields.subtitle === match.fields.subtitle &&
             (host.dataset.layout === "beside" ? title.nextElementSibling === host : host.parentElement === header);
     }
 
     function display(next) {
         const labels = {
-            checking: "Checking watchlist…", ready: "Add to Watchlist",
-            saving: "Saving…", saved: "Added to Watchlist",
+            checking: "Checking watchlist…",
+            chooseYear: "Use " + media.year + " edition?",
+            ready: confirmYear ? "Add " + media.year + " to Watchlist" : "Add to Watchlist",
+            saving: "Saving…",
+            saved: confirmYear ? media.year + " · Added to Watchlist" : "Added to Watchlist",
             readError: "Check failed · Retry", saveError: "Save failed · Retry",
             quotaError: "Storage full · Retry", recordError: "Unreadable entry · Recheck",
             connectionError: "Check status · Retry"
@@ -111,7 +115,9 @@ function createWatchlistAction({ media, fields, key }) {
         const version = ++readVersion;
         try {
             const saved = await isMediaSaved(media);
-            if (version === readVersion && live()) display(saved ? "saved" : "ready");
+            if (version === readVersion && live()) {
+                display(saved ? "saved" : confirmYear ? "chooseYear" : "ready");
+            }
         } catch (error) {
             if (version === readVersion && live()) {
                 display(error.code === "UNREADABLE" ? "recordError" : "readError");
@@ -119,11 +125,19 @@ function createWatchlistAction({ media, fields, key }) {
         }
     }
 
+    // A held Enter key or the second half of a double-click is one gesture.
+    if (confirmYear) button.addEventListener("keydown", event => {
+        if (event.key === "Enter" && event.repeat) event.preventDefault();
+    });
+
     button.addEventListener("click", async event => {
         event.stopPropagation();
-        if (button.disabled || event.isTrusted === false) return;
+        if (button.disabled || event.isTrusted === false || (confirmYear && event.detail > 1)) return;
         const current = currentPageMatch();
         if (!current || !matches(current)) return scheduleReconcile();
+        // Choosing the visible year never writes. A separate Add must pass
+        // the same live query, edition and node checks again.
+        if (state === "chooseYear") return display("ready");
         if (["readError", "recordError", "connectionError"].includes(state)) {
             display("checking");
             return refresh();

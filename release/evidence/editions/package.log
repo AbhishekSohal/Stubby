@@ -1,0 +1,8 @@
+Automated run passed 179 tests, four smoke groups and 57 V1 mappings.
+The archived sync build record matches the previous ZIP and regression report.
+All 27 current runtime files match the new package record and regression report.
+Previous SHA-256 82f2b54befe8d93a637d2afcecab011c531c4c30cd9e2ae4a1f63b4b5120990d
+Current SHA-256 633834848d530c8393d01f01e208e4b0436ae3abf57555454cc7dda285b3d8ea
+Changed runtime files — content.js, google/media-detector.js, google/watchlist-button.js
+Verifier rejected extra candidate as expected.
+Verifier rejected altered candidate as expected.

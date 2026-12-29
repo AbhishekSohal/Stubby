@@ -3,9 +3,9 @@ const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 const assert=require("node:assert/strict");
 const file=path.join(__dirname,"../google/media-detector.js");
 const current=fs.readFileSync(file,"utf8");
-const rule='return title.startsWith("the ") && matchesQualifiedTitle(title.slice(4));';
+const rule='title.startsWith("the ")';
 assert.equal(current.split(rule).length,2,"The implementation changed. Update the example before using it.");
-const broken=current.replace(rule,"return false;");
+const broken=current.replace(rule,"false");
 const detector=source=>vm.runInNewContext(source+"\ndetectMedia");
 const panel={title:"The Bear",subtitle:"2022 · Drama · 5 seasons"};
 function check(detect){
