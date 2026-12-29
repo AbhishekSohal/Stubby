@@ -371,3 +371,81 @@ test("T-027 · Editing the sole filtered match updates counts without erasing th
     dash.findText("Clear filters").click();
     assert.deepEqual(getTitles(dash),["Breaking Bad","Interstellar"]);
 });
+
+// Another view has already saved the requested value. Skip its notification
+// here to reproduce the gap between a successful command and a storage event.
+for (const view of ["popup", "dashboard", "my watchlist"]) {
+    test("T-022–024 · " + view + " reconciles a no-op status before the next edit", async () => {
+        const b = makeBrowser();
+        const [entry] = populate(b, 1);
+        const key = "media:" + entry.id;
+        const page = b.open(view);
+        await flush();
+        const select = selects(page)[0];
+        const stored = media.changeStatus(entry, "watching", when(8));
+        b.db[key] = stored;
+        let writes = 0;
+        const save = b.chrome.storage.local.set;
+        b.chrome.storage.local.set = data => { writes++; return save(data); };
+
+        await change(select, "watching");
+        assert.equal(writes, 0);
+        assert.deepEqual(b.db[key], stored);
+        const summary = view === "popup" ? page.get("summary") : page.byClass("summary")[0];
+        const watching = view === "dashboard" ? page.get("watching-count").textContent
+            : summary.textContent.match(/(\d+) watching/)[1];
+        await change(select, "plan_to_watch");
+        assert.equal(b.db[key].status, "plan_to_watch", "the second selection must persist");
+        assert.equal(Number(watching), 1);
+        assert.equal(writes, 1);
+        assert.equal(selects(page)[0].value, "plan_to_watch");
+    });
+}
+
+for (const destination of ["search", "dismiss"]) {
+    test("T-030, T-050 · Delayed Undo keeps keyboard focus on " + destination, async () => {
+        const b = makeBrowser();
+        populate(b, 1);
+        const page = b.open("dashboard");
+        await flush();
+        await removeFirst(page);
+        const undo = page.findText("Undo"), dismiss = page.findText("Dismiss");
+        const search = page.get("search-titles");
+        const save = b.chrome.storage.local.set;
+        const hold = Promise.withResolvers();
+        b.chrome.storage.local.set = async data => { await hold.promise; return save(data); };
+        undo.focus();
+        const pending = undo.click();
+        assert(undo.disabled);
+        assert.equal(page.doc.activeElement, page.doc.body);
+        if (destination === "search") search.focus();
+        hold.resolve();
+        await pending;
+        await flush();
+        assert(undo.hidden);
+        assert(page.doc.activeElement === (destination === "search" ? search : dismiss));
+    });
+}
+
+test("T-030, T-050 · Google Undo respects focus inside its shadow root", async () => {
+    const b = makeBrowser();
+    populate(b, 2);
+    const page = b.open("my watchlist");
+    await flush();
+    const host = page.get("watchlist-container");
+    const shadow = host.shadowRoot;
+    const undo = page.findText("Undo");
+    // The harness exposes shadow focus directly. Model the host seen by document.
+    undo.getRootNode = () => shadow;
+    for (const move of [false, true]) {
+        await removeFirst(page);
+        host.focus();
+        undo.focus();
+        const pending = undo.click();
+        const select = selects(page)[0];
+        if (move) select.focus();
+        await pending;
+        await flush();
+        assert(shadow.activeElement === (move ? select : page.findText("Dismiss")));
+    }
+});

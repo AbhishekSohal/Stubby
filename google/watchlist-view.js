@@ -228,7 +228,11 @@ function createWatchlistView() {
             const status = select.value;
             if (status === media.status) return;
             picker.dataset.status = status;
-            return change(() => updateMediaStatus(media.id, status));
+            return change(async () => {
+                await updateMediaStatus(media.id, status);
+                // Reconcile a successful no-op even if no storage event arrives.
+                if (connected() && media.status !== status) await refresh();
+            });
         });
         confirmRemoval(false);
         function update(next) {

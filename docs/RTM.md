@@ -249,6 +249,7 @@ Copy the blank row for each run. Use the same Run ID in the applicable test and 
 | LIVE10 / pending | T-031, T-032, T-034, T-041, T-047, T-050, T-056, T-059 and live flows | V1.10 | Installed Chrome | Follow the separate browser guide and record OS, full version and channel. | NR | [Chrome checks](../tests/browser/GUIDE.md) | Developer to record results |
 | DOC11 / 2026-12-29 | E-V1.11, 57 V1 rows | V1.11, manifest 0.2.0 | Node 24, Linux, simulated Chrome | Reviewed 21 unchanged application files, 28 sender/action pairs, data example, queued progress and local links. 134 tests and four smoke groups passed. | PASS documentation and automation | [Documentation checks](review/checks.log) and [regression summary](review/regression.log) | Abhishek Sohal to review LIVE10 before beta sign-off |
 | BETA12 / 2026-12-29 | E-V1.12, all 57 V1 items | Stubby 0.3.0 | Node 24, Linux, simulated Chrome and ZIP inspection | 27 runtime files, 138 checks and 4 smoke groups pass | PASS automated | See [evidence](../release/evidence/run/report.json) | Rerun against every new candidate |
+| PR1 / 2026-12-29 | E-V1.12, T-022–024, T-030, T-050 | Stubby 0.3.0 revised | Node 24, Linux, simulated Chrome and ZIP inspection | 144 tests, 4 smoke groups and 57 V1 mappings pass | PASS automated | [Revised matrix](../release/evidence/pr1/matrix.md) and [package checks](../release/evidence/pr1/package.log) | Repeat installed checks on this ZIP |
 | LIVE12 / pending | E-V1.12, LIVE10 | Stubby 0.3.0 | Stable desktop Chrome | Install, upgrade, restart, profile isolation, performance, actual searches and tester feedback | Pending | See [procedure](../release/START-HERE.md) | Record installed evidence separately |
 | STORE12 / pending | E-V1.12 | Stubby 0.3.0 | Publisher review | Review privacy, screenshots and public release conditions | Hold | Record submission, decision and publication separately | Recheck before submission |
 
@@ -284,7 +285,7 @@ The [57-row automated matrix](regression/run/matrix.md) is the RC10 supplement t
 
 ## E-V1.12 verification
 
-BETA12 ties the [runtime package record](../release/evidence/build.json) to the [current 57-row matrix](../release/evidence/run/matrix.md). The candidate uses the same domain rules, service, repository, messaging and Google code as V1.11. Four release tests check branding, compatibility, disclosure links and the package boundary. These tests add no product requirements.
+BETA12 links the [original beta](../release/evidence/before-pr1.json) with its [first matrix](../release/evidence/run/matrix.md). PR1 links the [revised package](../release/evidence/build.json) with the [current matrix](../release/evidence/pr1/matrix.md). Three UI scripts changed to refresh status after a successful command with no write and to preserve focus after Undo. The service, domain, repository, messaging and permissions are unchanged. No requirements were added.
 
 LIVE12 carries forward the open LIVE10 evidence. Collect both installed reports, same-ID and browser-exit observations, actual UI behavior on the ordinary package, performance observations and tester feedback. STORE12 requires the [privacy and listing review](../release/STORE.md), real screenshots, decision on blockers, approved version and recorded store outcome. See the [live record](../release/SIGNOFF.md). No new exceptions.
 

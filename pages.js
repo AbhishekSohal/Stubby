@@ -147,8 +147,11 @@ function createRow() {
         const next = select.value;
         if (next === status || row.busy) return;
         row.picker.dataset.status = next;
-        return edit(row, () => updateMediaStatus(id, next),
-            "Could not update " + title + ". Try changing the status again.");
+        return edit(row, async () => {
+            await updateMediaStatus(id, next);
+            // A value already saved by another view produces no new storage event.
+            if (row.entry.status !== next) await refreshWatchlist();
+        }, "Could not update " + title + ". Try changing the status again.");
     });
     if (!isPopup) {
         title.type = "button";

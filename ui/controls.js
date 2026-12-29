@@ -64,7 +64,11 @@ const WatchlistControls = (() => {
         const undo = button("Undo", "undo", async () => {
             if (!record || !live()) return;
             const snapshot = record;
+            // Google hosts this control in a shadow root. Check focus inside it.
+            const root = undo.getRootNode?.() ?? document;
+            const hadFocus = root.activeElement === undo;
             undo.disabled = true;
+            const lostFocus = hadFocus && document.activeElement === document.body;
             try {
                 const restored = await restoreMedia(snapshot);
                 if (record !== snapshot) return;
@@ -72,8 +76,10 @@ const WatchlistControls = (() => {
                 text.textContent = restored
                     ? "Restored " + snapshot.title + "."
                     : "Already saved. The newer copy was kept.";
+                const moveFocus = root.activeElement === undo ||
+                    (lostFocus && document.activeElement === document.body);
                 undo.hidden = true;
-                close.focus({ preventScroll: true });
+                if (moveFocus) close.focus({ preventScroll: true });
             } catch (error) {
                 if (record === snapshot) text.textContent = failureText(error, "Could not restore this title. Try Undo again.");
             } finally {
