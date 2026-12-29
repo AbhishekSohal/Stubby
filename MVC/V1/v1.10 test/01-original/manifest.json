@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Watchlist QA Original",
+  "version": "0.2.0",
+  "description": "Save and manage movies and TV shows",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "My Watchlist"
+  },
+  "options_page": "checks.html"
+}

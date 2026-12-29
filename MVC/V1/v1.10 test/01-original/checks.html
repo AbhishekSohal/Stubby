@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchlist · Chrome checks</title>
+<link rel="stylesheet" href="checks.css">
+<script src="snapshot.js" defer></script>
+<script src="checks.js" defer></script>
+<script src="storage.js" defer></script>
+</head>
+<body>
+<main>
+<p class="eyebrow">WATCHLIST &nbsp; / &nbsp; V1.10</p>
+<h1 id="heading">Chrome checks</h1>
+<p id="intro">Use a separate test profile. This check works with disposable titles and keeps its report on this device.</p>
+<section id="legacy" hidden>
+<h2>Prepare profile A</h2>
+<p>The original PoC will save 20 sample movies and shows in an empty test profile. Keep the folder path and extension ID when upgrading. The next build will check every key and field.</p>
+<button id="seed">Save 20 sample titles</button>
+</section>
+<section id="candidate" hidden>
+<h2>Profile A · Upgrade and restart</h2>
+<p>After copying the candidate over the original test folder and reloading, compare the 20 titles. Fully exit Chrome, reopen this page from Extension options and compare again. Keep this tab visible as it cycles through the views.</p>
+<button id="compare">Compare 20 titles</button>
+<h2>Profile B · Clean installation</h2>
+<p>In a second, empty test profile, load the same upgraded folder. This checks the empty dashboard, adds one sample film through the form and verifies a popup status change after reopening. Run once on a fresh profile.</p>
+<button id="clean">Test a clean install</button>
+</section>
+<p id="status" role="status"></p>
+<section id="history" hidden>
+<h2>Local results</h2>
+<ol id="runs"></ol>
+<button id="export">Save JSON report</button>
+</section>
+<p class="note">The report contains check names, outcomes, dates and browser information. It excludes titles, IDs and search terms. You can inspect the report before sharing it.</p>
+</main>
+</body>
+</html>

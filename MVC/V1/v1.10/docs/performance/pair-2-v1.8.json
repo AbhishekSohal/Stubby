@@ -1,0 +1,148 @@
+{
+  "environment": {
+    "node": "v24.24.0",
+    "system": "linux x64",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logicalCPUs": 9,
+    "ramMiB": 9967
+  },
+  "scope": "Simulated DOM, worker and memory storage. Milliseconds to next event-loop turn. No paint.",
+  "timing": {
+    "dashboard": {
+      "first": 27.826,
+      "median": 14.622,
+      "p95": 54.114,
+      "samples": [
+        11.305,
+        11.59,
+        13.053,
+        20.036,
+        16.676,
+        21.428,
+        6.67,
+        21.204,
+        7.907,
+        10.115,
+        13.503,
+        15.741,
+        19.496,
+        9.913,
+        29.171,
+        6.812,
+        9.91,
+        23.817,
+        272.21,
+        54.114
+      ]
+    },
+    "popup": {
+      "first": 30.526,
+      "median": 13.553,
+      "p95": 34.309,
+      "samples": [
+        23.132,
+        34.309,
+        20.778,
+        18.271,
+        19.846,
+        21.874,
+        12.98,
+        17.687,
+        23.326,
+        183.167,
+        10.203,
+        6.875,
+        6.033,
+        5.014,
+        4.764,
+        5.632,
+        8.742,
+        14.126,
+        6.908,
+        6.007
+      ]
+    },
+    "my watchlist": {
+      "first": 9.123,
+      "median": 13.093499999999999,
+      "p95": 22.291,
+      "samples": [
+        4.521,
+        5.895,
+        6.449,
+        8.842,
+        6.603,
+        20.394,
+        29.749,
+        14.276,
+        10.531,
+        18.489,
+        17.612,
+        11.911,
+        8.681,
+        18.368,
+        20.681,
+        9.814,
+        8.334,
+        19.635,
+        22.291,
+        17.909
+      ]
+    }
+  },
+  "workload": [
+    {
+      "size": 100,
+      "initialDashboardElements": 1374,
+      "expandMs": 20.938,
+      "editMs": 127.225,
+      "fullReadsForEdit": 3,
+      "newGoogleElements": 1200,
+      "replacedRows": 100,
+      "dashboardLabelWrites": 100,
+      "flipboardPressedWrites": 100
+    },
+    {
+      "size": 500,
+      "initialDashboardElements": 6574,
+      "expandMs": 39.333,
+      "editMs": 103.733,
+      "fullReadsForEdit": 3,
+      "newGoogleElements": 6000,
+      "replacedRows": 500,
+      "dashboardLabelWrites": 500,
+      "flipboardPressedWrites": 500
+    },
+    {
+      "size": 1000,
+      "initialDashboardElements": 13074,
+      "expandMs": 58.171,
+      "editMs": 614.998,
+      "fullReadsForEdit": 3,
+      "newGoogleElements": 12000,
+      "replacedRows": 1000,
+      "dashboardLabelWrites": 1000,
+      "flipboardPressedWrites": 1000
+    }
+  ],
+  "mutationFixture": [
+    {
+      "enabled": false,
+      "textChanges": 40,
+      "callbacks": 0,
+      "scans": 0,
+      "timers": 0,
+      "storageMessages": 0,
+      "elapsedMs": 0.009
+    },
+    {
+      "enabled": true,
+      "textChanges": 40,
+      "callbacks": 40,
+      "scans": 80,
+      "timers": 40,
+      "storageMessages": 0,
+      "elapsedMs": 10.354
+    }
+  ]
+}
