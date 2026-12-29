@@ -1,0 +1,8 @@
+Verified Stubby-V1.12-Beta.zip with 27 runtime files
+SHA-256 ed5e3a73744cfc653e5c55fcc4254b041b14cabf9e71bc06f435805f19d566b5
+PASS · 15 application scripts and the permissions, injection rules, worker and extension CSP match V1.11.
+PASS · Runtime archive matches all 27 hashes in the V1.12 automated run.
+PASS · Verifier rejected extra-test-file.
+PASS · Verifier rejected mismatched-script.
+PASS · Verifier rejected missing-icon.
+PASS · Instrumented Chrome candidate matches the ordinary build except for the documented manifest, page hooks and added QA assets.

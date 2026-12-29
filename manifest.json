@@ -1,0 +1,47 @@
+{
+    "manifest_version": 3,
+    "name": "Stubby",
+    "version": "0.3.0",
+    "description": "Save movies and TV shows from Google Search. Type \"my watchlist\" to see your list, or manage it in the dashboard.",
+    "permissions": [
+        "storage"
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Stubby · My Watchlist",
+        "default_icon": {
+            "16": "icons/16.png",
+            "32": "icons/32.png",
+            "48": "icons/48.png"
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://www.google.com/search*"
+            ],
+            "js": [
+                "domain/media.js",
+                "storage.js",
+                "domain/collection.js",
+                "ui/controls.js",
+                "google/media-detector.js",
+                "google/watchlist-view.js",
+                "google/watchlist-button.js",
+                "content.js"
+            ]
+        }
+    ],
+    "background": {
+        "service_worker": "background/service-worker.js"
+    },
+    "content_security_policy": {
+        "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    },
+    "icons": {
+        "16": "icons/16.png",
+        "32": "icons/32.png",
+        "48": "icons/48.png",
+        "128": "icons/128.png"
+    }
+}

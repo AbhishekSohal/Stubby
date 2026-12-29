@@ -1,0 +1,24 @@
+{
+    "manifest_version": 3,
+    "name": "Watchlist PoC",
+    "version": "0.2.0",
+    "description": "Save and manage movies and TV shows",
+    "permissions": ["storage"],
+
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "My Watchlist"
+    },
+
+    "content_scripts": [
+        {
+            "matches": [
+                "https://www.google.com/search*"
+            ],
+            "js": [
+                "storage.js",
+                "content.js"
+            ]
+        }
+    ]
+}

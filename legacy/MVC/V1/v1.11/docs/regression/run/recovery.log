@@ -1,0 +1,18 @@
+1. A partial read
+   Stored keys = 2
+   Visible title = Interstellar
+   Warning = 1 saved entry could not be read. It was left untouched.
+
+2. Simulate a write rejection
+   Requested watched. Visible = plan_to_watch Stored = plan_to_watch
+   Recovery = Storage is full. Free space before trying again.
+
+3. Restore the simulated storage adapter and retry
+   Visible = watched Stored = watched
+   Request order = LIST -> UPDATE_STATUS -> UPDATE_STATUS -> LIST
+
+4. An unrelated Google search in a separate simulation
+   Extension messages = 0 Saved keys = 0
+   Extension logs = 0 Fetch requests = 0
+
+All checks passed. This demo only used disposable in-memory data.

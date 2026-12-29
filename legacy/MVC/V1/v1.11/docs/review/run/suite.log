@@ -1,0 +1,814 @@
+TAP version 13
+# Subtest: T-044 T-046 T-047 · Check packages isolate the original writer and preserve all candidate runtime scripts
+ok 1 - T-044 T-046 T-047 · Check packages isolate the original writer and preserve all candidate runtime scripts
+  ---
+  duration_ms: 118.464337
+  type: 'test'
+  ...
+# Subtest: T-041 T-047 · Guide checks all fields, rejects a same-session repeat and detects timestamp-only damage
+ok 2 - T-041 T-047 · Guide checks all fields, rejects a same-session repeat and detects timestamp-only damage
+  ---
+  duration_ms: 675.965611
+  type: 'test'
+  ...
+# Subtest: T-031 T-047 · Clean guide edits through the candidate UI and refuses occupied stores
+ok 3 - T-031 T-047 · Clean guide edits through the candidate UI and refuses occupied stores
+  ---
+  duration_ms: 138.926757
+  type: 'test'
+  ...
+# Subtest: T-001 T-002 · DET-01 independently read the two nested branches in the live Google layout
+ok 4 - T-001 T-002 · DET-01 independently read the two nested branches in the live Google layout
+  ---
+  duration_ms: 76.634545
+  type: 'test'
+  ...
+# Subtest: T-001 T-002 · DET-01 parse Google's U+2027 separator in a flat header
+ok 5 - T-001 T-002 · DET-01 parse Google's U+2027 separator in a flat header
+  ---
+  duration_ms: 61.067551
+  type: 'test'
+  ...
+# Subtest: T-001 T-002 · DET-01 replay both observed movie and TV headers end to end
+ok 6 - T-001 T-002 · DET-01 replay both observed movie and TV headers end to end
+  ---
+  duration_ms: 2.703513
+  type: 'test'
+  ...
+# Subtest: T-001 T-002 · DET-01 reject boundaries, excessive nesting and competing results
+ok 7 - T-001 T-002 · DET-01 reject boundaries, excessive nesting and competing results
+  ---
+  duration_ms: 6.70251
+  type: 'test'
+  ...
+# Subtest: T-001/T-003 use the displayed title, including casing, for qualified searches
+ok 8 - T-001/T-003 use the displayed title, including casing, for qualified searches
+  ---
+  duration_ms: 8.620085
+  type: 'test'
+  ...
+# Subtest: T-002 classify Breaking Bad and Dark as TV without a duration
+ok 9 - T-002 classify Breaking Bad and Dark as TV without a duration
+  ---
+  duration_ms: 3.761872
+  type: 'test'
+  ...
+# Subtest: T-003 · DET-02 · A matching type or year permits omitting a leading The
+ok 10 - T-003 · DET-02 · A matching type or year permits omitting a leading The
+  ---
+  duration_ms: 4.06413
+  type: 'test'
+  ...
+# Subtest: T-003 · DET-02 · Omission still requires every other word and compatible qualifiers
+ok 11 - T-003 · DET-02 · Omission still requires every other word and compatible qualifiers
+  ---
+  duration_ms: 50.484045
+  type: 'test'
+  ...
+# Subtest: T-004 certification spacing and rating digits stay out of the year
+ok 12 - T-004 certification spacing and rating digits stay out of the year
+  ---
+  duration_ms: 18.056665
+  type: 'test'
+  ...
+# Subtest: T-005 whole runtime fields accept short, long and minute-only forms
+ok 13 - T-005 whole runtime fields accept short, long and minute-only forms
+  ---
+  duration_ms: 4.228709
+  type: 'test'
+  ...
+# Subtest: T-007 a bare runtime needs a film label or certification, a season count can stand alone
+ok 14 - T-007 a bare runtime needs a film label or certification, a season count can stand alone
+  ---
+  duration_ms: 0.441951
+  type: 'test'
+  ...
+# Subtest: T-004 · Whitespace, formatting marks, bullets and title punctuation preserve display text
+ok 15 - T-004 · Whitespace, formatting marks, bullets and title punctuation preserve display text
+  ---
+  duration_ms: 43.698411
+  type: 'test'
+  ...
+# Subtest: T-006 unrelated searches and incomplete page states yield null
+ok 16 - T-006 unrelated searches and incomplete page states yield null
+  ---
+  duration_ms: 4.646325
+  type: 'test'
+  ...
+# Subtest: T-007 conflicting query years, types and partial titles cannot reuse a panel
+ok 17 - T-007 conflicting query years, types and partial titles cannot reuse a panel
+  ---
+  duration_ms: 4.629353
+  type: 'test'
+  ...
+# Subtest: T-007/T-052 reject malformed, conflicting, reordered and non-media details
+ok 18 - T-007/T-052 reject malformed, conflicting, reordered and non-media details
+  ---
+  duration_ms: 21.121266
+  type: 'test'
+  ...
+# Subtest: T-007 multiple matching or conflicting fields never pick the first one
+ok 19 - T-007 multiple matching or conflicting fields never pick the first one
+  ---
+  duration_ms: 13.664467
+  type: 'test'
+  ...
+# Subtest: T-052 support siblings and a heading wrapper, never merge independent cards
+ok 20 - T-052 support siblings and a heading wrapper, never merge independent cards
+  ---
+  duration_ms: 0.645914
+  type: 'test'
+  ...
+# Subtest: T-052 missing or renamed selectors produce no candidate
+ok 21 - T-052 missing or renamed selectors produce no candidate
+  ---
+  duration_ms: 0.148279
+  type: 'test'
+  ...
+# Subtest: T-015 only the reserved phrase ignores case and surrounding spaces
+ok 22 - T-015 only the reserved phrase ignores case and surrounding spaces
+  ---
+  duration_ms: 0.305033
+  type: 'test'
+  ...
+# Subtest: T-014 · NAV-01 a prior title can return, but a half-updated pair is suppressed
+ok 23 - T-014 · NAV-01 a prior title can return, but a half-updated pair is suppressed
+  ---
+  duration_ms: 0.220655
+  type: 'test'
+  ...
+# Subtest: T-003 T-012 · DET-02 · Save via bear series, then revisit the bear without creating a duplicate
+ok 24 - T-003 T-012 · DET-02 · Save via bear series, then revisit the bear without creating a duplicate
+  ---
+  duration_ms: 163.653109
+  type: 'test'
+  ...
+# Subtest: T-003 T-012 · DET-02 · A changed panel cannot be saved from an old bear series button
+ok 25 - T-003 T-012 · DET-02 · A changed panel cannot be saved from an old bear series button
+  ---
+  duration_ms: 60.357314
+  type: 'test'
+  ...
+# Subtest: T-008 · Resize moves a single host, preserving the title, button and reads
+ok 26 - T-008 · Resize moves a single host, preserving the title, button and reads
+  ---
+  duration_ms: 25.31993
+  type: 'test'
+  ...
+# Subtest: T-054 · Replacing the header for the same ID invalidates its old button
+ok 27 - T-054 · Replacing the header for the same ID invalidates its old button
+  ---
+  duration_ms: 20.317254
+  type: 'test'
+  ...
+# Subtest: T-012 · During a delayed initial read there is no writable Add action
+ok 28 - T-012 · During a delayed initial read there is no writable Add action
+  ---
+  duration_ms: 21.17702
+  type: 'test'
+  ...
+# Subtest: T-010 and T-045 · A double activation during a delayed save sends one ADD
+ok 29 - T-010 and T-045 · A double activation during a delayed save sends one ADD
+  ---
+  duration_ms: 16.996371
+  type: 'test'
+  ...
+# Subtest: T-010 · Read retry only checks, failed save never claims success and retry works
+ok 30 - T-010 · Read retry only checks, failed save never claims success and retry works
+  ---
+  duration_ms: 23.871575
+  type: 'test'
+  ...
+# Subtest: T-013 · Dashboard removal immediately updates only the matching action
+ok 31 - T-013 · Dashboard removal immediately updates only the matching action
+  ---
+  duration_ms: 170.027763
+  type: 'test'
+  ...
+# Subtest: T-014 · Navigating mid-save cannot paint the next title as saved
+ok 32 - T-014 · Navigating mid-save cannot paint the next title as saved
+  ---
+  duration_ms: 76.311806
+  type: 'test'
+  ...
+# Subtest: T-014 · A page restored from cache rereads its state after missed changes
+ok 33 - T-014 · A page restored from cache rereads its state after missed changes
+  ---
+  duration_ms: 113.323456
+  type: 'test'
+  ...
+# Subtest: T-016 and T-054 · Late results retain the original link, one list and two rows
+ok 34 - T-016 and T-054 · Late results retain the original link, one list and two rows
+  ---
+  duration_ms: 39.017158
+  type: 'test'
+  ...
+# Subtest: T-016 · Failed list read is distinct from an empty list and can be retried
+ok 35 - T-016 · Failed list read is distinct from an empty list and can be retried
+  ---
+  duration_ms: 19.014285
+  type: 'test'
+  ...
+# Subtest: T-012 · A late negative reply cannot enable Add after another tab saved
+ok 36 - T-012 · A late negative reply cannot enable Add after another tab saved
+  ---
+  duration_ms: 45.073834
+  type: 'test'
+  ...
+# Subtest: T-016 · A late empty list reply cannot replace newer rows
+ok 37 - T-016 · A late empty list reply cannot replace newer rows
+  ---
+  duration_ms: 29.926018
+  type: 'test'
+  ...
+# Subtest: T-016 · A failed removal keeps the row, retries safely and returns to empty
+ok 38 - T-016 · A failed removal keeps the row, retries safely and returns to empty
+  ---
+  duration_ms: 27.353
+  type: 'test'
+  ...
+# Subtest: Lab build is offline, links all assets and adds LIST only for its fixture
+ok 39 - Lab build is offline, links all assets and adds LIST only for its fixture
+  ---
+  duration_ms: 70.039026
+  type: 'test'
+  ...
+# Subtest: Lab refuses to seed a store with unexpected data
+ok 40 - Lab refuses to seed a store with unexpected data
+  ---
+  duration_ms: 87.20357
+  type: 'test'
+  ...
+# Subtest: Lab driver completes three sets of 21 reads, two activity runs and both capacity checks
+ok 41 - Lab driver completes three sets of 21 reads, two activity runs and both capacity checks
+  ---
+  duration_ms: 664.539283
+  type: 'test'
+  ...
+# Subtest: T-026–029 · Match, combine, order and count without rewriting input
+ok 42 - T-026–029 · Match, combine, order and count without rewriting input
+  ---
+  duration_ms: 57.500034
+  type: 'test'
+  ...
+# Subtest: T-026–029 · Dashboard controls work together and never send a write or another read
+ok 43 - T-026–029 · Dashboard controls work together and never send a write or another read
+  ---
+  duration_ms: 149.819641
+  type: 'test'
+  ...
+# Subtest: T-022–025 · Google, dashboard and popup agree on all three states and dates
+ok 44 - T-022–025 · Google, dashboard and popup agree on all three states and dates
+  ---
+  duration_ms: 107.297999
+  type: 'test'
+  ...
+# Subtest: T-025, T-030 · Restore a completed title in either view with every original field
+ok 45 - T-025, T-030 · Restore a completed title in either view with every original field
+  ---
+  duration_ms: 153.335163
+  type: 'test'
+  ...
+# Subtest: T-030 · Keep a newer copy, keep Undo on a failed write and replace only the most recent slot
+ok 46 - T-030 · Keep a newer copy, keep Undo on a failed write and replace only the most recent slot
+  ---
+  duration_ms: 57.270966
+  type: 'test'
+  ...
+# Subtest: T-053 · Strict manual input and duplicate protection after detection in a Google fixture
+ok 47 - T-053 · Strict manual input and duplicate protection after detection in a Google fixture
+  ---
+  duration_ms: 27.261919
+  type: 'test'
+  ...
+# Subtest: T-053 · A failed manual write keeps input and retry renders title text literally
+ok 48 - T-053 · A failed manual write keeps input and retry renders title text literally
+  ---
+  duration_ms: 83.227528
+  type: 'test'
+  ...
+# Subtest: T-057 · Random choices exclude completed and repeated titles, including zero and one
+ok 49 - T-057 · Random choices exclude completed and repeated titles, including zero and one
+  ---
+  duration_ms: 18.263512
+  type: 'test'
+  ...
+# Subtest: T-057 · The dashboard board follows selection, steps and filters without marking anything watched
+ok 50 - T-057 · The dashboard board follows selection, steps and filters without marking anything watched
+  ---
+  duration_ms: 70.09999
+  type: 'test'
+  ...
+# Subtest: T-057 · A new flip replaces an unfinished turn and allows single-title replay
+ok 51 - T-057 · A new flip replaces an unfinished turn and allows single-title replay
+  ---
+  duration_ms: 150.466842
+  type: 'test'
+  ...
+# Subtest: T-058 · Expand every saved title inline, keep expansion after an edit and open the fixed dashboard
+ok 52 - T-058 · Expand every saved title inline, keep expansion after an edit and open the fixed dashboard
+  ---
+  duration_ms: 157.311708
+  type: 'test'
+  ...
+# Subtest: T-059 · Local assets, both themes, reduced motion and existing manifest scope
+ok 53 - T-059 · Local assets, both themes, reduced motion and existing manifest scope
+  ---
+  duration_ms: 62.237341
+  type: 'test'
+  ...
+# Subtest: T-057 · A grapheme stays in one cell and full title remains accessible
+ok 54 - T-057 · A grapheme stays in one cell and full title remains accessible
+  ---
+  duration_ms: 20.030787
+  type: 'test'
+  ...
+# Subtest: T-058 · Google failed status write rolls back and a stale dashboard control cannot open a tab
+ok 55 - T-058 · Google failed status write rolls back and a stale dashboard control cannot open a tab
+  ---
+  duration_ms: 44.955521
+  type: 'test'
+  ...
+# Subtest: T-027 · Editing the sole filtered match updates counts without erasing the rest
+ok 56 - T-027 · Editing the sole filtered match updates counts without erasing the rest
+  ---
+  duration_ms: 270.834667
+  type: 'test'
+  ...
+# Subtest: T-011 T-051 · preserve existing IDs
+ok 57 - T-011 T-051 · preserve existing IDs
+  ---
+  duration_ms: 17.194093
+  type: 'test'
+  ...
+# Subtest: T-009 T-051 · new entries set defaults and ignore supplied progress
+ok 58 - T-009 T-051 · new entries set defaults and ignore supplied progress
+  ---
+  duration_ms: 5.602402
+  type: 'test'
+  ...
+# Subtest: T-051 · reject malformed or contradictory fields
+ok 59 - T-051 · reject malformed or contradictory fields
+  ---
+  duration_ms: 21.683915
+  type: 'test'
+  ...
+# Subtest: T-022 T-023 T-024 T-051 · all status transitions preserve identity and dates
+ok 60 - T-022 T-023 T-024 T-051 · all status transitions preserve identity and dates
+  ---
+  duration_ms: 35.018831
+  type: 'test'
+  ...
+# Subtest: T-033 T-051 · legacy read is idempotent and preserves unknown completion dates
+ok 61 - T-033 T-051 · legacy read is idempotent and preserves unknown completion dates
+  ---
+  duration_ms: 19.595148
+  type: 'test'
+  ...
+# Subtest: T-035 T-051 · reject future versions, corrupted IDs and impossible dates
+ok 62 - T-035 T-051 · reject future versions, corrupted IDs and impossible dates
+  ---
+  duration_ms: 0.607652
+  type: 'test'
+  ...
+# Subtest: T-017 · Three newest by date added across movies and TV, full totals include the sixth
+ok 63 - T-017 · Three newest by date added across movies and TV, full totals include the sixth
+  ---
+  duration_ms: 353.801118
+  type: 'test'
+  ...
+# Subtest: T-017 · The popup shows up to three titles and reports the full count from zero through four
+ok 64 - T-017 · The popup shows up to three titles and reports the full count from zero through four
+  ---
+  duration_ms: 79.613995
+  type: 'test'
+  ...
+# Subtest: T-017 · A new save moves into the popup while older titles remain accessible on Google and the dashboard
+ok 65 - T-017 · A new save moves into the popup while older titles remain accessible on Google and the dashboard
+  ---
+  duration_ms: 317.020647
+  type: 'test'
+  ...
+# Subtest: T-017 · Equal timestamps get the same deterministic order in every view
+ok 66 - T-017 · Equal timestamps get the same deterministic order in every view
+  ---
+  duration_ms: 98.336306
+  type: 'test'
+  ...
+# Subtest: T-018 · Repeated activation opens one dashboard and only closes after success
+ok 67 - T-018 · Repeated activation opens one dashboard and only closes after success
+  ---
+  duration_ms: 45.467293
+  type: 'test'
+  ...
+# Subtest: T-018 · Failed tab creation leaves an operable dashboard button
+ok 68 - T-018 · Failed tab creation leaves an operable dashboard button
+  ---
+  duration_ms: 61.293595
+  type: 'test'
+  ...
+# Subtest: T-020 · Zero records and removing the last entry give helpful empty states
+ok 69 - T-020 · Zero records and removing the last entry give helpful empty states
+  ---
+  duration_ms: 151.045335
+  type: 'test'
+  ...
+# Subtest: T-021 · Optional metadata, singular seasons and accessible status labels
+ok 70 - T-021 · Optional metadata, singular seasons and accessible status labels
+  ---
+  duration_ms: 54.731223
+  type: 'test'
+  ...
+# Subtest: T-050 · Focus follows an unchanged title, then the nearest remaining row
+ok 71 - T-050 · Focus follows an unchanged title, then the nearest remaining row
+  ---
+  duration_ms: 245.046811
+  type: 'test'
+  ...
+# Subtest: T-055 · Popup edits persist once, synchronize other views and survive reopening
+ok 72 - T-055 · Popup edits persist once, synchronize other views and survive reopening
+  ---
+  duration_ms: 396.486473
+  type: 'test'
+  ...
+# Subtest: T-055 · Pending edit guards repeated events and leaves other rows usable
+ok 73 - T-055 · Pending edit guards repeated events and leaves other rows usable
+  ---
+  duration_ms: 42.918606
+  type: 'test'
+  ...
+# Subtest: T-055 · Failed writes revert the dropdown, keep the total and allow another edit
+ok 74 - T-055 · Failed writes revert the dropdown, keep the total and allow another edit
+  ---
+  duration_ms: 44.446382
+  type: 'test'
+  ...
+# Subtest: T-056 · Delayed and failed first reads remain distinct from an empty list
+ok 75 - T-056 · Delayed and failed first reads remain distinct from an empty list
+  ---
+  duration_ms: 37.09473
+  type: 'test'
+  ...
+# Subtest: T-056 · A refresh failure keeps the old list available and retry loads the new one
+ok 76 - T-056 · A refresh failure keeps the old list available and retry loads the new one
+  ---
+  duration_ms: 55.702167
+  type: 'test'
+  ...
+# Subtest: T-056 · An obsolete reply cannot erase a newer list or show stale errors
+ok 77 - T-056 · An obsolete reply cannot erase a newer list or show stale errors
+  ---
+  duration_ms: 42.564428
+  type: 'test'
+  ...
+# Subtest: T-050 · light text and focus color pairs
+ok 78 - T-050 · light text and focus color pairs
+  ---
+  duration_ms: 8.128095
+  type: 'test'
+  ...
+# Subtest: T-050 · dark text and focus color pairs
+ok 79 - T-050 · dark text and focus color pairs
+  ---
+  duration_ms: 3.260247
+  type: 'test'
+  ...
+# Subtest: T-038 · p95 uses rank 19 in 20 measured runs and median uses the middle pair
+ok 80 - T-038 · p95 uses rank 19 in 20 measured runs and median uses the middle pair
+  ---
+  duration_ms: 5.239329
+  type: 'test'
+  ...
+# Subtest: T-049 · 100 exact records across actions, three views and restart
+ok 81 - T-049 · 100 exact records across actions, three views and restart
+  ---
+  duration_ms: 1053.795315
+  type: 'test'
+  ...
+# Subtest: T-049 · 500 exact records across actions, three views and restart
+ok 82 - T-049 · 500 exact records across actions, three views and restart
+  ---
+  duration_ms: 2406.814601
+  type: 'test'
+  ...
+# Subtest: T-049 · 1000 exact records across actions, three views and restart
+ok 83 - T-049 · 1000 exact records across actions, three views and restart
+  ---
+  duration_ms: 3408.162583
+  type: 'test'
+  ...
+# Subtest: T-038 · Only simultaneous authorized readers share work, no retained snapshot
+ok 84 - T-038 · Only simultaneous authorized readers share work, no retained snapshot
+  ---
+  duration_ms: 101.5664
+  type: 'test'
+  ...
+# Subtest: T-038 · A pending write separates two read groups, even when the first read finishes late
+ok 85 - T-038 · A pending write separates two read groups, even when the first read finishes late
+  ---
+  duration_ms: 15.938992
+  type: 'test'
+  ...
+# Subtest: T-038 · An external storage change also invalidates a pending read
+ok 86 - T-038 · An external storage change also invalidates a pending read
+  ---
+  duration_ms: 12.036798
+  type: 'test'
+  ...
+# Subtest: T-038 · A failed read releases every waiter and the next read retries
+ok 87 - T-038 · A failed read releases every waiter and the next read retries
+  ---
+  duration_ms: 333.934187
+  type: 'test'
+  ...
+# Subtest: T-039 · Ignore unrelated text, keep relevant text, mixed batches and navigation
+ok 88 - T-039 · Ignore unrelated text, keep relevant text, mixed batches and navigation
+  ---
+  duration_ms: 129.14165
+  type: 'test'
+  ...
+# Subtest: T-039 · A relevant row can change metadata, status and confirm removal after reuse
+ok 89 - T-039 · A relevant row can change metadata, status and confirm removal after reuse
+  ---
+  duration_ms: 33.007083
+  type: 'test'
+  ...
+# Subtest: T-038 · Flipboard steps touch just two row labels and filtering preserves selection semantics
+ok 90 - T-038 · Flipboard steps touch just two row labels and filtering preserves selection semantics
+  ---
+  duration_ms: 51.281089
+  type: 'test'
+  ...
+# Subtest: T-035 · Four unreadable shapes stay intact, only valid records enter all three views
+ok 91 - T-035 · Four unreadable shapes stay intact, only valid records enter all three views
+  ---
+  duration_ms: 387.753491
+  type: 'test'
+  ...
+# Subtest: T-035 · All unreadable differs from empty in each surface, and a new read clears warnings
+ok 92 - T-035 · All unreadable differs from empty in each surface, and a new read clears warnings
+  ---
+  duration_ms: 29.121595
+  type: 'test'
+  ...
+# Subtest: T-035 · Conflicting unreadable records resist an add and checks retry without saving
+ok 93 - T-035 · Conflicting unreadable records resist an add and checks retry without saving
+  ---
+  duration_ms: 27.672251
+  type: 'test'
+  ...
+# Subtest: T-035 · A programming error fails the read instead of being counted as corruption
+ok 94 - T-035 · A programming error fails the read instead of being counted as corruption
+  ---
+  duration_ms: 1.807186
+  type: 'test'
+  ...
+# Subtest: T-035 · First read rejection never claims empty, retry works in all three views
+ok 95 - T-035 · First read rejection never claims empty, retry works in all three views
+  ---
+  duration_ms: 17.607208
+  type: 'test'
+  ...
+# Subtest: T-035 · A bad response cannot replace the last good snapshot or lose its warning
+ok 96 - T-035 · A bad response cannot replace the last good snapshot or lose its warning
+  ---
+  duration_ms: 25.962128
+  type: 'test'
+  ...
+# Subtest: T-035 · Failed dashboard delete leaves progress and no Undo. Retry targets only one record
+ok 97 - T-035 · Failed dashboard delete leaves progress and no Undo. Retry targets only one record
+  ---
+  duration_ms: 24.002586
+  type: 'test'
+  ...
+# Subtest: T-035 · Quota error keeps form fields, allows retry and leaves other records intact
+ok 98 - T-035 · Quota error keeps form fields, allows retry and leaves other records intact
+  ---
+  duration_ms: 50.02644
+  type: 'test'
+  ...
+# Subtest: T-035 · A lost reply after a committed save triggers a read before any other save
+ok 99 - T-035 · A lost reply after a committed save triggers a read before any other save
+  ---
+  duration_ms: 8.940471
+  type: 'test'
+  ...
+# Subtest: T-035 · An invalid success envelope cannot show Added when no write took place
+ok 100 - T-035 · An invalid success envelope cannot show Added when no write took place
+  ---
+  duration_ms: 11.948013
+  type: 'test'
+  ...
+# Subtest: T-042 · Markup-like titles stay text in rows, flipboard, filter results and removal notice
+ok 101 - T-042 · Markup-like titles stay text in rows, flipboard, filter results and removal notice
+  ---
+  duration_ms: 17.846096
+  type: 'test'
+  ...
+# Subtest: T-043 · Unrelated queries leave no app messages, storage writes, listeners, logs or requests
+ok 102 - T-043 · Unrelated queries leave no app messages, storage writes, listeners, logs or requests
+  ---
+  duration_ms: 17.945313
+  type: 'test'
+  ...
+# Subtest: T-043 · A read sends a media candidate and a confirmed add stores only the media data
+ok 103 - T-043 · A read sends a media candidate and a confirmed add stores only the media data
+  ---
+  duration_ms: 6.778819
+  type: 'test'
+  ...
+# Subtest: T-043 · No raw storage or messaging errors in the worker reply, logs or interface
+ok 104 - T-043 · No raw storage or messaging errors in the worker reply, logs or interface
+  ---
+  duration_ms: 7.294678
+  type: 'test'
+  ...
+# Subtest: T-044 · Manifest allows only storage and the original top-frame HTTPS Search match
+ok 105 - T-044 · Manifest allows only storage and the original top-frame HTTPS Search match
+  ---
+  duration_ms: 5.232924
+  type: 'test'
+  ...
+# Subtest: T-042, T-043, T-044 · Local files only, restrictive extension policy and no HTML or code evaluation sinks
+ok 106 - T-042, T-043, T-044 · Local files only, restrictive extension policy and no HTML or code evaluation sinks
+  ---
+  duration_ms: 2.602941
+  type: 'test'
+  ...
+# Subtest: T-044 · Sender and action checks run before storage or tab creation
+ok 107 - T-044 · Sender and action checks run before storage or tab creation
+  ---
+  duration_ms: 4.797164
+  type: 'test'
+  ...
+# Subtest: T-043 · Normal list replies omit unrelated legacy fields, edits preserve the original
+ok 108 - T-043 · Normal list replies omit unrelated legacy fields, edits preserve the original
+  ---
+  duration_ms: 6.815107
+  type: 'test'
+  ...
+# Subtest: T-044 · Wrong extension ID and unrelated channel cannot use the internal listener
+ok 109 - T-044 · Wrong extension ID and unrelated channel cannot use the internal listener
+  ---
+  duration_ms: 15.154388
+  type: 'test'
+  ...
+# Subtest: T-003 · Regression lesson — qualified and full names produce the same ID
+ok 110 - T-003 · Regression lesson — qualified and full names produce the same ID
+  ---
+  duration_ms: 4.919385
+  type: 'test'
+  ...
+# Subtest: T-031 · Independent file-backed stores isolate two simulated profiles
+ok 111 - T-031 · Independent file-backed stores isolate two simulated profiles
+  ---
+  duration_ms: 1840.898752
+  type: 'test'
+  ...
+# Subtest: T-032 T-041 · Fresh Node process recovers the exact 20-record snapshot
+ok 112 - T-032 T-041 · Fresh Node process recovers the exact 20-record snapshot
+  ---
+  duration_ms: 1973.06347
+  type: 'test'
+  ...
+# Subtest: T-033 T-047 · Upgrade original PoC data twice, edit one legacy row and preserve the other 19
+ok 113 - T-033 T-047 · Upgrade original PoC data twice, edit one legacy row and preserve the other 19
+  ---
+  duration_ms: 838.630575
+  type: 'test'
+  ...
+# Subtest: T-009 T-019 T-034 T-047 · Offline popup to dashboard and back using the real worker in a simulated browser
+ok 114 - T-009 T-019 T-034 T-047 · Offline popup to dashboard and back using the real worker in a simulated browser
+  ---
+  duration_ms: 115.956338
+  type: 'test'
+  ...
+# Subtest: T-011 T-040 · Two simultaneous qualified Google tabs preserve the same saved progress
+ok 115 - T-011 T-040 · Two simultaneous qualified Google tabs preserve the same saved progress
+  ---
+  duration_ms: 103.021247
+  type: 'test'
+  ...
+# Subtest: Catalogue parsing counts requirement definitions exactly once and excludes later stages
+ok 116 - Catalogue parsing counts requirement definitions exactly once and excludes later stages
+  ---
+  duration_ms: 11.249936
+  type: 'test'
+  ...
+# Subtest: Report parser expands ranges and never counts a failed, skipped or absent check as a pass
+ok 117 - Report parser expands ranges and never counts a failed, skipped or absent check as a pass
+  ---
+  duration_ms: 2.370677
+  type: 'test'
+  ...
+# Subtest: T-033 · legacy read and same-status assignment never write back
+ok 118 - T-033 · legacy read and same-status assignment never write back
+  ---
+  duration_ms: 14.598824
+  type: 'test'
+  ...
+# Subtest: T-011 · case and spacing duplicates keep the original record
+ok 119 - T-011 · case and spacing duplicates keep the original record
+  ---
+  duration_ms: 5.710013
+  type: 'test'
+  ...
+# Subtest: T-022 T-024 · new record, completed, repeated completion and reset
+ok 120 - T-022 T-024 · new record, completed, repeated completion and reset
+  ---
+  duration_ms: 6.292068
+  type: 'test'
+  ...
+# Subtest: T-033 · legacy edits preserve custom fields and unrelated keys
+ok 121 - T-033 · legacy edits preserve custom fields and unrelated keys
+  ---
+  duration_ms: 4.345368
+  type: 'test'
+  ...
+# Subtest: T-035 · unknown versions and corrupt rows do not hide valid titles or get replaced
+ok 122 - T-035 · unknown versions and corrupt rows do not hide valid titles or get replaced
+  ---
+  duration_ms: 11.132246
+  type: 'test'
+  ...
+# Subtest: T-035 · invalid status, unavailable write and deleted title fail safely
+ok 123 - T-035 · invalid status, unavailable write and deleted title fail safely
+  ---
+  duration_ms: 11.956967
+  type: 'test'
+  ...
+# Subtest: T-046 · all entry points load the model before storage
+ok 124 - T-046 · all entry points load the model before storage
+  ---
+  duration_ms: 3.540235
+  type: 'test'
+  ...
+# Subtest: T-040 · two simultaneous adds commit only once
+ok 125 - T-040 · two simultaneous adds commit only once
+  ---
+  duration_ms: 7.102872
+  type: 'test'
+  ...
+# Subtest: T-025 · update then remove cannot resurrect a deleted title
+ok 126 - T-025 · update then remove cannot resurrect a deleted title
+  ---
+  duration_ms: 11.590469
+  type: 'test'
+  ...
+# Subtest: T-025 · remove then stale status update rejects without recreating entry
+ok 127 - T-025 · remove then stale status update rejects without recreating entry
+  ---
+  duration_ms: 9.867199
+  type: 'test'
+  ...
+# Subtest: T-019 · status changes use latest record in FIFO order
+ok 128 - T-019 · status changes use latest record in FIFO order
+  ---
+  duration_ms: 13.036376
+  type: 'test'
+  ...
+# Subtest: T-035 · read errors and unknown messages don't stop future requests
+ok 129 - T-035 · read errors and unknown messages don't stop future requests
+  ---
+  duration_ms: 33.181769
+  type: 'test'
+  ...
+# Subtest: T-032 · worker reactivation reads persistent state, not cached global state
+ok 130 - T-032 · worker reactivation reads persistent state, not cached global state
+  ---
+  duration_ms: 26.227774
+  type: 'test'
+  ...
+# Subtest: T-048 · service works with an in-memory repository without Chrome
+ok 131 - T-048 · service works with an in-memory repository without Chrome
+  ---
+  duration_ms: 23.142444
+  type: 'test'
+  ...
+# Subtest: T-030 · Undo after a worker restart restores even an unversioned row exactly once
+ok 132 - T-030 · Undo after a worker restart restores even an unversioned row exactly once
+  ---
+  duration_ms: 21.690695
+  type: 'test'
+  ...
+# Subtest: T-030 · Remove returns the latest queued change and retry restores its dates
+ok 133 - T-030 · Remove returns the latest queued change and retry restores its dates
+  ---
+  duration_ms: 15.496811
+  type: 'test'
+  ...
+# Subtest: T-030 · Malformed restore input is rejected and occupied keys cannot be overwritten
+ok 134 - T-030 · Malformed restore input is rejected and occupied keys cannot be overwritten
+  ---
+  duration_ms: 13.659798
+  type: 'test'
+  ...
+1..134
+# tests 134
+# suites 0
+# pass 134
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14926.884503

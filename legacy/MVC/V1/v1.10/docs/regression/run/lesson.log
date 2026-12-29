@@ -1,0 +1,5 @@
+1. Arrange a valid header for The Bear (2022).
+2. Remove the leading-article rule only from a temporary copy in memory.
+   Expected failure caught. The full title still works, but bear series lost its button.
+3. Check the unchanged candidate with the same assertions.
+   PASS. The candidate recognizes bear series and still rejects bear movie.

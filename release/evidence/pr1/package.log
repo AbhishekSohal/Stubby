@@ -1,0 +1,8 @@
+Verified 144 cases, 57 V1 automated mappings and 4 smoke groups. 27 runtime files match the test report.
+Only changed runtime files: google/watchlist-view.js, pages.js, ui/controls.js
+Verified package digest: 041090ec715f47928aa8be6402b89bbe3035d2fcb7c1997c5c205ce45adb1a70
+The previous build record matches the original beta ZIP and setup source.
+Rebuilt identical ZIP in an empty folder.
+Verifier rejected package with extra test script.
+Verifier rejected package with altered pages.js.
+Verifier rejected package with missing icon.

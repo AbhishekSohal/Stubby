@@ -1,0 +1,16 @@
+{
+  "scope": "Isolated disposable copy only",
+  "change": "Omit the rule for a qualified title without leading The.",
+  "expected": "FAIL",
+  "observed": "FAIL",
+  "failedTests": [
+    "T-003 · DET-02 · A matching type or year permits omitting a leading The",
+    "T-003 T-012 · DET-02 · Save via bear series, then revisit the bear without creating a duplicate",
+    "T-003 T-012 · DET-02 · A changed panel cannot be saved from an old bear series button",
+    "T-039 · Ignore unrelated text, keep relevant text, mixed batches and navigation",
+    "T-003 · Regression lesson — qualified and full names produce the same ID",
+    "T-009 T-019 T-034 T-047 · Offline popup to dashboard and back using the real worker in a simulated browser",
+    "T-011 T-040 · Two simultaneous qualified Google tabs preserve the same saved progress"
+  ],
+  "reporterT003": "FAIL"
+}
