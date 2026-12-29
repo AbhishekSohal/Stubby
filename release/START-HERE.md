@@ -35,6 +35,8 @@ In a test profile with the diagnostic extensions disabled, open `chrome://extens
 | Remove a sample, Undo and restart Chrome completely. Open the dashboard offline. | The entry returns with its previous status and all four survive. Restore network access afterward. |
 | Try an unrelated search, both themes, narrow width, zoom, Tab, Enter and Escape. | No stray save control, clipping or unreachable action. Check errors in the extension manager. |
 
+After the four-title check, try the [same-title navigation checks](SIGNOFF.md#same-title-navigation). Record whether Google reuses the page or loads a fresh document.
+
 Next run the [guided two-profile checks](../tests/browser/GUIDE.md) with the ordinary beta disabled in those profiles. Keep both exported reports and your notes on the actual browser exit and profiles. Follow [the live evidence sheet](../docs/regression/LIVE.md) for individual test IDs. Repeat the ordinary beta flow after any fix. A simulated pass cannot establish an installed result.
 
 ## What the release tooling teaches
@@ -52,4 +54,4 @@ python tools/release.py --verify dist/Stubby-V1.12-Beta.zip
 
 Use `python3` if that is your interpreter name. To check the downloaded beta, pass its actual path to `--verify`. The existing record pins this candidate. For a later version, preserve this record in source control, update the version and allowlist deliberately, archive the previous proof, then use `--record` to create the next one and repeat all checks. To regenerate the separate kit, use `node tests/build-checks.cjs ../Stubby-QA-new` with a new location. No dependency install is required.
 
-Review the [automated matrix](evidence/sync/matrix.md), [release checklist](SIGNOFF.md) and [listing draft](STORE.md). No publication, registration, payment or communication happens through these tools.
+Review the [automated matrix](evidence/editions/matrix.md), [release checklist](SIGNOFF.md) and [listing draft](STORE.md). No publication, registration, payment or communication happens through these tools.

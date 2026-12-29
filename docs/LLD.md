@@ -52,11 +52,13 @@ sequenceDiagram
 
 The notification originates from Chrome storage behind the repository. Its delivery can precede the save reply. A queued LIST waits for the earlier operation to settle. A failed read or write returns a failure code.
 
-1. [media-detector.js](../google/media-detector.js) reads the submitted `q` and one nearby pair of title and subtitle fields. `detectMedia` checks the English metadata and query. `bear series` can identify The Bear (2022). A bare `bear` or contradictory `bear movie` fails for that TV panel.
+1. [media-detector.js](../google/media-detector.js) reads the submitted `q` and one nearby pair of title and subtitle fields. `detectMediaMatch` checks the English metadata and query and records whether the suffix supplied the year. The `detectMedia` helper returns the candidate alone. `bear series` can identify The Bear (2022). A bare `bear` or contradictory `bear movie` fails for that TV panel.
 2. [content.js](../content.js) manages one result action or one embedded list. Its mutation handler batches relevant changes for 150 ms. A 500 ms query comparison also catches navigation without a matching DOM change. The [button](../google/watchlist-button.js) rechecks the live match before saving.
 3. [storage.js](../storage.js) turns `saveMedia(media)` into an `ADD` message. The [worker policy](../background/message-policy.js) uses Chrome's sender information and checks the action and payload shape. The domain validates the media itself.
 4. [WatchlistService.add](../services/watchlist-service.js) builds the record, reads the same identity and writes only when absent. An unreadable record blocks replacement. A duplicate returns false and retains status and dates.
 5. [pages.js](../pages.js) listens for changes to local media keys and requests a new snapshot. The [embedded list](../google/watchlist-view.js) refreshes too when mounted. A title action refreshes for its own key. Each subscription belongs to that view.
+
+**Why the Dune check takes two actions.** During a same-document change from `Dune 2021` to `Dune`, the new query can match the old 2021 panel. If it does, `currentPageMatch` flags the same key for confirmation. **Use 2021 edition?** changes only the button. **Add 2021 to Watchlist** repeats the live checks before step 3. If Google switches to 1984, the old button cannot save either edition. The new button is independent. Run `node --test tests/edition-navigation.test.cjs` to replay the timing cases.
 
 The manual form uses `WatchlistCollection.manualInput` and then the same `saveMedia` call. It bypasses Google detection. A successful manual save clears the dashboard filters, restores newest-first order and selects the new entry.
 

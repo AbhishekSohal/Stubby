@@ -30,7 +30,7 @@ test("Beta · Chrome sees the selected name, new version and packaged icons", ()
     }
 });
 
-test("Beta · Only three UI scripts changed after the first V1.12 candidate", () => {
+test("Beta · Only three UI scripts changed between the first candidate and the sync build", () => {
     const first = json("release/evidence/before-pr1.json").runtime;
     const revised = ["manifest.json","dashboard.html","popup.html","pages.css"];
     for(const [name,hash] of Object.entries(prior)) {
@@ -38,9 +38,18 @@ test("Beta · Only three UI scripts changed after the first V1.12 candidate", ()
     }
     const expected = [...Object.keys(prior),"privacy.html","privacy.css",...Object.values(manifest.icons)];
     assert.deepEqual(Object.keys(first).sort(), expected.sort());
-    assert.deepEqual(Object.keys(runtime).sort(),expected.sort());
-    const changes = expected.filter(name => runtime[name] !== first[name]).sort();
+    const sync = json("release/evidence/before-editions.json").runtime;
+    assert.deepEqual(Object.keys(sync).sort(), expected.sort());
+    const changes = expected.filter(name => sync[name] !== first[name]).sort();
     assert.deepEqual(changes, ["google/watchlist-view.js", "pages.js", "ui/controls.js"]);
+});
+
+test("Beta · The edition fix changes only the Google route, detector and action", () => {
+    const sync = json("release/evidence/before-editions.json").runtime;
+    assert.deepEqual(sync, json("release/evidence/sync/report.json").runtime);
+    assert.deepEqual(Object.keys(runtime).sort(), Object.keys(sync).sort());
+    const changes = Object.keys(sync).filter(name => runtime[name] !== sync[name]).sort();
+    assert.deepEqual(changes, ["content.js", "google/media-detector.js", "google/watchlist-button.js"]);
     for (const [file,hash] of Object.entries(runtime)) assert.equal(sha(file),hash,file);
     assert(!manifest.options_page && !manifest.options_ui && !manifest.key);
 });
