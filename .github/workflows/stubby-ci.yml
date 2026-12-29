@@ -1,0 +1,59 @@
+name: Stubby CI
+
+# Check every branch push and the proposed merge into main.
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stubby-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Test and verify the Chrome package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Check documentation and runtime fingerprints
+        run: node tests/check-docs.cjs
+
+      - name: Run tests and check requirement coverage
+        shell: bash
+        run: |
+          if ! node tests/run.cjs; then
+            for log in regression-*/*.log; do
+              if [[ -f "$log" ]]; then
+                echo "Failure diagnostics from $log"
+                tail -n 120 "$log"
+              fi
+            done
+            exit 1
+          fi
+
+      # Build the release ZIP locally on the runner. No publishing or deployment.
+      - name: Build and verify the extension ZIP
+        run: |
+          python tools/release.py
+          python tools/release.py --verify dist/Stubby-V1.12-Beta.zip
