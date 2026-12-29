@@ -1,0 +1,16 @@
+# Local builds, regenerated reports and development files
+/dist/
+/regression-*/
+/release/chrome-checks/
+*.zip
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+watchlist-clean.json
+watchlist-upgrade.json

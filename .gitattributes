@@ -1,0 +1,7 @@
+# Keep packaged source byte-identical when cloning on Windows.
+* text=auto eol=lf
+*.png binary
+*.ttf binary
+tests/fixtures/poc/** -text
+legacy/** !text !eol
+LICENSE !text !eol

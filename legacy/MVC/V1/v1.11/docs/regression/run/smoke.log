@@ -1,0 +1,4 @@
+PASS save, duplicate, embedded list, popup, dashboard, status, inline removal and sync
+PASS NAV-01 quick return, single action, recovery and mutation coalescing
+PASS URL changes, stale clicks, replaced nodes, mixed metadata and competing panels
+PASS delayed metadata, fresh season count, watchlist routing, query polling and missing selectors

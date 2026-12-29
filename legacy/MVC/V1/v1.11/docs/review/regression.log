@@ -1,0 +1,7 @@
+V1.10 · Running unit and integration suites on disposable data…
+134 / 134 test cases passed
+57 / 57 V1 requirements with passing automated checks. Review Chrome evidence separately.
+PASS · Automated regression complete
+Report folder regression-q4ulVw
+
+Archived as docs/review/run. V1.10 is the regression runner label. This run checked the V1.11 documentation build.

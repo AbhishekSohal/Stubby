@@ -1,0 +1,6 @@
+1. The two searches share one key — media:tv:2022:the bear
+   The saved fields, status timestamps and Undo match the example.
+2. All 28 documented sender and action combinations match the worker.
+3. Add, mark Watching, add again — one record remains Watching.
+4. Local guide links resolve. All 21 recorded runtime files match V1.10.
+PASS · Documentation examples in simulated Chrome. Installed checks are separate.
