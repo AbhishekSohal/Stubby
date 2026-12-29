@@ -1,0 +1,1886 @@
+{
+  "stage": "V1.12",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "runtime": {
+    "background/message-policy.js": "8274aa81206fe5ed3cc50bc69e872dff16cc680f7078991c74287c6895844286",
+    "background/serial-queue.js": "ed78f7579fd405496b9114186348bc825e858e36b493c85d9fe2c274b332796f",
+    "background/service-worker.js": "f6069d6a30f730b97c3bb7a4727557f47bc0715d3a374ceb9105ade418be5530",
+    "content.js": "2f71806bbc4d7e68ca5f490c1532be1852340d41ae127fc21e72532fee045b81",
+    "dashboard.html": "e26d24dd9f29bce82f0b46cf9087ec0b4606f9674157a470a05a069c4506fbd6",
+    "domain/collection.js": "7f7ecc880fff76c4b9fa1a82512495b96f07200444c5e4b8831fb41cc62c4fbd",
+    "domain/media.js": "1df6d2df027e149d3be93b2be54a50505cdce40ab8a6ea72ddf99d8e827dbf91",
+    "fonts/BarlowCondensed_700Bold.ttf": "53550669f93c07de6221e051905462f862066459eb50148268b5628104a58a30",
+    "fonts/OFL.txt": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+    "google/media-detector.js": "a9017cfe81e2299909dcc05e8ceeeae7d089c24f2e4e509922f08e3bcba812ab",
+    "google/watchlist-button.js": "6cf0e69bded7051fc8daac1a9a96de4b89b65530920270afcfb6542374cec42e",
+    "google/watchlist-view.js": "5b8bf37084b740e88d03e38d6e650ba10457b3447ce7556921f5775f7f19925d",
+    "icons/128.png": "20ac5ddef694b735adbae6a72707b2d3450ead013f56f49e8595453ca82dd4d6",
+    "icons/16.png": "f4c2ca80bbcbcb5f7953f896c4f3d4ababf5e652c8835994cc0d6f9b9f2f607a",
+    "icons/32.png": "07063741fdaac29294d0dbcb2471b02191c6038373d58d7910766b79461454a2",
+    "icons/48.png": "c6901e069c502c6e20e0404c1ed9dd2c20398a4a5ef0c7f5e7597221d2827a07",
+    "manifest.json": "7bb6958c16d27c06f12c5416050c8a05d96ef734ed876fdd00824aebd90d34f8",
+    "pages.css": "d97934dc40b9ddb79905d9b8d000153e9820dc62c696926f7e257fde0828c4b0",
+    "pages.js": "cd1f7b6c936db25dccd047c9faecf7ad842ed0524e09cb2afe838b58be9da655",
+    "popup.html": "0404f811503decd1c4734f5f03cabf1bf3a0cdc85fb91602d55897a3084ab497",
+    "privacy.css": "d7a522d60de6c2757208172289e8cbc2e1013ad84ba5985e486c56207aecdc82",
+    "privacy.html": "9f694f8324c004379df222db25f94e835636ac666ca25b01a48b96e97b1de035",
+    "repositories/chrome-watchlist-repository.js": "7667270b4ab2790f6404be515ec730940ac3aa2c2352cf63989346bf3804f96b",
+    "services/watchlist-service.js": "aff39a730fcf3e678a5199f902531a9355bc9e3b66ce3ec96753654f088cac56",
+    "storage.js": "11a95eddfca17419c527a8f63f98f71f1f54edfa5a43dff152656595ee1ece20",
+    "ui/controls.js": "c7fbde38341062efadd45de80347111e6882b830853b0429c66de249638842f3",
+    "ui/flipboard.js": "bdc29ce0b437e1523b357a728b83f4097d1e2412c0872a183f54a34dad29ef70"
+  },
+  "automated": "PASS",
+  "chrome": "Separate installed checks required",
+  "suites": [
+    "tests/beta.test.cjs",
+    "tests/checks.test.cjs",
+    "tests/detector.test.cjs",
+    "tests/google-ui.test.cjs",
+    "tests/lab.test.cjs",
+    "tests/management.test.cjs",
+    "tests/media.test.cjs",
+    "tests/pages.test.cjs",
+    "tests/performance.test.cjs",
+    "tests/privacy.test.cjs",
+    "tests/release.test.cjs",
+    "tests/runner.test.cjs",
+    "tests/storage.test.cjs",
+    "tests/sync-recovery.test.cjs"
+  ],
+  "groups": [
+    {
+      "name": "suite",
+      "pass": true,
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "name": "smoke",
+      "pass": true,
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "name": "recovery",
+      "pass": true,
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "name": "lesson",
+      "pass": true,
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "tests": 165,
+  "passed": 165,
+  "smokeCount": 4,
+  "requirementsWithPassingTests": 57,
+  "validCatalogue": true,
+  "excluded": [
+    "T-036",
+    "T-037"
+  ],
+  "mapping": [
+    {
+      "requirement": "FR-01.1",
+      "stage": "V1.4",
+      "decision": "ADR-03",
+      "id": "T-001",
+      "check": "Interstellar with 2014 and 2h 49m produces one movie candidate.",
+      "linked": 5,
+      "automated": "PASS",
+      "first": "T-001 T-002 · DET-01 independently read the two nested branches in the live Google layout"
+    },
+    {
+      "requirement": "FR-01.2",
+      "stage": "V1.4",
+      "decision": "ADR-03",
+      "id": "T-002",
+      "check": "Breaking Bad with 2008 and 5 seasons produces one TV candidate.",
+      "linked": 5,
+      "automated": "PASS",
+      "first": "T-001 T-002 · DET-01 independently read the two nested branches in the live Google layout"
+    },
+    {
+      "requirement": "FR-01.3",
+      "stage": "V1.4",
+      "decision": "ADR-03",
+      "id": "T-003",
+      "check": "Search interstellar movie and bear series with their respective headers. Store Interstellar and The Bear. Reopening the bear shows the same saved TV record.",
+      "linked": 6,
+      "automated": "PASS",
+      "first": "T-001/T-003 use the displayed title, including casing, for qualified searches"
+    },
+    {
+      "requirement": "FR-01.4",
+      "stage": "V1.4",
+      "decision": "ADR-03",
+      "id": "T-004",
+      "check": "Parse CBFC U/A 2023 · Thriller · 3 hours. Year is numeric 2023.",
+      "linked": 2,
+      "automated": "PASS",
+      "first": "T-004 certification spacing and rating digits stay out of the year"
+    },
+    {
+      "requirement": "FR-01.5",
+      "stage": "V1.4",
+      "decision": "ADR-03",
+      "id": "T-005",
+      "check": "Try 3 hours, 2h 49m and 1 season. Only TV has a season count.",
+      "linked": 1,
+      "automated": "PASS",
+      "first": "T-005 whole runtime fields accept short, long and minute-only forms"
+    },
+    {
+      "requirement": "FR-01.6",
+      "stage": "V1.4",
+      "decision": "ADR-03",
+      "id": "T-006",
+      "check": "Try Virat Kohli, Python programming and an empty query. No media action appears.",
+      "linked": 1,
+      "automated": "PASS",
+      "first": "T-006 unrelated searches and incomplete page states yield null"
+    },
+    {
+      "requirement": "FR-01.7",
+      "stage": "V1.4",
+      "decision": "ADR-03",
+      "id": "T-007",
+      "check": "Present conflicting panels or two plausible titles. No silent save. Manual fallback is checked separately in T-053 at V1.7.",
+      "linked": 4,
+      "automated": "PASS",
+      "first": "T-007 a bare runtime needs a film label or certification, a season count can stand alone"
+    },
+    {
+      "requirement": "FR-02.1",
+      "stage": "V1.5",
+      "decision": "ADR-03",
+      "id": "T-008",
+      "check": "Resize the results page and trigger repeated mutations. Exactly one action remains and covers no Google controls.",
+      "linked": 1,
+      "automated": "PASS",
+      "first": "T-008 · Resize moves a single host, preserving the title, button and reads"
+    },
+    {
+      "requirement": "FR-02.2",
+      "stage": "V1.3",
+      "decision": "ADR-04",
+      "id": "T-009",
+      "check": "Click once and inspect the key and default plan_to_watch status. Searching alone writes nothing.",
+      "linked": 2,
+      "automated": "PASS",
+      "first": "T-009 T-051 · new entries set defaults and ignore supplied progress"
+    },
+    {
+      "requirement": "FR-02.3",
+      "stage": "V1.5",
+      "decision": "ADR-07",
+      "id": "T-010",
+      "check": "Save and keep typing. Confirmation follows a successful write and no modal alert interrupts.",
+      "linked": 2,
+      "automated": "PASS",
+      "first": "T-010 and T-045 · A double activation during a delayed save sends one ADD"
+    },
+    {
+      "requirement": "FR-02.4",
+      "stage": "V1.2",
+      "decision": "ADR-04",
+      "id": "T-011",
+      "check": "Save case and whitespace variants. One record remains with the original date and status.",
+      "linked": 3,
+      "automated": "PASS",
+      "first": "T-011 T-051 · preserve existing IDs"
+    },
+    {
+      "requirement": "FR-02.5",
+      "stage": "V1.5",
+      "decision": "ADR-05",
+      "id": "T-012",
+      "check": "Revisit a saved movie. The action shows Added before another save is attempted.",
+      "linked": 4,
+      "automated": "PASS",
+      "first": "T-003 T-012 · DET-02 · Save via bear series, then revisit the bear without creating a duplicate"
+    },
+    {
+      "requirement": "FR-02.6",
+      "stage": "V1.5",
+      "decision": "ADR-05",
+      "id": "T-013",
+      "check": "Remove the movie from the dashboard. The open movie tab offers Add again.",
+      "linked": 1,
+      "automated": "PASS",
+      "first": "T-013 · Dashboard removal immediately updates only the matching action"
+    },
+    {
+      "requirement": "FR-02.7",
+      "stage": "V1.5",
+      "decision": "ADR-03",
+      "id": "T-014",
+      "check": "Navigate A to B and back while metadata is delayed. No action can save the previous result.",
+      "linked": 3,
+      "automated": "PASS",
+      "first": "T-014 · NAV-01 a prior title can return, but a half-updated pair is suppressed"
+    },
+    {
+      "requirement": "FR-03.1",
+      "stage": "V1.4",
+      "decision": "ADR-03",
+      "id": "T-015",
+      "check": "Try My Watchlist and my watchlist ideas. Only the first opens the embedded list.",
+      "linked": 1,
+      "automated": "PASS",
+      "first": "T-015 only the reserved phrase ignores case and surrounding spaces"
+    },
+    {
+      "requirement": "FR-03.2",
+      "stage": "V1.5",
+      "decision": "ADR-07",
+      "id": "T-016",
+      "check": "Query my watchlist with two records. Both appear once and regular results remain usable.",
+      "linked": 4,
+      "automated": "PASS",
+      "first": "T-016 and T-054 · Late results retain the original link, one list and two rows"
+    },
+    {
+      "requirement": "FR-03.3",
+      "stage": "V1.6",
+      "decision": "ADR-07",
+      "id": "T-017",
+      "check": "With six titles, show three newest across movies and TV, 3 of 6 and six in the header. Verify zero through four, ties, status changes, removal and Undo.",
+      "linked": 4,
+      "automated": "PASS",
+      "first": "T-017 · Three newest by date added across movies and TV, full totals include the sixth"
+    },
+    {
+      "requirement": "FR-03.4",
+      "stage": "V1.6",
+      "decision": "ADR-07",
+      "id": "T-018",
+      "check": "Use Open Dashboard. A single working extension tab shows all six titles.",
+      "linked": 2,
+      "automated": "PASS",
+      "first": "T-018 · Repeated activation opens one dashboard and only closes after success"
+    },
+    {
+      "requirement": "FR-03.5",
+      "stage": "V1.3",
+      "decision": "ADR-05",
+      "id": "T-019",
+      "check": "Change a status from each writable view. Other open views converge without reload. Reopened popup agrees.",
+      "linked": 15,
+      "automated": "PASS",
+      "first": "T-009 T-019 T-034 T-047 · Offline popup to dashboard and back using the real worker in a simulated browser"
+    },
+    {
+      "requirement": "FR-03.6",
+      "stage": "V1.6",
+      "decision": "ADR-07",
+      "id": "T-020",
+      "check": "Start empty and remove the last title. All counts are zero and each view gives an actionable message.",
+      "linked": 1,
+      "automated": "PASS",
+      "first": "T-020 · Zero records and removing the last entry give helpful empty states"
+    },
+    {
+      "requirement": "FR-04.1",
+      "stage": "V1.6",
+      "decision": "ADR-07",
+      "id": "T-021",
+      "check": "Display a movie and a TV show with missing optional fields. No undefined or null labels.",
+      "linked": 1,
+      "automated": "PASS",
+      "first": "T-021 · Optional metadata, singular seasons and accessible status labels"
+    },
+    {
+      "requirement": "FR-04.2",
+      "stage": "V1.7",
+      "decision": "ADR-04",
+      "id": "T-022",
+      "check": "Move a watched item back. Counts change and watchedAt clears.",
+      "linked": 12,
+      "automated": "PASS",
+      "first": "T-022–025 · Google, dashboard and popup agree on all three states and dates"
+    },
+    {
+      "requirement": "FR-04.3",
+      "stage": "V1.7",
+      "decision": "ADR-04",
+      "id": "T-023",
+      "check": "Set Watching in the dashboard. Reload and check the status and summary.",
+      "linked": 11,
+      "automated": "PASS",
+      "first": "T-022–025 · Google, dashboard and popup agree on all three states and dates"
+    },
+    {
+      "requirement": "FR-04.4",
+      "stage": "V1.7",
+      "decision": "ADR-04",
+      "id": "T-024",
+      "check": "Mark watched from Google. Confirm dashboard status and watchedAt.",
+      "linked": 12,
+      "automated": "PASS",
+      "first": "T-022–025 · Google, dashboard and popup agree on all three states and dates"
+    },
+    {
+      "requirement": "FR-04.5",
+      "stage": "V1.7",
+      "decision": "ADR-04",
+      "id": "T-025",
+      "check": "Cancel a removal then confirm it. Only the intended record disappears.",
+      "linked": 10,
+      "automated": "PASS",
+      "first": "T-022–025 · Google, dashboard and popup agree on all three states and dates"
+    },
+    {
+      "requirement": "FR-04.6",
+      "stage": "V1.7",
+      "decision": "ADR-07",
+      "id": "T-026",
+      "check": "Search STELLAR. Interstellar matches. Clearing restores all rows without changing storage.",
+      "linked": 2,
+      "automated": "PASS",
+      "first": "T-026–029 · Match, combine, order and count without rewriting input"
+    },
+    {
+      "requirement": "FR-04.7",
+      "stage": "V1.7",
+      "decision": "ADR-07",
+      "id": "T-027",
+      "check": "Select Watching. Only matching rows remain. A zero-match state differs from an empty library.",
+      "linked": 3,
+      "automated": "PASS",
+      "first": "T-026–029 · Match, combine, order and count without rewriting input"
+    },
+    {
+      "requirement": "FR-04.8",
+      "stage": "V1.7",
+      "decision": "ADR-07",
+      "id": "T-028",
+      "check": "Combine TV and Watching filters. Every result satisfies both and clearing resets them.",
+      "linked": 2,
+      "automated": "PASS",
+      "first": "T-026–029 · Match, combine, order and count without rewriting input"
+    },
+    {
+      "requirement": "FR-04.9",
+      "stage": "V1.7",
+      "decision": "ADR-07",
+      "id": "T-029",
+      "check": "Change each sort on known fixtures including ties. Order is deterministic and records are unchanged.",
+      "linked": 2,
+      "automated": "PASS",
+      "first": "T-026–029 · Match, combine, order and count without rewriting input"
+    },
+    {
+      "requirement": "FR-04.10",
+      "stage": "V1.7",
+      "decision": "ADR-04",
+      "id": "T-030",
+      "check": "Remove then undo. Original identity, dates and status return once. Re-adding before undo never overwrites newer data.",
+      "linked": 19,
+      "automated": "PASS",
+      "first": "T-025, T-030 · Restore a completed title in either view with every original field"
+    },
+    {
+      "requirement": "FR-05.1",
+      "stage": "V1.3",
+      "decision": "ADR-02",
+      "id": "T-031",
+      "check": "Save in profile A. Profile B has no records. No application server receives the save.",
+      "linked": 2,
+      "automated": "PASS",
+      "first": "T-031 T-047 · Clean guide edits through the candidate UI and refuses occupied stores"
+    },
+    {
+      "requirement": "FR-05.2",
+      "stage": "V1.3",
+      "decision": "ADR-02",
+      "id": "T-032",
+      "check": "Restart Chrome with the same profile and installation. Compare IDs, fields and counts.",
+      "linked": 2,
+      "automated": "PASS",
+      "first": "T-032 T-041 · Fresh Node process recovers the exact 20-record snapshot"
+    },
+    {
+      "requirement": "FR-05.3",
+      "stage": "V1.3",
+      "decision": "ADR-04",
+      "id": "T-033",
+      "check": "Load legacy fixtures, run migration twice and compare. Preserve valid fields and unrelated keys.",
+      "linked": 4,
+      "automated": "PASS",
+      "first": "T-033 T-051 · legacy read is idempotent and preserves unknown completion dates"
+    },
+    {
+      "requirement": "FR-05.4",
+      "stage": "V1.3",
+      "decision": "ADR-02",
+      "id": "T-034",
+      "check": "Disable networking and reopen the popup and dashboard. View and update a title locally.",
+      "linked": 1,
+      "automated": "PASS",
+      "first": "T-009 T-019 T-034 T-047 · Offline popup to dashboard and back using the real worker in a simulated browser"
+    },
+    {
+      "requirement": "FR-05.5",
+      "stage": "V1.8",
+      "decision": "ADR-06",
+      "id": "T-035",
+      "check": "Simulate read rejection, quota failure and malformed data. No false success, mass reset or loss of unaffected rows.",
+      "linked": 19,
+      "automated": "PASS",
+      "first": "T-035 T-051 · reject future versions, corrupted IDs and impossible dates"
+    },
+    {
+      "requirement": "NFR-01",
+      "stage": "V1.9",
+      "decision": "ADR-10",
+      "id": "T-038",
+      "check": "Run PERF-1 below. Record timing distribution, environment and fixture.",
+      "linked": 6,
+      "automated": "PASS",
+      "first": "T-038 · p95 uses rank 19 in 20 measured runs and median uses the middle pair"
+    },
+    {
+      "requirement": "NFR-02",
+      "stage": "V1.9",
+      "decision": "ADR-03",
+      "id": "T-039",
+      "check": "Run PERF-2 with extension enabled and disabled. Investigate sustained work or input lag.",
+      "linked": 2,
+      "automated": "PASS",
+      "first": "T-039 · Ignore unrelated text, keep relevant text, mixed batches and navigation"
+    },
+    {
+      "requirement": "NFR-03",
+      "stage": "V1.3",
+      "decision": "ADR-05",
+      "id": "T-040",
+      "check": "Double-click and save from two tabs. Verify one key and no reset of a pre-existing status.",
+      "linked": 2,
+      "automated": "PASS",
+      "first": "T-011 T-040 · Two simultaneous qualified Google tabs preserve the same saved progress"
+    },
+    {
+      "requirement": "NFR-04",
+      "stage": "V1.3",
+      "decision": "ADR-02",
+      "id": "T-041",
+      "check": "Compare a mixed 20-record snapshot after a full close and reopen on the same profile.",
+      "linked": 2,
+      "automated": "PASS",
+      "first": "T-041 T-047 · Guide checks all fields, rejects a same-session repeat and detects timestamp-only damage"
+    },
+    {
+      "requirement": "NFR-05",
+      "stage": "V1.8",
+      "decision": "ADR-06",
+      "id": "T-042",
+      "check": "Use a fixture title containing HTML-like text. It displays literally without creating elements or running scripts.",
+      "linked": 2,
+      "automated": "PASS",
+      "first": "T-042 · Markup-like titles stay text in rows, flipboard, filter results and removal notice"
+    },
+    {
+      "requirement": "NFR-06",
+      "stage": "V1.8",
+      "decision": "ADR-06",
+      "id": "T-043",
+      "check": "Search an unrelated phrase. Inspect extension logs, storage and extension-originated requests for the phrase.",
+      "linked": 5,
+      "automated": "PASS",
+      "first": "T-043 · Unrelated queries leave no app messages, storage writes, listeners, logs or requests"
+    },
+    {
+      "requirement": "NFR-07",
+      "stage": "V1.8",
+      "decision": "ADR-06",
+      "id": "T-044",
+      "check": "Audit manifest against ADR-06. Document each permission and verify unrelated sites receive no injection.",
+      "linked": 5,
+      "automated": "PASS",
+      "first": "T-044 T-046 T-047 · Check packages isolate the original writer and preserve all candidate runtime scripts"
+    },
+    {
+      "requirement": "NFR-08",
+      "stage": "V1.5",
+      "decision": "ADR-07",
+      "id": "T-045",
+      "check": "From an unambiguous result, one activation persists the title without a second confirmation step.",
+      "linked": 1,
+      "automated": "PASS",
+      "first": "T-010 and T-045 · A double activation during a delayed save sends one ADD"
+    },
+    {
+      "requirement": "NFR-09",
+      "stage": "V1.1",
+      "decision": "ADR-01",
+      "id": "T-046",
+      "check": "Review module boundaries and run the V1.1 regression suite below. No duplicate declarations.",
+      "linked": 2,
+      "automated": "PASS",
+      "first": "T-044 T-046 T-047 · Check packages isolate the original writer and preserve all candidate runtime scripts"
+    },
+    {
+      "requirement": "NFR-10",
+      "stage": "V1.10",
+      "decision": "ADR-01",
+      "id": "T-047",
+      "check": "Record OS and Chrome build. Clean install and upgrade from PoC both pass the core flow.",
+      "linked": 5,
+      "automated": "PASS",
+      "first": "T-044 T-046 T-047 · Check packages isolate the original writer and preserve all candidate runtime scripts"
+    },
+    {
+      "requirement": "NFR-11",
+      "stage": "V1.3",
+      "decision": "ADR-04",
+      "id": "T-048",
+      "check": "Run the service against an in-memory repository without modifying business logic.",
+      "linked": 1,
+      "automated": "PASS",
+      "first": "T-048 · service works with an in-memory repository without Chrome"
+    },
+    {
+      "requirement": "NFR-12",
+      "stage": "V1.9",
+      "decision": "ADR-10",
+      "id": "T-049",
+      "check": "Run PERF-3. Verify count, retrieval, updates and deletion without loss, hangs or duplicate rows.",
+      "linked": 3,
+      "automated": "PASS",
+      "first": "T-049 · 100 exact records across actions, three views and restart"
+    },
+    {
+      "requirement": "NFR-13",
+      "stage": "V1.6",
+      "decision": "ADR-07",
+      "id": "T-050",
+      "check": "Tab through each view. Activate actions by keyboard, check focus after redraw and test both themes.",
+      "linked": 8,
+      "automated": "PASS",
+      "first": "T-030, T-050 · Delayed Undo keeps keyboard focus on search"
+    },
+    {
+      "requirement": "NFR-14",
+      "stage": "V1.2",
+      "decision": "ADR-04",
+      "id": "T-051",
+      "check": "Run identity, validation and transition tests without a live Google page or Chrome storage.",
+      "linked": 6,
+      "automated": "PASS",
+      "first": "T-011 T-051 · preserve existing IDs"
+    },
+    {
+      "requirement": "NFR-15",
+      "stage": "V1.4",
+      "decision": "ADR-03",
+      "id": "T-052",
+      "check": "Remove selectors and change metadata order. No wrong title is saved. Popup and dashboard stay usable.",
+      "linked": 3,
+      "automated": "PASS",
+      "first": "T-007/T-052 reject malformed, conflicting, reordered and non-media details"
+    },
+    {
+      "requirement": "ADD-01",
+      "stage": "V1.7",
+      "decision": "ADR-03",
+      "id": "T-053",
+      "check": "Use the dashboard to add a valid missing title. Check validation and duplicates against a Google-saved entry.",
+      "linked": 2,
+      "automated": "PASS",
+      "first": "T-053 · Strict manual input and duplicate protection after detection in a Google fixture"
+    },
+    {
+      "requirement": "ADD-02",
+      "stage": "V1.5",
+      "decision": "ADR-03",
+      "id": "T-054",
+      "check": "Insert metadata late, remove the button and panel separately, then navigate away. Restore once only on eligible pages.",
+      "linked": 2,
+      "automated": "PASS",
+      "first": "T-054 · Replacing the header for the same ID invalidates its old button"
+    },
+    {
+      "requirement": "ADD-03",
+      "stage": "V1.6",
+      "decision": "ADR-07",
+      "id": "T-055",
+      "check": "Change a status from the popup. Dashboard and embedded summary update with no duplicate save.",
+      "linked": 3,
+      "automated": "PASS",
+      "first": "T-055 · Popup edits persist once, synchronize other views and survive reopening"
+    },
+    {
+      "requirement": "ADD-04",
+      "stage": "V1.6",
+      "decision": "ADR-07",
+      "id": "T-056",
+      "check": "Check narrow popup, wide dashboard and Google in both themes under slow and failed reads. Controls remain accessible.",
+      "linked": 7,
+      "automated": "PASS",
+      "first": "T-056 · Delayed and failed first reads remain distinct from an empty list"
+    },
+    {
+      "requirement": "ADD-05",
+      "stage": "V1.7",
+      "decision": "ADR-07",
+      "id": "T-057",
+      "check": "Select a title, step, collapse and pick within the filtered set. Exercise one, none, all watched, reduced motion and long names. Verify no storage writes.",
+      "linked": 4,
+      "automated": "PASS",
+      "first": "T-057 · Random choices exclude completed and repeated titles, including zero and one"
+    },
+    {
+      "requirement": "ADD-06",
+      "stage": "V1.7",
+      "decision": "ADR-07",
+      "id": "T-058",
+      "check": "On Google display three of six, expand, change status, collapse and open the dashboard. Native results remain. The popup stays at the three newest titles.",
+      "linked": 2,
+      "automated": "PASS",
+      "first": "T-058 · Expand every saved title inline, keep expansion after an edit and open the fixed dashboard"
+    },
+    {
+      "requirement": "ADD-07",
+      "stage": "V1.7",
+      "decision": "ADR-07",
+      "id": "T-059",
+      "check": "Check local fonts, permissions, themes, narrow surfaces and focus across the redesign. No generated artwork or remote dependency.",
+      "linked": 1,
+      "automated": "PASS",
+      "first": "T-059 · Local assets, both themes, reduced motion and existing manifest scope"
+    }
+  ],
+  "cases": [
+    {
+      "name": "Beta · Chrome sees the selected name, new version and packaged icons",
+      "pass": true,
+      "tags": []
+    },
+    {
+      "name": "Beta · Only three UI scripts changed after the first V1.12 candidate",
+      "pass": true,
+      "tags": []
+    },
+    {
+      "name": "Beta · Both notices lead to the local script-free policy and all page assets ship",
+      "pass": true,
+      "tags": []
+    },
+    {
+      "name": "Beta · Test, tooling and promotional assets stay outside Chrome's runtime",
+      "pass": true,
+      "tags": []
+    },
+    {
+      "name": "T-044 T-046 T-047 · Check packages isolate the original writer and preserve all candidate runtime scripts",
+      "pass": true,
+      "tags": [
+        "T-044",
+        "T-046",
+        "T-047"
+      ]
+    },
+    {
+      "name": "T-041 T-047 · Guide checks all fields, rejects a same-session repeat and detects timestamp-only damage",
+      "pass": true,
+      "tags": [
+        "T-041",
+        "T-047"
+      ]
+    },
+    {
+      "name": "T-031 T-047 · Clean guide edits through the candidate UI and refuses occupied stores",
+      "pass": true,
+      "tags": [
+        "T-031",
+        "T-047"
+      ]
+    },
+    {
+      "name": "T-001 T-002 · DET-01 independently read the two nested branches in the live Google layout",
+      "pass": true,
+      "tags": [
+        "T-001",
+        "T-002"
+      ]
+    },
+    {
+      "name": "T-001 T-002 · DET-01 parse Google's U+2027 separator in a flat header",
+      "pass": true,
+      "tags": [
+        "T-001",
+        "T-002"
+      ]
+    },
+    {
+      "name": "T-001 T-002 · DET-01 replay both observed movie and TV headers end to end",
+      "pass": true,
+      "tags": [
+        "T-001",
+        "T-002"
+      ]
+    },
+    {
+      "name": "T-001 T-002 · DET-01 reject boundaries, excessive nesting and competing results",
+      "pass": true,
+      "tags": [
+        "T-001",
+        "T-002"
+      ]
+    },
+    {
+      "name": "T-001/T-003 use the displayed title, including casing, for qualified searches",
+      "pass": true,
+      "tags": [
+        "T-001",
+        "T-003"
+      ]
+    },
+    {
+      "name": "T-002 classify Breaking Bad and Dark as TV without a duration",
+      "pass": true,
+      "tags": [
+        "T-002"
+      ]
+    },
+    {
+      "name": "T-003 · DET-02 · A matching type or year permits omitting a leading The",
+      "pass": true,
+      "tags": [
+        "T-003"
+      ]
+    },
+    {
+      "name": "T-003 · DET-02 · Omission still requires every other word and compatible qualifiers",
+      "pass": true,
+      "tags": [
+        "T-003"
+      ]
+    },
+    {
+      "name": "T-004 certification spacing and rating digits stay out of the year",
+      "pass": true,
+      "tags": [
+        "T-004"
+      ]
+    },
+    {
+      "name": "T-005 whole runtime fields accept short, long and minute-only forms",
+      "pass": true,
+      "tags": [
+        "T-005"
+      ]
+    },
+    {
+      "name": "T-007 a bare runtime needs a film label or certification, a season count can stand alone",
+      "pass": true,
+      "tags": [
+        "T-007"
+      ]
+    },
+    {
+      "name": "T-004 · Whitespace, formatting marks, bullets and title punctuation preserve display text",
+      "pass": true,
+      "tags": [
+        "T-004"
+      ]
+    },
+    {
+      "name": "T-006 unrelated searches and incomplete page states yield null",
+      "pass": true,
+      "tags": [
+        "T-006"
+      ]
+    },
+    {
+      "name": "T-007 conflicting query years, types and partial titles cannot reuse a panel",
+      "pass": true,
+      "tags": [
+        "T-007"
+      ]
+    },
+    {
+      "name": "T-007/T-052 reject malformed, conflicting, reordered and non-media details",
+      "pass": true,
+      "tags": [
+        "T-007",
+        "T-052"
+      ]
+    },
+    {
+      "name": "T-007 multiple matching or conflicting fields never pick the first one",
+      "pass": true,
+      "tags": [
+        "T-007"
+      ]
+    },
+    {
+      "name": "T-052 support siblings and a heading wrapper, never merge independent cards",
+      "pass": true,
+      "tags": [
+        "T-052"
+      ]
+    },
+    {
+      "name": "T-052 missing or renamed selectors produce no candidate",
+      "pass": true,
+      "tags": [
+        "T-052"
+      ]
+    },
+    {
+      "name": "T-015 only the reserved phrase ignores case and surrounding spaces",
+      "pass": true,
+      "tags": [
+        "T-015"
+      ]
+    },
+    {
+      "name": "T-014 · NAV-01 a prior title can return, but a half-updated pair is suppressed",
+      "pass": true,
+      "tags": [
+        "T-014"
+      ]
+    },
+    {
+      "name": "T-003 T-012 · DET-02 · Save via bear series, then revisit the bear without creating a duplicate",
+      "pass": true,
+      "tags": [
+        "T-003",
+        "T-012"
+      ]
+    },
+    {
+      "name": "T-003 T-012 · DET-02 · A changed panel cannot be saved from an old bear series button",
+      "pass": true,
+      "tags": [
+        "T-003",
+        "T-012"
+      ]
+    },
+    {
+      "name": "T-008 · Resize moves a single host, preserving the title, button and reads",
+      "pass": true,
+      "tags": [
+        "T-008"
+      ]
+    },
+    {
+      "name": "T-054 · Replacing the header for the same ID invalidates its old button",
+      "pass": true,
+      "tags": [
+        "T-054"
+      ]
+    },
+    {
+      "name": "T-012 · During a delayed initial read there is no writable Add action",
+      "pass": true,
+      "tags": [
+        "T-012"
+      ]
+    },
+    {
+      "name": "T-010 and T-045 · A double activation during a delayed save sends one ADD",
+      "pass": true,
+      "tags": [
+        "T-010",
+        "T-045"
+      ]
+    },
+    {
+      "name": "T-010 · Read retry only checks, failed save never claims success and retry works",
+      "pass": true,
+      "tags": [
+        "T-010"
+      ]
+    },
+    {
+      "name": "T-013 · Dashboard removal immediately updates only the matching action",
+      "pass": true,
+      "tags": [
+        "T-013"
+      ]
+    },
+    {
+      "name": "T-014 · Navigating mid-save cannot paint the next title as saved",
+      "pass": true,
+      "tags": [
+        "T-014"
+      ]
+    },
+    {
+      "name": "T-014 · A page restored from cache rereads its state after missed changes",
+      "pass": true,
+      "tags": [
+        "T-014"
+      ]
+    },
+    {
+      "name": "T-016 and T-054 · Late results retain the original link, one list and two rows",
+      "pass": true,
+      "tags": [
+        "T-016",
+        "T-054"
+      ]
+    },
+    {
+      "name": "T-016 · Failed list read is distinct from an empty list and can be retried",
+      "pass": true,
+      "tags": [
+        "T-016"
+      ]
+    },
+    {
+      "name": "T-012 · A late negative reply cannot enable Add after another tab saved",
+      "pass": true,
+      "tags": [
+        "T-012"
+      ]
+    },
+    {
+      "name": "T-016 · A late empty list reply cannot replace newer rows",
+      "pass": true,
+      "tags": [
+        "T-016"
+      ]
+    },
+    {
+      "name": "T-016 · A failed removal keeps the row, retries safely and returns to empty",
+      "pass": true,
+      "tags": [
+        "T-016"
+      ]
+    },
+    {
+      "name": "Lab build is offline, links all assets and adds LIST only for its fixture",
+      "pass": true,
+      "tags": []
+    },
+    {
+      "name": "Lab refuses to seed a store with unexpected data",
+      "pass": true,
+      "tags": []
+    },
+    {
+      "name": "Lab driver completes three sets of 21 reads, two activity runs and both capacity checks",
+      "pass": true,
+      "tags": []
+    },
+    {
+      "name": "T-026–029 · Match, combine, order and count without rewriting input",
+      "pass": true,
+      "tags": [
+        "T-026",
+        "T-027",
+        "T-028",
+        "T-029"
+      ]
+    },
+    {
+      "name": "T-026–029 · Dashboard controls work together and never send a write or another read",
+      "pass": true,
+      "tags": [
+        "T-026",
+        "T-027",
+        "T-028",
+        "T-029"
+      ]
+    },
+    {
+      "name": "T-022–025 · Google, dashboard and popup agree on all three states and dates",
+      "pass": true,
+      "tags": [
+        "T-022",
+        "T-023",
+        "T-024",
+        "T-025"
+      ]
+    },
+    {
+      "name": "T-025, T-030 · Restore a completed title in either view with every original field",
+      "pass": true,
+      "tags": [
+        "T-025",
+        "T-030"
+      ]
+    },
+    {
+      "name": "T-030 · Keep a newer copy, keep Undo on a failed write and replace only the most recent slot",
+      "pass": true,
+      "tags": [
+        "T-030"
+      ]
+    },
+    {
+      "name": "T-053 · Strict manual input and duplicate protection after detection in a Google fixture",
+      "pass": true,
+      "tags": [
+        "T-053"
+      ]
+    },
+    {
+      "name": "T-053 · A failed manual write keeps input and retry renders title text literally",
+      "pass": true,
+      "tags": [
+        "T-053"
+      ]
+    },
+    {
+      "name": "T-057 · Random choices exclude completed and repeated titles, including zero and one",
+      "pass": true,
+      "tags": [
+        "T-057"
+      ]
+    },
+    {
+      "name": "T-057 · The dashboard board follows selection, steps and filters without marking anything watched",
+      "pass": true,
+      "tags": [
+        "T-057"
+      ]
+    },
+    {
+      "name": "T-057 · A new flip replaces an unfinished turn and allows single-title replay",
+      "pass": true,
+      "tags": [
+        "T-057"
+      ]
+    },
+    {
+      "name": "T-058 · Expand every saved title inline, keep expansion after an edit and open the fixed dashboard",
+      "pass": true,
+      "tags": [
+        "T-058"
+      ]
+    },
+    {
+      "name": "T-059 · Local assets, both themes, reduced motion and existing manifest scope",
+      "pass": true,
+      "tags": [
+        "T-059"
+      ]
+    },
+    {
+      "name": "T-057 · A grapheme stays in one cell and full title remains accessible",
+      "pass": true,
+      "tags": [
+        "T-057"
+      ]
+    },
+    {
+      "name": "T-058 · Google failed status write rolls back and a stale dashboard control cannot open a tab",
+      "pass": true,
+      "tags": [
+        "T-058"
+      ]
+    },
+    {
+      "name": "T-027 · Editing the sole filtered match updates counts without erasing the rest",
+      "pass": true,
+      "tags": [
+        "T-027"
+      ]
+    },
+    {
+      "name": "T-022–024 · popup reconciles a no-op status before the next edit",
+      "pass": true,
+      "tags": [
+        "T-022",
+        "T-023",
+        "T-024"
+      ]
+    },
+    {
+      "name": "T-022–024 · dashboard reconciles a no-op status before the next edit",
+      "pass": true,
+      "tags": [
+        "T-022",
+        "T-023",
+        "T-024"
+      ]
+    },
+    {
+      "name": "T-022–024 · my watchlist reconciles a no-op status before the next edit",
+      "pass": true,
+      "tags": [
+        "T-022",
+        "T-023",
+        "T-024"
+      ]
+    },
+    {
+      "name": "T-030, T-050 · Delayed Undo keeps keyboard focus on search",
+      "pass": true,
+      "tags": [
+        "T-030",
+        "T-050"
+      ]
+    },
+    {
+      "name": "T-030, T-050 · Delayed Undo keeps keyboard focus on dismiss",
+      "pass": true,
+      "tags": [
+        "T-030",
+        "T-050"
+      ]
+    },
+    {
+      "name": "T-030, T-050 · Google Undo respects focus inside its shadow root",
+      "pass": true,
+      "tags": [
+        "T-030",
+        "T-050"
+      ]
+    },
+    {
+      "name": "T-011 T-051 · preserve existing IDs",
+      "pass": true,
+      "tags": [
+        "T-011",
+        "T-051"
+      ]
+    },
+    {
+      "name": "T-009 T-051 · new entries set defaults and ignore supplied progress",
+      "pass": true,
+      "tags": [
+        "T-009",
+        "T-051"
+      ]
+    },
+    {
+      "name": "T-051 · reject malformed or contradictory fields",
+      "pass": true,
+      "tags": [
+        "T-051"
+      ]
+    },
+    {
+      "name": "T-022 T-023 T-024 T-051 · all status transitions preserve identity and dates",
+      "pass": true,
+      "tags": [
+        "T-022",
+        "T-023",
+        "T-024",
+        "T-051"
+      ]
+    },
+    {
+      "name": "T-033 T-051 · legacy read is idempotent and preserves unknown completion dates",
+      "pass": true,
+      "tags": [
+        "T-033",
+        "T-051"
+      ]
+    },
+    {
+      "name": "T-035 T-051 · reject future versions, corrupted IDs and impossible dates",
+      "pass": true,
+      "tags": [
+        "T-035",
+        "T-051"
+      ]
+    },
+    {
+      "name": "T-017 · Three newest by date added across movies and TV, full totals include the sixth",
+      "pass": true,
+      "tags": [
+        "T-017"
+      ]
+    },
+    {
+      "name": "T-017 · The popup shows up to three titles and reports the full count from zero through four",
+      "pass": true,
+      "tags": [
+        "T-017"
+      ]
+    },
+    {
+      "name": "T-017 · A new save moves into the popup while older titles remain accessible on Google and the dashboard",
+      "pass": true,
+      "tags": [
+        "T-017"
+      ]
+    },
+    {
+      "name": "T-017 · Equal timestamps get the same deterministic order in every view",
+      "pass": true,
+      "tags": [
+        "T-017"
+      ]
+    },
+    {
+      "name": "T-018 · Repeated activation opens one dashboard and only closes after success",
+      "pass": true,
+      "tags": [
+        "T-018"
+      ]
+    },
+    {
+      "name": "T-018 · Failed tab creation leaves an operable dashboard button",
+      "pass": true,
+      "tags": [
+        "T-018"
+      ]
+    },
+    {
+      "name": "T-020 · Zero records and removing the last entry give helpful empty states",
+      "pass": true,
+      "tags": [
+        "T-020"
+      ]
+    },
+    {
+      "name": "T-021 · Optional metadata, singular seasons and accessible status labels",
+      "pass": true,
+      "tags": [
+        "T-021"
+      ]
+    },
+    {
+      "name": "T-050 · Focus follows an unchanged title, then the nearest remaining row",
+      "pass": true,
+      "tags": [
+        "T-050"
+      ]
+    },
+    {
+      "name": "T-055 · Popup edits persist once, synchronize other views and survive reopening",
+      "pass": true,
+      "tags": [
+        "T-055"
+      ]
+    },
+    {
+      "name": "T-055 · Pending edit guards repeated events and leaves other rows usable",
+      "pass": true,
+      "tags": [
+        "T-055"
+      ]
+    },
+    {
+      "name": "T-055 · Failed writes revert the dropdown, keep the total and allow another edit",
+      "pass": true,
+      "tags": [
+        "T-055"
+      ]
+    },
+    {
+      "name": "T-056 · Delayed and failed first reads remain distinct from an empty list",
+      "pass": true,
+      "tags": [
+        "T-056"
+      ]
+    },
+    {
+      "name": "T-056 · A refresh failure keeps the old list available and retry loads the new one",
+      "pass": true,
+      "tags": [
+        "T-056"
+      ]
+    },
+    {
+      "name": "T-056 · An obsolete reply cannot erase a newer list or show stale errors",
+      "pass": true,
+      "tags": [
+        "T-056"
+      ]
+    },
+    {
+      "name": "T-050 · light text and focus color pairs",
+      "pass": true,
+      "tags": [
+        "T-050"
+      ]
+    },
+    {
+      "name": "T-050 · dark text and focus color pairs",
+      "pass": true,
+      "tags": [
+        "T-050"
+      ]
+    },
+    {
+      "name": "T-038 · p95 uses rank 19 in 20 measured runs and median uses the middle pair",
+      "pass": true,
+      "tags": [
+        "T-038"
+      ]
+    },
+    {
+      "name": "T-049 · 100 exact records across actions, three views and restart",
+      "pass": true,
+      "tags": [
+        "T-049"
+      ]
+    },
+    {
+      "name": "T-049 · 500 exact records across actions, three views and restart",
+      "pass": true,
+      "tags": [
+        "T-049"
+      ]
+    },
+    {
+      "name": "T-049 · 1000 exact records across actions, three views and restart",
+      "pass": true,
+      "tags": [
+        "T-049"
+      ]
+    },
+    {
+      "name": "T-038 · Only simultaneous authorized readers share work, no retained snapshot",
+      "pass": true,
+      "tags": [
+        "T-038"
+      ]
+    },
+    {
+      "name": "T-038 · A pending write separates two read groups, even when the first read finishes late",
+      "pass": true,
+      "tags": [
+        "T-038"
+      ]
+    },
+    {
+      "name": "T-038 · An external storage change also invalidates a pending read",
+      "pass": true,
+      "tags": [
+        "T-038"
+      ]
+    },
+    {
+      "name": "T-038 · A failed read releases every waiter and the next read retries",
+      "pass": true,
+      "tags": [
+        "T-038"
+      ]
+    },
+    {
+      "name": "T-039 · Ignore unrelated text, keep relevant text, mixed batches and navigation",
+      "pass": true,
+      "tags": [
+        "T-039"
+      ]
+    },
+    {
+      "name": "T-039 · A relevant row can change metadata, status and confirm removal after reuse",
+      "pass": true,
+      "tags": [
+        "T-039"
+      ]
+    },
+    {
+      "name": "T-038 · Flipboard steps touch just two row labels and filtering preserves selection semantics",
+      "pass": true,
+      "tags": [
+        "T-038"
+      ]
+    },
+    {
+      "name": "T-035 · Four unreadable shapes stay intact, only valid records enter all three views",
+      "pass": true,
+      "tags": [
+        "T-035"
+      ]
+    },
+    {
+      "name": "T-035 · All unreadable differs from empty in each surface, and a new read clears warnings",
+      "pass": true,
+      "tags": [
+        "T-035"
+      ]
+    },
+    {
+      "name": "T-035 · Conflicting unreadable records resist an add and checks retry without saving",
+      "pass": true,
+      "tags": [
+        "T-035"
+      ]
+    },
+    {
+      "name": "T-035 · A programming error fails the read instead of being counted as corruption",
+      "pass": true,
+      "tags": [
+        "T-035"
+      ]
+    },
+    {
+      "name": "T-035 · First read rejection never claims empty, retry works in all three views",
+      "pass": true,
+      "tags": [
+        "T-035"
+      ]
+    },
+    {
+      "name": "T-035 · A bad response cannot replace the last good snapshot or lose its warning",
+      "pass": true,
+      "tags": [
+        "T-035"
+      ]
+    },
+    {
+      "name": "T-035 · Failed dashboard delete leaves progress and no Undo. Retry targets only one record",
+      "pass": true,
+      "tags": [
+        "T-035"
+      ]
+    },
+    {
+      "name": "T-035 · Quota error keeps form fields, allows retry and leaves other records intact",
+      "pass": true,
+      "tags": [
+        "T-035"
+      ]
+    },
+    {
+      "name": "T-035 · A lost reply after a committed save triggers a read before any other save",
+      "pass": true,
+      "tags": [
+        "T-035"
+      ]
+    },
+    {
+      "name": "T-035 · An invalid success envelope cannot show Added when no write took place",
+      "pass": true,
+      "tags": [
+        "T-035"
+      ]
+    },
+    {
+      "name": "T-042 · Markup-like titles stay text in rows, flipboard, filter results and removal notice",
+      "pass": true,
+      "tags": [
+        "T-042"
+      ]
+    },
+    {
+      "name": "T-043 · Unrelated queries leave no app messages, storage writes, listeners, logs or requests",
+      "pass": true,
+      "tags": [
+        "T-043"
+      ]
+    },
+    {
+      "name": "T-043 · A read sends a media candidate and a confirmed add stores only the media data",
+      "pass": true,
+      "tags": [
+        "T-043"
+      ]
+    },
+    {
+      "name": "T-043 · No raw storage or messaging errors in the worker reply, logs or interface",
+      "pass": true,
+      "tags": [
+        "T-043"
+      ]
+    },
+    {
+      "name": "T-044 · Manifest allows only storage and the original top-frame HTTPS Search match",
+      "pass": true,
+      "tags": [
+        "T-044"
+      ]
+    },
+    {
+      "name": "T-042, T-043, T-044 · Local files only, restrictive extension policy and no HTML or code evaluation sinks",
+      "pass": true,
+      "tags": [
+        "T-042",
+        "T-043",
+        "T-044"
+      ]
+    },
+    {
+      "name": "T-044 · Sender and action checks run before storage or tab creation",
+      "pass": true,
+      "tags": [
+        "T-044"
+      ]
+    },
+    {
+      "name": "T-043 · Normal list replies omit unrelated legacy fields, edits preserve the original",
+      "pass": true,
+      "tags": [
+        "T-043"
+      ]
+    },
+    {
+      "name": "T-044 · Wrong extension ID and unrelated channel cannot use the internal listener",
+      "pass": true,
+      "tags": [
+        "T-044"
+      ]
+    },
+    {
+      "name": "T-003 · Regression lesson — qualified and full names produce the same ID",
+      "pass": true,
+      "tags": [
+        "T-003"
+      ]
+    },
+    {
+      "name": "T-031 · Independent file-backed stores isolate two simulated profiles",
+      "pass": true,
+      "tags": [
+        "T-031"
+      ]
+    },
+    {
+      "name": "T-032 T-041 · Fresh Node process recovers the exact 20-record snapshot",
+      "pass": true,
+      "tags": [
+        "T-032",
+        "T-041"
+      ]
+    },
+    {
+      "name": "T-033 T-047 · Upgrade original PoC data twice, edit one legacy row and preserve the other 19",
+      "pass": true,
+      "tags": [
+        "T-033",
+        "T-047"
+      ]
+    },
+    {
+      "name": "T-009 T-019 T-034 T-047 · Offline popup to dashboard and back using the real worker in a simulated browser",
+      "pass": true,
+      "tags": [
+        "T-009",
+        "T-019",
+        "T-034",
+        "T-047"
+      ]
+    },
+    {
+      "name": "T-011 T-040 · Two simultaneous qualified Google tabs preserve the same saved progress",
+      "pass": true,
+      "tags": [
+        "T-011",
+        "T-040"
+      ]
+    },
+    {
+      "name": "Catalogue parsing counts requirement definitions exactly once and excludes later stages",
+      "pass": true,
+      "tags": []
+    },
+    {
+      "name": "Report parser expands ranges and never counts a failed, skipped or absent check as a pass",
+      "pass": true,
+      "tags": []
+    },
+    {
+      "name": "T-033 · legacy read and same-status assignment never write back",
+      "pass": true,
+      "tags": [
+        "T-033"
+      ]
+    },
+    {
+      "name": "T-011 · case and spacing duplicates keep the original record",
+      "pass": true,
+      "tags": [
+        "T-011"
+      ]
+    },
+    {
+      "name": "T-022 T-024 · new record, completed, repeated completion and reset",
+      "pass": true,
+      "tags": [
+        "T-022",
+        "T-024"
+      ]
+    },
+    {
+      "name": "T-033 · legacy edits preserve custom fields and unrelated keys",
+      "pass": true,
+      "tags": [
+        "T-033"
+      ]
+    },
+    {
+      "name": "T-035 · unknown versions and corrupt rows do not hide valid titles or get replaced",
+      "pass": true,
+      "tags": [
+        "T-035"
+      ]
+    },
+    {
+      "name": "T-035 · invalid status, unavailable write and deleted title fail safely",
+      "pass": true,
+      "tags": [
+        "T-035"
+      ]
+    },
+    {
+      "name": "T-046 · all entry points load the model before storage",
+      "pass": true,
+      "tags": [
+        "T-046"
+      ]
+    },
+    {
+      "name": "T-040 · two simultaneous adds commit only once",
+      "pass": true,
+      "tags": [
+        "T-040"
+      ]
+    },
+    {
+      "name": "T-025 · update then remove cannot resurrect a deleted title",
+      "pass": true,
+      "tags": [
+        "T-025"
+      ]
+    },
+    {
+      "name": "T-025 · remove then stale status update rejects without recreating entry",
+      "pass": true,
+      "tags": [
+        "T-025"
+      ]
+    },
+    {
+      "name": "T-019 · status changes use latest record in FIFO order",
+      "pass": true,
+      "tags": [
+        "T-019"
+      ]
+    },
+    {
+      "name": "T-035 · read errors and unknown messages don't stop future requests",
+      "pass": true,
+      "tags": [
+        "T-035"
+      ]
+    },
+    {
+      "name": "T-032 · worker reactivation reads persistent state, not cached global state",
+      "pass": true,
+      "tags": [
+        "T-032"
+      ]
+    },
+    {
+      "name": "T-048 · service works with an in-memory repository without Chrome",
+      "pass": true,
+      "tags": [
+        "T-048"
+      ]
+    },
+    {
+      "name": "T-030 · Undo after a worker restart restores even an unversioned row exactly once",
+      "pass": true,
+      "tags": [
+        "T-030"
+      ]
+    },
+    {
+      "name": "T-030 · Remove returns the latest queued change and retry restores its dates",
+      "pass": true,
+      "tags": [
+        "T-030"
+      ]
+    },
+    {
+      "name": "T-030 · Malformed restore input is rejected and occupied keys cannot be overwritten",
+      "pass": true,
+      "tags": [
+        "T-030"
+      ]
+    },
+    {
+      "name": "T-019 T-022–024 T-056 · popup sends the reversal after a failed refresh",
+      "pass": true,
+      "tags": [
+        "T-019",
+        "T-022",
+        "T-023",
+        "T-024",
+        "T-056"
+      ]
+    },
+    {
+      "name": "T-019 T-035 · popup recovers the saved status when the reversal fails",
+      "pass": true,
+      "tags": [
+        "T-019",
+        "T-035"
+      ]
+    },
+    {
+      "name": "T-019 T-022–024 · popup preserves a concurrent no-op after a failed refresh",
+      "pass": true,
+      "tags": [
+        "T-019",
+        "T-022",
+        "T-023",
+        "T-024"
+      ]
+    },
+    {
+      "name": "T-019 T-022–024 T-056 · dashboard sends the reversal after a failed refresh",
+      "pass": true,
+      "tags": [
+        "T-019",
+        "T-022",
+        "T-023",
+        "T-024",
+        "T-056"
+      ]
+    },
+    {
+      "name": "T-019 T-035 · dashboard recovers the saved status when the reversal fails",
+      "pass": true,
+      "tags": [
+        "T-019",
+        "T-035"
+      ]
+    },
+    {
+      "name": "T-019 T-022–024 · dashboard preserves a concurrent no-op after a failed refresh",
+      "pass": true,
+      "tags": [
+        "T-019",
+        "T-022",
+        "T-023",
+        "T-024"
+      ]
+    },
+    {
+      "name": "T-019 T-022–024 T-056 · my watchlist sends the reversal after a failed refresh",
+      "pass": true,
+      "tags": [
+        "T-019",
+        "T-022",
+        "T-023",
+        "T-024",
+        "T-056"
+      ]
+    },
+    {
+      "name": "T-019 T-035 · my watchlist recovers the saved status when the reversal fails",
+      "pass": true,
+      "tags": [
+        "T-019",
+        "T-035"
+      ]
+    },
+    {
+      "name": "T-019 T-022–024 · my watchlist preserves a concurrent no-op after a failed refresh",
+      "pass": true,
+      "tags": [
+        "T-019",
+        "T-022",
+        "T-023",
+        "T-024"
+      ]
+    },
+    {
+      "name": "T-025 T-030 · dashboard reconciles Remove and Undo without notifications",
+      "pass": true,
+      "tags": [
+        "T-025",
+        "T-030"
+      ]
+    },
+    {
+      "name": "T-025 T-030 T-035 · dashboard retries stale reads without repeating writes",
+      "pass": true,
+      "tags": [
+        "T-025",
+        "T-030",
+        "T-035"
+      ]
+    },
+    {
+      "name": "T-030 · dashboard shows the newer copy after a silent re-add",
+      "pass": true,
+      "tags": [
+        "T-030"
+      ]
+    },
+    {
+      "name": "T-030 T-050 · dashboard reconciles a delayed Undo even after Dismiss",
+      "pass": true,
+      "tags": [
+        "T-030",
+        "T-050"
+      ]
+    },
+    {
+      "name": "T-019 T-025 T-030 · dashboard reuses a refresh completed before the reply",
+      "pass": true,
+      "tags": [
+        "T-019",
+        "T-025",
+        "T-030"
+      ]
+    },
+    {
+      "name": "T-025 T-030 · my watchlist reconciles Remove and Undo without notifications",
+      "pass": true,
+      "tags": [
+        "T-025",
+        "T-030"
+      ]
+    },
+    {
+      "name": "T-025 T-030 T-035 · my watchlist retries stale reads without repeating writes",
+      "pass": true,
+      "tags": [
+        "T-025",
+        "T-030",
+        "T-035"
+      ]
+    },
+    {
+      "name": "T-030 · my watchlist shows the newer copy after a silent re-add",
+      "pass": true,
+      "tags": [
+        "T-030"
+      ]
+    },
+    {
+      "name": "T-030 T-050 · my watchlist reconciles a delayed Undo even after Dismiss",
+      "pass": true,
+      "tags": [
+        "T-030",
+        "T-050"
+      ]
+    },
+    {
+      "name": "T-019 T-025 T-030 · my watchlist reuses a refresh completed before the reply",
+      "pass": true,
+      "tags": [
+        "T-019",
+        "T-025",
+        "T-030"
+      ]
+    },
+    {
+      "name": "T-019 T-030 · Late notices after Undo read current state and preserve search focus",
+      "pass": true,
+      "tags": [
+        "T-019",
+        "T-030"
+      ]
+    },
+    {
+      "name": "T-019 T-056 · An untrusted Google selection cannot issue a storage command",
+      "pass": true,
+      "tags": [
+        "T-019",
+        "T-056"
+      ]
+    }
+  ]
+}

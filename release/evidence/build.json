@@ -3,7 +3,7 @@
   "name": "Stubby",
   "manifestVersion": "0.3.0",
   "archive": "Stubby-V1.12-Beta.zip",
-  "sha256": "041090ec715f47928aa8be6402b89bbe3035d2fcb7c1997c5c205ce45adb1a70",
+  "sha256": "82f2b54befe8d93a637d2afcecab011c531c4c30cd9e2ae4a1f63b4b5120990d",
   "runtime": {
     "background/message-policy.js": "8274aa81206fe5ed3cc50bc69e872dff16cc680f7078991c74287c6895844286",
     "background/serial-queue.js": "ed78f7579fd405496b9114186348bc825e858e36b493c85d9fe2c274b332796f",
@@ -16,21 +16,21 @@
     "fonts/OFL.txt": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
     "google/media-detector.js": "a9017cfe81e2299909dcc05e8ceeeae7d089c24f2e4e509922f08e3bcba812ab",
     "google/watchlist-button.js": "6cf0e69bded7051fc8daac1a9a96de4b89b65530920270afcfb6542374cec42e",
-    "google/watchlist-view.js": "8596ddec154b1ab0583a5a566459dcd203456dda366299208f13175f007d3d1a",
+    "google/watchlist-view.js": "5b8bf37084b740e88d03e38d6e650ba10457b3447ce7556921f5775f7f19925d",
     "icons/128.png": "20ac5ddef694b735adbae6a72707b2d3450ead013f56f49e8595453ca82dd4d6",
     "icons/16.png": "f4c2ca80bbcbcb5f7953f896c4f3d4ababf5e652c8835994cc0d6f9b9f2f607a",
     "icons/32.png": "07063741fdaac29294d0dbcb2471b02191c6038373d58d7910766b79461454a2",
     "icons/48.png": "c6901e069c502c6e20e0404c1ed9dd2c20398a4a5ef0c7f5e7597221d2827a07",
     "manifest.json": "7bb6958c16d27c06f12c5416050c8a05d96ef734ed876fdd00824aebd90d34f8",
     "pages.css": "d97934dc40b9ddb79905d9b8d000153e9820dc62c696926f7e257fde0828c4b0",
-    "pages.js": "6c5aef4640f3c0d3b8c209f6d041deb24ea223a98957e4f78a7e2d4f604d453e",
+    "pages.js": "cd1f7b6c936db25dccd047c9faecf7ad842ed0524e09cb2afe838b58be9da655",
     "popup.html": "0404f811503decd1c4734f5f03cabf1bf3a0cdc85fb91602d55897a3084ab497",
     "privacy.css": "d7a522d60de6c2757208172289e8cbc2e1013ad84ba5985e486c56207aecdc82",
     "privacy.html": "9f694f8324c004379df222db25f94e835636ac666ca25b01a48b96e97b1de035",
     "repositories/chrome-watchlist-repository.js": "7667270b4ab2790f6404be515ec730940ac3aa2c2352cf63989346bf3804f96b",
     "services/watchlist-service.js": "aff39a730fcf3e678a5199f902531a9355bc9e3b66ce3ec96753654f088cac56",
     "storage.js": "11a95eddfca17419c527a8f63f98f71f1f54edfa5a43dff152656595ee1ece20",
-    "ui/controls.js": "f11d688e923fae4a32e8c0a3c59aea99ba78192dcb3fab6bd52fa4036d147c96",
+    "ui/controls.js": "c7fbde38341062efadd45de80347111e6882b830853b0429c66de249638842f3",
     "ui/flipboard.js": "bdc29ce0b437e1523b357a728b83f4097d1e2412c0872a183f54a34dad29ef70"
   }
 }

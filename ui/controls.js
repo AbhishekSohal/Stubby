@@ -56,7 +56,7 @@ const WatchlistControls = (() => {
 
     // One undo slot per open view. A second successful removal replaces it.
     // Keep the record in this closure, off the DOM and out of persistent storage.
-    function undoBar(live = () => true) {
+    function undoBar(getEntries, refresh, live = () => true) {
         const bar = element("div", "undo-bar");
         const text = element("span", "undo-text");
         text.setAttribute("role", "status");
@@ -64,6 +64,7 @@ const WatchlistControls = (() => {
         const undo = button("Undo", "undo", async () => {
             if (!record || !live()) return;
             const snapshot = record;
+            const before = getEntries();
             // Google hosts this control in a shadow root. Check focus inside it.
             const root = undo.getRootNode?.() ?? document;
             const hadFocus = root.activeElement === undo;
@@ -71,15 +72,23 @@ const WatchlistControls = (() => {
             const lostFocus = hadFocus && document.activeElement === document.body;
             try {
                 const restored = await restoreMedia(snapshot);
-                if (record !== snapshot) return;
-                record = null;
-                text.textContent = restored
-                    ? "Restored " + snapshot.title + "."
-                    : "Already saved. The newer copy was kept.";
-                const moveFocus = root.activeElement === undo ||
-                    (lostFocus && document.activeElement === document.body);
-                undo.hidden = true;
-                if (moveFocus) close.focus({ preventScroll: true });
+                if (!live()) return;
+                if (record === snapshot) {
+                    record = null;
+                    text.textContent = restored
+                        ? "Restored " + snapshot.title + "."
+                        : "Already saved. The newer copy was kept.";
+                    const moveFocus = root.activeElement === undo ||
+                        (lostFocus && document.activeElement === document.body);
+                    undo.hidden = true;
+                    if (moveFocus) close.focus({ preventScroll: true });
+                }
+                // Dismissal hides the notice, but the completed command still affects
+                // the list. A concurrent re-add may have different metadata or status.
+                const entries = getEntries();
+                if (!restored || entries === before || !entries.some(entry => entry.id === snapshot.id)) {
+                    await refresh();
+                }
             } catch (error) {
                 if (record === snapshot) text.textContent = failureText(error, "Could not restore this title. Try Undo again.");
             } finally {

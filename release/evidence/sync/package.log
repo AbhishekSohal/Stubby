@@ -1,0 +1,8 @@
+Automated run passed 165 tests, four smoke groups and 57 V1 mappings.
+The archived PR #1 build record matches the previous ZIP and regression report.
+All 27 current runtime files match the new package record and regression report.
+Previous SHA-256 041090ec715f47928aa8be6402b89bbe3035d2fcb7c1997c5c205ce45adb1a70
+Current SHA-256 82f2b54befe8d93a637d2afcecab011c531c4c30cd9e2ae4a1f63b4b5120990d
+Changed runtime files — google/watchlist-view.js, pages.js, ui/controls.js
+Verifier rejected extra candidate as expected.
+Verifier rejected altered candidate as expected.
