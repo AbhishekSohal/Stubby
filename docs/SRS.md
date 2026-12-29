@@ -377,3 +377,9 @@ The current build still uses the existing local schema and permissions. The revi
 The owner selected **Stubby**. In Chrome, the product name, toolbar tooltip, packaged icons and privacy links must identify the candidate. The in-page trigger stays **my watchlist**. The toolbar shows the three most recently added titles. Expanding the embedded list provides access to all entries. The dashboard retains the flipboard, manual entry and management tools. This stage adds no new catalogue, external calls, account or AI feature.
 
 Test the clean ZIP and the same-path upgrade independently, including a full restart and a separate empty profile. Verify visible disclosures, keyboard access and both themes on the actual candidate. Record pilot feedback and retest failures. Resolve the privacy and store questions, prepare screenshots from the installed build and apply the release policy in section 7. Tag the reviewed commit only when approved. Preserve version, artifact fingerprint, submission receipt, store decision and live listing as separate facts in the [release record](../release/SIGNOFF.md).
+
+### V1.12 recovery checks · 30 December 2026
+
+FR-03.5, FR-04.2–04.5, FR-04.10 and ADD-04 apply even if a write succeeds and the next list read fails. Keep the last readable list and a visible Retry action. After recovery, an explicit status reversal must reach the worker even when it matches that older list. Check the saved status, visible selection, counts and reopened view together.
+
+A confirmed Remove or Undo must update the initiating view even if the change notification never arrives. If a follow-up read fails, Retry must read the current list without repeating the write. Keep a newer re-add and honor the user's current keyboard focus. These examples clarify the existing requirements.

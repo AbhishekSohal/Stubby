@@ -93,7 +93,9 @@ function createWatchlistView() {
     `;
 
     const { element, statusControl, setStatus } = WatchlistControls;
-    const undo = WatchlistControls.undoBar(connected);
+    let snapshot = null;
+    let lastReadFailed = false;
+    const undo = WatchlistControls.undoBar(() => snapshot, refresh, connected);
     const panel = element("div", "watchlist");
     const heading = element("div", "heading");
     const title = element("h2", "", "My Watchlist");
@@ -135,7 +137,6 @@ function createWatchlistView() {
     shadow.append(style, panel);
 
     const previewSize = 3;
-    let snapshot = null;
     let skipped = 0;
     let expanded = false;
     let renderVersion = 0;
@@ -191,7 +192,7 @@ function createWatchlistView() {
                 const removed = await removeMedia(media.id);
                 if (connected()) {
                     if (removed) undo.offer(removed);
-                    else await refresh();
+                    if (snapshot.some(entry => entry.id === media.id)) await refresh();
                 }
             });
         });
@@ -211,7 +212,7 @@ function createWatchlistView() {
                 await operation();
             } catch (reason) {
                 if (connected()) {
-                    if (reason.code === "MISSING") await refresh();
+                    if (reason.code === "MISSING" || lastReadFailed) await refresh();
                     if (!connected()) return;
                     message.textContent = WatchlistControls.failureText(reason, "Could not update this title. Try again.");
                     if (row.isConnected) setStatus({ picker, select }, media.status);
@@ -224,14 +225,18 @@ function createWatchlistView() {
             }
         }
         select.addEventListener("change", event => {
-            if (event.isTrusted === false || select.disabled || picker.hidden || !row.isConnected || !connected()) return;
+            if (select.disabled || picker.hidden || !row.isConnected || !connected()) return;
+            if (event.isTrusted === false) {
+                setStatus({ picker, select }, media.status);
+                return;
+            }
+            const before = media;
             const status = select.value;
-            if (status === media.status) return;
             picker.dataset.status = status;
             return change(async () => {
-                await updateMediaStatus(media.id, status);
-                // Reconcile a successful no-op even if no storage event arrives.
-                if (connected() && media.status !== status) await refresh();
+                await updateMediaStatus(before.id, status);
+                // Require a fresh snapshot even if the old one matched the selection.
+                if (connected() && (media === before || media.status !== status)) await refresh();
             });
         });
         confirmRemoval(false);
@@ -248,7 +253,7 @@ function createWatchlistView() {
                 details.textContent = WatchlistCollection.describe(media);
             }
             if (renamed || !cancel.hidden) confirmRemoval(false);
-            if (old.status !== media.status || (!select.disabled && select.value !== media.status)) {
+            if (old.status !== media.status || select.value !== media.status || picker.dataset.status !== media.status) {
                 setStatus({ picker, select }, media.status);
             }
         }
@@ -314,12 +319,14 @@ function createWatchlistView() {
             const retryFocused = shadow.activeElement?.className === "retry";
             snapshot = WatchlistCollection.query(result.entries);
             skipped = result.skipped;
+            lastReadFailed = false;
             error.replaceChildren();
             message.replaceChildren();
             render(snapshot);
             if (retryFocused) title.focus({ preventScroll: true });
         } catch (reason) {
             if (version !== renderVersion || !connected()) return;
+            lastReadFailed = true;
             if (!snapshot) summary.textContent = "Watchlist unavailable";
             const retry = makeButton("Retry", "retry", refresh);
             const text = snapshot ? "Could not refresh. Showing the last list." : "Could not load the watchlist.";

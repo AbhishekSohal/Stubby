@@ -12,13 +12,14 @@ const filters = { text: "", type: "all", status: "all", sort: "added" };
 const tabs = isPopup ? {} : {
     all: "all-tab", plan_to_watch: "plan-tab", watching: "watching-tab", watched: "watched-tab"
 };
-const undo = isPopup ? null : WatchlistControls.undoBar();
 const board = isPopup ? null : createFlipboard(highlight);
 
 let rows = new Map();
 let readVersion = 0;
 let snapshot = null;
+let lastReadFailed = false;
 let skipped = 0;
+const undo = isPopup ? null : WatchlistControls.undoBar(() => snapshot, refreshWatchlist);
 const initialAdd = !isPopup && window.location.hash === "#add";
 
 function renderTotals(counts, matches) {
@@ -70,7 +71,7 @@ function highlight(id) {
     highlighted = next;
 }
 
-// Lock only the row being written. The subscription reconciles all open pages.
+// Lock only the row being written. Keep the subscription for other views.
 async function edit(row, operation, failure) {
     if (row.busy || !row.card.isConnected) return;
     const focused = document.activeElement === row.select;
@@ -83,9 +84,11 @@ async function edit(row, operation, failure) {
     try {
         await operation();
     } catch (error) {
+        // The last successful write may have been followed by a failed LIST.
+        // Recover the actual saved value before reporting a failed reversal.
+        if (error.code === "MISSING" || lastReadFailed) await refreshWatchlist();
         if (row.card.isConnected) setStatus(row, row.entry.status);
         report(WatchlistControls.failureText(error, failure));
-        if (error.code === "MISSING") await refreshWatchlist();
     } finally {
         row.busy = false;
         if (row.entry !== before) setStatus(row, row.entry.status);
@@ -118,7 +121,8 @@ function removalControls(row, actions) {
         return edit(row, async () => {
             const removed = await removeMedia(id);
             if (removed) undo.offer(removed);
-            else await refreshWatchlist();
+            // Check all entries, even if a filter has hidden the affected row.
+            if (snapshot.some(entry => entry.id === id)) await refreshWatchlist();
         }, "Could not remove " + title + ". Try again.");
     });
     function reset() {
@@ -143,14 +147,15 @@ function createRow() {
 
     const row = { card, title, details, picker, select, busy: false };
     select.addEventListener("change", () => {
-        const { id, title, status } = row.entry;
+        if (row.busy || !row.card.isConnected) return;
+        const before = row.entry;
+        const { id, title } = before;
         const next = select.value;
-        if (next === status || row.busy) return;
         row.picker.dataset.status = next;
         return edit(row, async () => {
+            // A cached match can be stale. Only the worker can skip a redundant write.
             await updateMediaStatus(id, next);
-            // A value already saved by another view produces no new storage event.
-            if (row.entry.status !== next) await refreshWatchlist();
+            if (row.entry === before || row.entry.status !== next) await refreshWatchlist();
         }, "Could not update " + title + ". Try changing the status again.");
     });
     if (!isPopup) {
@@ -268,6 +273,7 @@ async function refreshWatchlist() {
         snapshot = result.entries;
         skipped = result.skipped;
         render();
+        lastReadFailed = false;
         byId("read-error").hidden = true;
         if (retryFocused) (rows.values().next().value?.select || byId("page-title")).focus();
     } catch (error) {
@@ -276,6 +282,7 @@ async function refreshWatchlist() {
             summary.textContent = "Watchlist unavailable";
             list.replaceChildren();
         }
+        lastReadFailed = true;
         byId("read-error").hidden = false;
         const diagnostic = WatchlistControls.failureText(error, "");
         const fallback = snapshot

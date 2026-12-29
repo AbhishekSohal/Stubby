@@ -43,7 +43,7 @@ node tests/check-docs.cjs
 node tests/run.cjs
 ```
 
-The first command runs the documented example and checks the message permissions against the worker. The second runs the V1 regression suite on disposable data and writes a fresh report. Compare the results to the [V1.12 candidate run](release/evidence/pr1/matrix.md). Rebuild the runtime ZIP with `python tools/release.py` using Python 3.9 or newer. [Browser checks](tests/browser/GUIDE.md) cover installation, real Google results, multiple Chrome profiles and restart behavior. The [evidence review](docs/REVIEW.md) identifies what remains unverified.
+The first command runs the documented example and checks the message permissions against the worker. The second runs the V1 regression suite on disposable data and writes a fresh report. Compare the results to the [V1.12 candidate run](release/evidence/sync/matrix.md). Rebuild the runtime ZIP with `python tools/release.py` using Python 3.9 or newer. [Browser checks](tests/browser/GUIDE.md) cover installation, real Google results, multiple Chrome profiles and restart behavior. The [evidence review](docs/REVIEW.md) identifies what remains unverified.
 
 **Follow one title through the code.** Read [the component map](docs/HLD.md), then [the two-tab save walkthrough](docs/LLD.md). Compare the actual stored value with [The Bear example](docs/DATA-MODEL.md). To replay an earlier detection bug safely, run `node tests/learn-v1.10.cjs`.
 

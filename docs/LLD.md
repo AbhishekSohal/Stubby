@@ -93,6 +93,14 @@ If the first write fails, the caller receives the failure. The queue catches rej
 - **Known rejection.** An invalid field can cause INVALID. If storage reports a quota failure, the worker returns QUOTA. The view can show a useful message without exposing the raw exception.
 - **Unknown outcome.** A lost worker reply becomes UNAVAILABLE in the client. The write may have succeeded. The result action rechecks status before it allows another save.
 
+## When a write succeeds but the next read fails
+
+Take Interstellar from To watch to Watching. The repository saves Watching, then the next LIST fails. The dropdown may display Watching while its last confirmed row still says To watch. If the user chooses To watch again, comparing only against that row would discard the choice.
+
+Both the [extension pages](../pages.js) and [embedded list](../google/watchlist-view.js) now forward the choice to the worker. The service decides whether storage needs a write. On success, the view checks for a refreshed row with the requested status. If it still needs a read, it requests LIST. A failed read preserves the warning and Retry only reads. The same principle lets [Undo](../ui/controls.js) recover after a missed notification.
+
+Run `node --test tests/sync-recovery.test.cjs` to exercise these cases with disposable data.
+
 ## Other code worth tracing
 
 | Scenario | Where to look | Rule |

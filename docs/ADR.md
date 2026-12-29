@@ -434,3 +434,15 @@ In V2.7 we propose to pass a saved ID to the page, reload the current record, an
 A status command can succeed with no write when storage already holds the requested value. If the initiating view still has a different status, it requests a fresh snapshot. Existing read counters discard superseded responses. The worker still serializes commands and avoids redundant writes.
 
 A delayed Undo moves keyboard focus to Dismiss only if Undo retains focus or disabling it sent focus to the document body and focus stayed there. Check the control's own root so the same behavior applies inside the Google shadow tree. See the [retest procedure](../release/SIGNOFF.md#pr-1-retest).
+
+### V1.12 · Recovering from missed updates under ADR-04, ADR-05 and ADR-07
+
+**Problem.** A successful write, its change notification and the next list read can finish independently. The last displayed record may predate a successful write. A comparison with that record can discard a deliberate reversal.
+
+**Decision.** Send each accepted status change through the existing worker. The service reads the current record and skips a redundant write. A fresh LIST creates new row data. If the view still holds the same object or the returned status differs from the selection, read again. When a later write fails after a failed refresh, try to recover the saved value before reporting the failure. The Google view continues to reject untrusted changes.
+
+Check the full collection after Remove. The shared Undo control receives callbacks for reading the current snapshot and refreshing that view. It reconciles an acknowledged restore even after dismissal. On a re-add conflict, read the retained copy from storage. A failed list read leaves Retry available.
+
+**Trade-off.** A command may need another read when a notification is missing or still in flight. A completed matching refresh can be reused. The worker still combines overlapping list reads and the views still reject outdated replies. There is no polling for storage changes, permission expansion or change to the data model. The initiating view can recover independently. A different tab that misses a notification still needs a later refresh.
+
+See the [recovery tests](../tests/sync-recovery.test.cjs) and [release record](../release/SIGNOFF.md).

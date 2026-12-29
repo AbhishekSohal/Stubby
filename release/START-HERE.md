@@ -52,4 +52,4 @@ python tools/release.py --verify dist/Stubby-V1.12-Beta.zip
 
 Use `python3` if that is your interpreter name. To check the downloaded beta, pass its actual path to `--verify`. The existing record pins this candidate. For a later version, preserve this record in source control, update the version and allowlist deliberately, archive the previous proof, then use `--record` to create the next one and repeat all checks. To regenerate the separate kit, use `node tests/build-checks.cjs ../Stubby-QA-new` with a new location. No dependency install is required.
 
-Review the [automated matrix](evidence/pr1/matrix.md), [release checklist](SIGNOFF.md) and [listing draft](STORE.md). No publication, registration, payment or communication happens through these tools.
+Review the [automated matrix](evidence/sync/matrix.md), [release checklist](SIGNOFF.md) and [listing draft](STORE.md). No publication, registration, payment or communication happens through these tools.
