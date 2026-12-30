@@ -3,7 +3,7 @@
   "name": "Stubby",
   "manifestVersion": "0.4.2",
   "archive": "Stubby-V1.13-Beta.zip",
-  "sha256": "4e85c87ac083607c2fed3da9e61166c20911c8a32e5aa0f4337bc285f36a35e0",
+  "sha256": "d4584cb086e9e422cc5826eee6a0215edb5f660e108eae1248b24b8e914abb76",
   "runtime": {
     "background/commands.js": "bb7017637d21081e350395344906b3c25a83e4dbf091dd710e856c1d4c25a96f",
     "background/message-policy.js": "8274aa81206fe5ed3cc50bc69e872dff16cc680f7078991c74287c6895844286",
@@ -29,7 +29,7 @@
     "pages.js": "54efd1e146975d7143c026bbe3e1ce6b7870803712a2b467835c515d3a01217f",
     "popup.html": "1974daf2918d263fe8922f8effc8f594ff8bb5cff85ecb8da6b640d2d2602e35",
     "privacy.css": "d7a522d60de6c2757208172289e8cbc2e1013ad84ba5985e486c56207aecdc82",
-    "privacy.html": "bc4386ee04b6543b5f9b6e2f636bc210e7d26dabb9f713d56963a992ed8c1be9",
+    "privacy.html": "ad0b46d5c562f3539f878e25c42478cf1d0885c7cd5fb0b5cd484570d10b4e7e",
     "repositories/chrome-watchlist-repository.js": "7667270b4ab2790f6404be515ec730940ac3aa2c2352cf63989346bf3804f96b",
     "services/watchlist-service.js": "aff39a730fcf3e678a5199f902531a9355bc9e3b66ce3ec96753654f088cac56",
     "storage.js": "996ee5d443a00f46ca1d00184afa51328d8c14ed44fa252720edf231b90a4f49",
