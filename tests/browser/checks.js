@@ -11,7 +11,15 @@
     const opened=path==="/checks.html";
     if(!opened && (location.hash!=="#qa10" || !sessionStorage.getItem(plan))) return;
     let phase="Read test state";
-    const read=()=>local.get(null);
+    // This isolated QA page only compares synthetic records after manual unlock.
+    const read=async()=>{
+        const raw=await local.get(null);
+        if(legacy || !raw.stubbyVault) return raw;
+        const vault=makeVault({local,session});
+        const state=await vault.current();
+        if(!state) throw new Error("Unlock the QA candidate in the popup first");
+        return vault.withRecords(state,area=>area.get(null));
+    };
     const requireThat=(value,message)=>{if(!value) throw new Error(message);};
     const history=()=>JSON.parse(localStorage.getItem(log)||"[]");
     const message=text=>{get("status").textContent=text;};
@@ -167,7 +175,7 @@
     if(history().length) message(history().at(-1).result+" · "+history().at(-1).check);
     for(const id of ["seed","clean","compare"]) get(id).onclick=()=>start(id);
     get("export").onclick=()=>{
-        const data={stage:"V1.12",userAgent:navigator.userAgent,platform:navigator.platform,
+        const data={stage:"V1.13",userAgent:navigator.userAgent,platform:navigator.platform,
             events:history(),note:"Only the owner can confirm separate profiles, full exit, Chrome channel and live searches."};
         const link=document.createElement("a");
         link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));

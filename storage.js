@@ -1,5 +1,6 @@
 // Browser-facing client. Keep known failure codes distinct from arbitrary
 // exception messages, which can contain private data.
+let sessionTicket = null;
 const watchlistFailures = Object.freeze({
     UNKNOWN: "Unknown watchlist command.",
     INVALID: "Invalid watchlist data.",
@@ -25,7 +26,7 @@ function generateMediaId(media) {
 async function requestWatchlist(action, payload = {}) {
     let reply;
     try {
-        reply = await chrome.runtime.sendMessage({ ...payload, channel: "watchlist", action });
+        reply = await chrome.runtime.sendMessage({ ...payload, ...(sessionTicket ? {ticket:sessionTicket} : {}), channel: "watchlist", action });
     } catch {
         // This also covers a page left open across an extension reload.
         throw requestError("UNAVAILABLE");
@@ -91,6 +92,7 @@ function subscribeWatchlistChanges(callback) {
         if (areaName !== "local") return;
         // Only the changed media keys are needed to decide which view refreshes.
         const keys = Object.keys(changes).filter(key => key.startsWith("media:"));
+        if (Object.hasOwn(changes, "stubbyVault")) keys.push("*");
         if (!keys.length) return;
         Promise.resolve().then(() => callback(keys)).catch(() => {
             // Each view handles its own read failures. Never log the event,

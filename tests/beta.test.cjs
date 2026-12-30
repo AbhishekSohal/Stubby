@@ -14,7 +14,7 @@ const sha = file => createHash("sha256").update(read(file)).digest("hex");
 
 test("Beta · Chrome sees the selected name, new version and packaged icons", () => {
     assert.equal(manifest.name,"Stubby");
-    assert.equal(manifest.version,"0.3.0");
+    assert.equal(manifest.version,"0.4.0");
     assert.match(manifest.action.default_title,/^Stubby\b/);
     assert.equal(manifest.action.default_popup,"popup.html");
     assert.match(manifest.description,/my watchlist/);
@@ -66,9 +66,14 @@ test("Beta · UI refinements preserve the worker, storage, detector, domain, man
 
 test("Beta · Panel handling changes only the Google route, detector and action", () => {
     const ui = json("release/evidence/before-panels.json").runtime;
+    const runtime = json("release/evidence/before-vault.json").runtime;
     assert.deepEqual(Object.keys(runtime).sort(), Object.keys(ui).sort());
     const changes = Object.keys(ui).filter(name => runtime[name] !== ui[name]).sort();
     assert.deepEqual(changes, ["content.js", "google/media-detector.js", "google/watchlist-button.js"]);
+});
+
+test("V1.13 · Fingerprints cover the encrypted candidate and both gates", () => {
+    for (const name of ["background/vault.js","background/commands.js","google/access.js","ui/access.js"]) assert(Object.hasOwn(runtime,name));
     for (const [file,hash] of Object.entries(runtime)) assert.equal(sha(file),hash,file);
     assert(!manifest.options_page && !manifest.options_ui && !manifest.key);
 });
@@ -84,7 +89,7 @@ test("Beta · Both notices lead to the local script-free policy and all page ass
             assert.doesNotMatch(html,/<(?:script|iframe|form|object)\b/i);
             assert.match(html,/local Chrome storage/);
             assert.match(html,/Limited Use/);
-            assert.match(html,/no separate encryption/);
+            assert.match(html,/AES-GCM/);
         } else {
             assert.match(html,/Google query and title panel/);
             assert.match(html,/scripts can read entries/);
@@ -94,7 +99,7 @@ test("Beta · Both notices lead to the local script-free policy and all page ass
 });
 
 test("Beta · Test, tooling and promotional assets stay outside Chrome's runtime", () => {
-    assert.equal(Object.keys(runtime).length,27);
+    assert.equal(Object.keys(runtime).length,31);
     for (const file of Object.keys(runtime)) {
         assert.doesNotMatch(file,/^(release|tests|docs|tools|dist|\.git)\/|checks\.js|probe\.js|snapshot\.js|\.cjs$/);
     }

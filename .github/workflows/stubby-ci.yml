@@ -56,4 +56,4 @@ jobs:
       - name: Build and verify the extension ZIP
         run: |
           python tools/release.py
-          python tools/release.py --verify dist/Stubby-V1.12-Beta.zip
+          python tools/release.py --verify dist/Stubby-V1.13-Beta.zip

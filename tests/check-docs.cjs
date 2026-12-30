@@ -1,5 +1,5 @@
-// Check the examples in the V1.12 documentation against the shipped code.
-// The harness uses disposable in-memory data and a simulated Chrome API.
+// Check the examples in the V1.13 documentation against the shipped code.
+// The harness injects disposable in-memory data after authorization. Test the gate in vault.test.cjs.
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -86,7 +86,7 @@ async function checkCommands() {
             if (!reply.ok) assert.equal(reply.code, "FORBIDDEN");
         }
     }
-    console.log("2. All 28 documented sender and action combinations match the worker.");
+    console.log("2. All 28 documented command combinations match the post-unlock policy.");
 }
 
 async function checkQueue() {
@@ -116,9 +116,9 @@ function checkReferences() {
     const { runtime } = JSON.parse(read("release/evidence/build.json"));
     for (const [name, hash] of Object.entries(runtime)) {
         const actual = createHash("sha256").update(fs.readFileSync(path.join(root, name))).digest("hex");
-        assert.equal(actual, hash, name + " changed since V1.12. Review the build and its evidence.");
+        assert.equal(actual, hash, name + " changed since V1.13. Review the build and its evidence.");
     }
-    console.log("4. Local guide links resolve. All " + Object.keys(runtime).length + " recorded runtime files match V1.12.");
+    console.log("4. Local guide links resolve. All " + Object.keys(runtime).length + " recorded runtime files match V1.13.");
 }
 
 async function main() {

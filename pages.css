@@ -244,3 +244,18 @@ button.media-title:hover { text-decoration:underline; text-decoration-color:var(
 .privacy-note a { color:var(--ink); text-underline-offset:3px; text-decoration-color:var(--brand); }
 .privacy-note a:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
 .popup .privacy-note { margin:0 15px 6px; font-size:12px; }
+
+/* The same consent form works in a 340px popup and on the dashboard. */
+#access { margin:auto; padding:20px; max-width:31rem; font-size:13px; }
+.dashboard #access { margin:7vh auto; border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:clamp(18px,4vw,34px); font-size:15px; }
+#access h1 { margin:6px 0 14px; font:400 30px/1.1 var(--serif); }
+#access-form { display:grid; gap:12px; }
+#access input[type=password] { display:block; width:100%; margin-top:4px; padding:7px; background:var(--soft); }
+#access .choice { display:flex; align-items:flex-start; gap:9px; cursor:pointer; }
+.choice input { min-height:0; padding:0; flex:none; width:16px; height:16px; margin:2px 0; accent-color:var(--brand); }
+#access-error { color:var(--danger); margin-bottom:10px; }
+#access a { color:inherit; }
+#access button { padding:8px 12px; }
+.access-tools { display:flex; align-items:center; justify-content:flex-end; gap:12px; padding:7px 0; font:12px var(--mono); color:var(--muted); }
+.popup .access-tools { padding:7px 14px 0; }
+#lock { min-height:29px; padding:3px 10px; color:var(--ink); }

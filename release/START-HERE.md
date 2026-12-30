@@ -1,5 +1,7 @@
 # Stubby · V1.12 beta review
 
+**V1.13 · 0.4.0 · 30 December 2026.** Local testing only. Follow the [current consent and migration instructions](../docs/V1.13.md) and [current package fingerprints](evidence/build.json). The V1.12 material below is historical. Do not use its store text or installed results to sign off this version.
+
 **Desktop Chrome · 0.3.0 · Local testing only · Public release on hold**
 
 V1.12 is the roadmap checkpoint. Chrome uses the version inside the manifest to track upgrades. This candidate moves from 0.2.0 to 0.3.0. Google still recognizes **my watchlist** through the extension. The dashboard still calls the collection **My Watchlist**.
@@ -41,7 +43,7 @@ Next run the [guided two-profile checks](../tests/browser/GUIDE.md) with the ord
 
 ## What the release tooling teaches
 
-The experimental PoC lived beside tests and developer files. Packaging the whole directory would include test fixtures and internal notes. The Python builder copies an explicit list of 27 runtime files into a ZIP with manifest.json at its root. It reopens the ZIP, compares filenames and bytes, and checks the result against the [recorded build](evidence/build.json). Keeping ordering, timestamps and permissions fixed makes a repeat build comparable across machines. A matching SHA-256 fingerprint means the bytes match that record. It says nothing about browser behavior or who produced the record.
+The experimental PoC lived beside tests and developer files. Packaging the whole directory would include test fixtures and internal notes. The Python builder copies an explicit list of 27 runtime files into a ZIP with manifest.json at its root. It reopens the ZIP, compares filenames and bytes, and checks the result against the [recorded build](evidence/before-vault.json). Keeping ordering, timestamps and permissions fixed makes a repeat build comparable across machines. A matching SHA-256 fingerprint means the bytes match that record. It says nothing about browser behavior or who produced the record.
 
 From the source root use Node.js 24 and Python 3.9 or newer. Neither tool is needed for ordinary installation.
 

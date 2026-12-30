@@ -12,9 +12,26 @@
     <script src="ui/controls.js" defer></script>
     <script src="ui/flipboard.js" defer></script>
     <script src="pages.js" defer></script>
+    <script src="ui/access.js" defer></script>
 </head>
 <body data-page="dashboard" class="dashboard">
-<main class="shell">
+<section id="access" aria-labelledby="access-title">
+    <p class="eyebrow">Stubby · Private watchlist</p>
+    <h1 id="access-title">Opening Stubby…</h1>
+    <p id="access-error" role="alert" hidden></p>
+    <form id="access-form" hidden method="post" autocomplete="off">
+        <p id="setup-note">Use a unique passphrase of 12+ characters. <strong>If you forget it, your list cannot be recovered.</strong></p>
+        <label>Passphrase<input id="phrase" type="password" autocomplete="off" required minlength="12" maxlength="512"></label>
+        <label id="repeat-label">Confirm passphrase<input id="repeat" type="password" autocomplete="off" maxlength="512"></label>
+        <label class="choice"><input type="checkbox" required id="accept-local"><span>I agree to encrypt titles, details, dates and viewing progress in this profile. <span id="migration-note">Stubby replaces existing entries after verifying the encrypted copy.</span></span></label>
+        <label class="choice"><input type="checkbox" id="allow-google"><span><strong>Enable Google integration.</strong> Stubby reads queries, including unrelated searches, and title panels locally. Google page scripts can see saved states and displayed entries.</span></label>
+        <p>Lock or restart Chrome to end access. <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a></p>
+        <div><button type="submit" id="unlock" class="primary">Unlock</button> <button type="button" id="cancel-access">Cancel</button></div>
+    </form>
+    <button type="button" id="retry-access" hidden>Try again</button>
+</section>
+<main class="shell" hidden>
+    <div class="access-tools"><span id="access-state" role="status"></span><button type="button" id="lock" title="Lock and change Google access">Lock</button></div>
     <header class="masthead">
         <div><p class="eyebrow">Stubby · Personal film archive</p><h1 id="page-title" tabindex="-1">My Watchlist</h1></div>
         <div id="filters" class="filters" role="group" aria-label="Filter by watch status">
@@ -24,7 +41,7 @@
             <button id="watched-tab" aria-pressed="false">Watched <span id="watched-count">—</span></button>
         </div>
     </header>
-    <p class="privacy-note">Stubby reads the Google query and title panel locally. Google page scripts can read entries shown there. <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a></p>
+    <p class="privacy-note">When enabled, Stubby reads the Google query and title panel locally. Google page scripts can read entries shown there. <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a></p>
     <p id="summary" class="sr-only" role="status">Loading watchlist…</p>
     <section id="board" aria-label="Showtime" hidden>
         <div class="board-head">

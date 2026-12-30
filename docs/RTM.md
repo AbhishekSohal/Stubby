@@ -1,6 +1,8 @@
 # Watchlist · Requirements Traceability Matrix
 
-**Baseline 1.0 · 21 December 2026 · Current work V1.12 · Amendment B · 29 December 2026 · Owner Abhishek Sohal**
+**V1.13 update.** The [consent and storage design](V1.13.md) and the amendment below supersede earlier automatic Google activation and readable persistence descriptions. The domain model stays unchanged.
+
+**Baseline 1.0 · 21 December 2026 · Current work V1.13 · Amendment C · 30 December 2026 · Owner Abhishek Sohal**
 
 [Requirements](SRS.md) · [Traceability and tests](RTM.md) · [Architecture decisions](ADR.md) · [Current build](../README.md) · [Documentation review](REVIEW.md) · [Beta release](../release/SIGNOFF.md)
 
@@ -297,7 +299,7 @@ SYNC12 links the [sync package](../release/evidence/before-editions.json) and [t
 
 **UI12 · Beta feedback.** [UI package](../release/evidence/before-panels.json) · [results](../release/evidence/ui/report.json) · [UI cases](../tests/ui-polish.test.cjs). BUG-01 and BUG-02 cover spacing and theme selection. BUG-03 retains the existing event guard. BUG-04 through BUG-09 cover the form, popup, keyboard cancellation, labels, counts and first-use help. BUG-10 covers rapid Google changes with delays and failed writes. These are automated checks. Record live keyboard and layout evidence against this exact ZIP.
 
-**PANELS12 · Search feedback.** [Current package](../release/evidence/build.json) · [results](../release/evidence/panels/report.json) · [tests](../tests/panel-variants.test.cjs). The reported UI showed Interstellar as saved and no button for Dune parts one and three or Nakhrewaalii. Simulated panels now accept the correct part and offer manual year entry for the exact Movie label. Actual Google markup and device testing are pending under [LIVE12](../release/SIGNOFF.md#panel-retest).
+**PANELS12 · Search feedback.** [Current package](../release/evidence/before-vault.json) · [results](../release/evidence/panels/report.json) · [tests](../tests/panel-variants.test.cjs). The reported UI showed Interstellar as saved and no button for Dune parts one and three or Nakhrewaalii. Simulated panels now accept the correct part and offer manual year entry for the exact Movie label. Actual Google markup and device testing are pending under [LIVE12](../release/SIGNOFF.md#panel-retest).
 
 LIVE12 carries forward the open LIVE10 evidence. Collect both installed reports, same-ID and browser-exit observations, actual UI behavior on the ordinary package, performance observations and tester feedback. STORE12 requires the [privacy and listing review](../release/STORE.md), real screenshots, decision on blockers, approved version and recorded store outcome. See the [live record](../release/SIGNOFF.md). No new exceptions.
 
@@ -334,3 +336,13 @@ These design checks have no implementation result yet.
 ## New evidence
 
 USER2 — developer confirmed V1.2 complete in chat, exact per-test logs not supplied. UNIT3 — Node 24, 20 tests passed, full simulated UI smoke run passed except NAV-01. See tests/media.test.cjs, tests/storage.test.cjs and tests/ui-smoke.cjs. USER3 later confirmed the live checklist as a group.
+
+### V1.13 · Additional privacy checks
+
+| SRS | Decision | Automated coverage | Pending installed evidence |
+|---|---|---|---|
+| CONSENT-13 | ADR-12 | Worker sender restrictions, inactive page detector and teardown | Cancel, first use, revocation across Google and dashboard tabs |
+| STORE-13 | ADR-12 | Session loss, new tickets, wrong phrase, damaged snapshot, stale edits | Native popup unlock, full restart, protected storage inspection and fresh timings |
+| MIGRATE-13 | ADR-12 | Exact 20, interrupted cleanup, quota failure, conflict and 1,000 readable records plus one invalid entry | Same-path signed-out test with 0.3.0, then restart |
+
+[Production-worker tests](../tests/vault.test.cjs) · [Manual procedure](V1.13.md) · [Build](../release/evidence/build.json)

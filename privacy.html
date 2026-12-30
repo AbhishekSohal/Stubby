@@ -9,21 +9,22 @@
 <body>
 <main>
   <header>
-    <p class="kicker">Stubby &nbsp; / &nbsp; 0.3.0</p>
+    <p class="kicker">Stubby &nbsp; / &nbsp; 0.4.0</p>
     <h1>Privacy policy</h1>
-    <p>29 December 2026</p>
+    <p>30 December 2026</p>
   </header>
   <p class="intro">Stubby saves movies and TV shows in this Chrome profile. Your searches still go to Google. When you display your list on Google, scripts on that page can read the entries shown there.</p>
   <h2>What happens during a search?</h2>
-  <p>On Google Search at www.google.com/search, Stubby checks the query locally, including searches unrelated to movies. It looks for a matching title and subtitle on the results page. It uses this information to offer a save button, show whether a title is saved, or display your list when you search for <strong>my watchlist</strong>. It does not keep a search history.</p>
+  <p>Google integration is optional and starts off. If you enable it while unlocking, on Google Search at www.google.com/search, Stubby checks the query locally, including searches unrelated to movies. It looks for a matching title and subtitle on the results page. It uses this information to offer a save button, show whether a title is saved, or display your list when you search for <strong>my watchlist</strong>. It does not keep a search history.</p>
   <h2>What does Stubby save?</h2>
   <p>When you add a title from a result or enter it manually, Stubby saves its title, year, movie or TV type, available runtime or season count, viewing status and timestamps for adding, updating and marking it watched. Each record includes a format version and a key derived from the title, type and year.</p>
-  <p>These records stay in the extension’s local Chrome storage in this profile. Stubby has no account, cloud sync, tracker or application server. It adds no separate encryption to local records. Anyone with access to this profile may be able to see the list.</p>
+  <p>These records stay in the extension’s local Chrome storage in this profile. Stubby has no account, cloud sync, tracker or application server. Stubby uses AES-GCM to encrypt one local snapshot including title-based keys. It derives a key from your passphrase using PBKDF2. The passphrase is not saved by Stubby. Chrome session storage holds the derived key while unlocked. Anyone using the unlocked profile may see the list. Lock Stubby or restart Chrome to end access. A forgotten passphrase cannot be recovered.</p>
+  <p>If you agree to set up an existing list, Stubby encrypts it and checks the saved copy before removing the old readable records. Until that finishes, those records may remain. Removal cannot erase backups or guarantee forensic deletion. The size of the encrypted snapshot and changes to it may be visible locally.</p>
   <h2>Who can see it?</h2>
   <p>Stubby does not send your searches or watchlist to its developer, advertisers or an external catalogue. Stubby does not sell data. When Stubby adds controls and entries to Google results, the page can see the displayed save state, titles, metadata and viewing statuses. Expanding the list exposes more entries. Use the toolbar popup or dashboard to read your list outside Google.</p>
   <p>Stubby uses information only to run this watchlist. Stubby’s use of data follows the Chrome Web Store User Data Policy’s Limited Use restrictions.</p>
   <h2>How can I remove data or stop access?</h2>
-  <p>Use <strong>Remove</strong> on the dashboard or in the Google list. The current view holds the last removed entry in memory for Undo until you dismiss it, restore it, replace it with another removal or close that view. Disable Stubby in Chrome’s extensions manager and refresh open search pages to stop it running. Removing the extension clears its local storage. Stubby cannot recover a deleted list.</p>
+  <p>Choose <strong>Lock</strong> to stop Google access and lock all views. Unlock with Google unchecked for local-only use. Locking cannot recall information already shown to a page. Use <strong>Remove</strong> on the dashboard or in the Google list. The current view holds the last removed entry in memory for Undo until you dismiss it, restore it, replace it with another removal or close that view. Disable Stubby in Chrome’s extensions manager and refresh open search pages to stop it running. Removing the extension clears its local storage. Stubby cannot recover a deleted list.</p>
   <h2>Questions or feedback</h2>
   <p>For this beta, contact the developer who gave you the build. If installed from the Chrome Web Store, use the support contact on the Stubby listing. Share steps with sample titles and leave out personal searches, account details and storage exports.</p>
 </main>

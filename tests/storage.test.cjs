@@ -37,7 +37,7 @@ function setup(initial = {}) {
         worker.importScripts = (...files) => {
             for (const file of files) vm.runInContext(load(path.posix.join("background", file)),worker);
         };
-        vm.runInContext(load("background/service-worker.js"),worker);
+        vm.runInContext(load("tests/plain-worker.js"),worker);
     }
     restart();
     const env = vm.createContext({ chrome:{runtime}, console:{warn(){}} });
@@ -106,7 +106,7 @@ test("T-046 · all entry points load the model before storage", () => {
     for(const page of ["popup.html","dashboard.html"]) {
         const scripts=Array.from(load(page).matchAll(/script src="([^"]+)"/g),m=>m[1]);
         assert.deepEqual(scripts, ["domain/media.js", "storage.js", "domain/collection.js", "ui/controls.js",
-            ...(page === "dashboard.html" ? ["ui/flipboard.js"] : []), "pages.js"]);
+            ...(page === "dashboard.html" ? ["ui/flipboard.js"] : []), "pages.js", "ui/access.js"]);
         for (const file of scripts) assert.ok(load(file).length);
     }
 });

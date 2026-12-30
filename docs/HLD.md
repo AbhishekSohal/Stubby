@@ -1,5 +1,7 @@
 # High-level design · One profile, three views
 
+**V1.13** · See the [privacy and migration update](V1.13.md) first. Older examples show the post-unlock model. The live worker now checks consent and stores one encrypted snapshot.
+
 [Overview](../README.md) · [Code walkthrough](LLD.md) · [Record format](DATA-MODEL.md) · [Decision register](ADR.md)
 
 **Design question** — How can a title saved on Google appear in an open dashboard while the toolbar popup is closed?

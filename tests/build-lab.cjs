@@ -24,7 +24,7 @@ function build(out) {
     for(const name of ["background","domain","repositories","services","ui","google","fonts","icons","privacy.html","privacy.css",
         "pages.js","pages.css","content.js","storage.js"]) copy(name);
     fs.cpSync(path.join(__dirname,"lab"),out,{recursive:true});
-    put("background/service-worker.js",read("background/service-worker.js")+
+    put("background/service-worker.js",read("tests/plain-worker.js")+
         '\nchrome.action.onClicked.addListener(() => chrome.tabs.create({url:chrome.runtime.getURL("lab.html")}));\n');
     // Test fixture can only read LIST. No external hosts or Google search access.
     const anchor='if (url.pathname === "/dashboard.html")';
@@ -33,14 +33,17 @@ function build(out) {
     put("background/message-policy.js",policy.replace("const actions = {",'const actions = {\n        fixture:["LIST"],')
         .replace(anchor,'if (url.pathname === "/fixture.html") return "fixture";\n            '+anchor));
     for(const name of ["dashboard.html","popup.html"]) {
-        const html=read(name), entry='<script src="pages.js" defer></script>';
+        const html=read(name).replace('<script src="ui/access.js" defer></script>',"")
+            .replace(/<section id="access"[\s\S]*?<main class="shell" hidden>/,'<main class="shell">'), entry='<script src="pages.js" defer></script>';
         if(!html.includes(entry)) throw new Error("Page script order changed");
         put(name,html.replace(entry,'<script src="probe.js" defer></script>\n    '+entry));
     }
     const fixtureHTML = files => '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Search fixture · Watchlist Lab</title>'+
         '<link rel="stylesheet" href="lab.css">'+files.map(file=>'<script src="'+file+'" defer></script>').join("")+
         '</head><body><main><p class="kicker">Local search fixture</p><h1>Search</h1><input id="typing" aria-label="Synthetic typing"><section id="search"><p id="noise">Results</p></section></main></body></html>';
-    put("fixture.html",fixtureHTML([...scripts.slice(0,-1),"probe.js","content.js"]));
+    put("pages.js",read("pages.js")+"\nstartWatchlistPage();\n");
+    put("content.js",read("content.js")+"\nstartGoogle();\n");
+    put("fixture.html",fixtureHTML([...scripts.slice(0,-2),"probe.js","content.js"]));
     put("control.html",fixtureHTML(["probe.js"]));
     // All subsets come from the same deterministic generator as the Node tests.
     put("fixtures.js","const labData = "+JSON.stringify(Object.fromEntries(

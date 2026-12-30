@@ -1,5 +1,7 @@
 # Low-level design · Follow a save
 
+**V1.13** · See the [privacy and migration update](V1.13.md) first. Older examples show the post-unlock model. The live worker now checks consent and stores one encrypted snapshot.
+
 [Component map](HLD.md) · [Record format](DATA-MODEL.md) · [Checks and limitations](REVIEW.md)
 
 Start with the question **Where is The Bear actually saved?** The button calls a client function. The line that persists the record lives in [ChromeWatchlistRepository.save](../repositories/chrome-watchlist-repository.js).

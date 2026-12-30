@@ -1,6 +1,8 @@
 # Watchlist · Architecture Decision Records
 
-**Baseline 1.0 · 21 December 2026 · Current work V1.12 · Amendment B · 29 December 2026 · Owner Abhishek Sohal**
+**V1.13 update.** The [consent and storage design](V1.13.md) and the amendment below supersede earlier automatic Google activation and readable persistence descriptions. The domain model stays unchanged.
+
+**Baseline 1.0 · 21 December 2026 · Current work V1.13 · Amendment C · 30 December 2026 · Owner Abhishek Sohal**
 
 [Requirements](SRS.md) · [Traceability and tests](RTM.md) · [Architecture decisions](ADR.md) · [Current build](../README.md) · [Documentation review](REVIEW.md) · [Beta release](../release/SIGNOFF.md)
 
@@ -423,7 +425,7 @@ In V2.7 we propose to pass a saved ID to the page, reload the current record, an
 
 **Decision.** The owner chose Stubby as the extension name. Keep the existing "my watchlist" query, 35mm Cinema interface and three view roles. Chrome tracks the beta as 0.3.0, above the 0.2.0 development build. Use a runtime-only ZIP, a separate source archive and a generator for separate diagnostic copies. The same domain, worker, repository, manifest permissions and Google scripts continue to run. The visible disclosure and static policy use local resources.
 
-**Reason.** Copying the repository into a release would ship test fixtures, internal notes and developer material. An explicit file list makes release contents reviewable. The [builder](../tools/release.py) fixes ZIP ordering, metadata and timestamps, reopens the archive and checks the files against the source and [record](../release/evidence/build.json). The documentation checker now compares against the V1.12 record. The beta test checks the original V1.12 record against the archived V1.10 baseline carried through V1.11, limits the PR #1 changes to the three reviewed UI scripts and checks every current runtime file against its recorded fingerprint.
+**Reason.** Copying the repository into a release would ship test fixtures, internal notes and developer material. An explicit file list makes release contents reviewable. The [builder](../tools/release.py) fixes ZIP ordering, metadata and timestamps, reopens the archive and checks the files against the source and [record](../release/evidence/before-vault.json). The documentation checker now compares against the V1.12 record. The beta test checks the original V1.12 record against the archived V1.10 baseline carried through V1.11, limits the PR #1 changes to the three reviewed UI scripts and checks every current runtime file against its recorded fingerprint.
 
 **Trade-off.** Every new resource needs an explicit packaging review. A fingerprint establishes byte equality against a trusted record. It cannot validate actual Chrome behavior. The clean build still requires a separate trial because the guided kit contains an options page and instrumentation. Keep old records unchanged and capture a new receipt whenever the build changes.
 
@@ -474,3 +476,7 @@ The two Google views use static shadow styles and a light or dark attribute. At 
 For an exact title with only a Movie or Film label, offer an empty year input. A user-supplied year completes the existing manual movie command. Never extract the year from a generated summary, trailer, query or current date. Read the live panel again on activation and reject a changed panel. Keep the draft in the active control only.
 
 **Trade-off.** The user must check the year before saving. Repeating a valid save with the same title, type and year preserves the record and its status. Older records under different title text keep their existing IDs. See the [panel tests](../tests/panel-variants.test.cjs).
+
+## ADR-12 · Session consent and passphrase protection
+
+**30 December 2026 · Local candidate.** Extends ADR-06, ADR-07 and ADR-11. Keep the existing Chrome permission footprint. Gate both the content controller and worker requests. Offer local-only use by default. Use an authenticated encrypted snapshot with a derived session key to protect title-based keys as well as values. No remote recovery service. The costs include an unlock after restart, full-snapshot updates, temporary migration space and irreversible loss if the phrase is forgotten. Evaluate fresh timings and install disclosures before release. See [implementation and risks](V1.13.md).

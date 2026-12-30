@@ -1,6 +1,8 @@
 # Watchlist · Software Requirements Specification
 
-**Baseline 1.0 · 21 December 2026 · Current work V1.12 · Amendment B · 29 December 2026 · Owner Abhishek Sohal**
+**V1.13 update.** The [consent and storage design](V1.13.md) and the amendment below supersede earlier automatic Google activation and readable persistence descriptions. The domain model stays unchanged.
+
+**Baseline 1.0 · 21 December 2026 · Current work V1.13 · Amendment C · 30 December 2026 · Owner Abhishek Sohal**
 
 [Requirements](SRS.md) · [Traceability and tests](RTM.md) · [Architecture decisions](ADR.md) · [Current build](../README.md) · [Documentation review](REVIEW.md) · [Beta release](../release/SIGNOFF.md)
 
@@ -406,3 +408,11 @@ See [UI verification](RTM.md#e-v112-verification) and the [installed checklist](
 
 - **FR-01.3, FR-01.7 and FR-02.7.** When a complete movie heading ends in Part and a positive number, allow the same number in digits with or without Part. Support the English forms one through ten. Only Part One allows the base title alone. Keep the full panel title for display and identity. Apply the existing checks for qualifiers, mismatched parts and delayed panel updates.
 - **ADD-01 and FR-01.7.** A single matching title and a subtitle consisting only of Movie or Film can open manual year entry below the panel. Match the full normalized title with an optional movie or film qualifier. Start with a blank year. Validate the year as in the dashboard, recheck the live panel and require explicit activation before saving. Do not infer a year from other page text. Complete panels keep the standard flow. Hidden, conflicting or incomplete fields without this explicit label offer no action.
+
+### V1.13 · Local privacy amendment · 30 December 2026
+
+- **CONSENT-13** · Before setup or unlock, offer Cancel and an explicit local agreement. Require an independent opt-in per session before inspecting Google queries or panels. Keep local use available without Google. Lock hides open views and ends access.
+- **STORE-13** · Encrypt local media identifiers and records. Require the correct passphrase after a full restart. Reject stale or unauthorized commands even if a prior control survives.
+- **MIGRATE-13** · Confirm and verify the encrypted copy before removing readable media records. Preserve unrelated data. Stop on conflict or authentication failure. Explain loss of recovery and one-way conversion before use.
+
+These supplement the existing V1 catalogue. The original 57 automated V1 mappings do not count these additional acceptance checks.

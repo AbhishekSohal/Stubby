@@ -1,5 +1,7 @@
 # V1.11 · Documentation review and open items
 
+**V1.13** · See the [privacy and migration update](V1.13.md) first. Older examples show the post-unlock model. The live worker now checks consent and stores one encrypted snapshot.
+
 This is the historical V1.11 review. See the [current V1.12 record](../release/SIGNOFF.md) for the new candidate.
 
 **29 December 2026 · Engineering review · Owner Abhishek Sohal**

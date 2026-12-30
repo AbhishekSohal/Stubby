@@ -1,8 +1,8 @@
 {
     "manifest_version": 3,
     "name": "Stubby",
-    "version": "0.3.0",
-    "description": "Save movies and TV shows from Google Search. Type \"my watchlist\" to see your list, or manage it in the dashboard.",
+    "version": "0.4.0",
+    "description": "Keep an encrypted movie and TV list. Opt in to save from Google Search and type \"my watchlist\" to see your list.",
     "permissions": [
         "storage"
     ],
@@ -28,7 +28,8 @@
                 "google/media-detector.js",
                 "google/watchlist-view.js",
                 "google/watchlist-button.js",
-                "content.js"
+                "content.js",
+                "google/access.js"
             ]
         }
     ],
