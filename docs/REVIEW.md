@@ -1,6 +1,6 @@
 # V1.11 · Documentation review and open items
 
-**V1.13** · See the [privacy and migration update](V1.13.md) first. Older examples show the post-unlock model. The live worker now checks consent and stores one encrypted snapshot.
+**V1.13 · 0.4.2.** See the [consent and upgrade guide](V1.13.md). Google integration starts off. Readable local records remain the default. This supersedes the experimental 0.4.0 design.
 
 This is the historical V1.11 review. See the [current V1.12 record](../release/SIGNOFF.md) for the new candidate.
 

@@ -14,7 +14,7 @@ const sha = file => createHash("sha256").update(read(file)).digest("hex");
 
 test("Beta · Chrome sees the selected name, new version and packaged icons", () => {
     assert.equal(manifest.name,"Stubby");
-    assert.equal(manifest.version,"0.4.0");
+    assert.equal(manifest.version,"0.4.2");
     assert.match(manifest.action.default_title,/^Stubby\b/);
     assert.equal(manifest.action.default_popup,"popup.html");
     assert.match(manifest.description,/my watchlist/);
@@ -72,7 +72,7 @@ test("Beta · Panel handling changes only the Google route, detector and action"
     assert.deepEqual(changes, ["content.js", "google/media-detector.js", "google/watchlist-button.js"]);
 });
 
-test("V1.13 · Fingerprints cover the encrypted candidate and both gates", () => {
+test("V1.13 · Fingerprints cover the local candidate and both access scripts", () => {
     for (const name of ["background/vault.js","background/commands.js","google/access.js","ui/access.js"]) assert(Object.hasOwn(runtime,name));
     for (const [file,hash] of Object.entries(runtime)) assert.equal(sha(file),hash,file);
     assert(!manifest.options_page && !manifest.options_ui && !manifest.key);

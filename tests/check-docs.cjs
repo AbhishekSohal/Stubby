@@ -86,7 +86,7 @@ async function checkCommands() {
             if (!reply.ok) assert.equal(reply.code, "FORBIDDEN");
         }
     }
-    console.log("2. All 28 documented command combinations match the post-unlock policy.");
+    console.log("2. All 28 documented command combinations match the post-consent policy.");
 }
 
 async function checkQueue() {

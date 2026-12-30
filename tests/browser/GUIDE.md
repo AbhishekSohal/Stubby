@@ -9,15 +9,15 @@ Use **two temporary, unsigned Chrome profiles** for this exercise. Keep your eve
 1. Extract the archive. Make a new empty folder named **Watchlist-QA** outside your project. Copy the **contents** of **01-original** into it. You should see manifest.json directly inside Watchlist-QA.
 2. In the first test profile, go to **chrome://extensions**, enable Developer mode and **Load unpacked** from **Watchlist-QA**. Open **Details → Extension options** on **Watchlist QA Original**. Click **Save 20 sample titles** once and wait for PASS.
 3. Close the options tab. Copy the **contents** of **02-candidate** into that same Watchlist-QA folder, replacing matching files. Click **Reload** on the existing extension. Keep its path, ID and profile. Its name should become **Watchlist QA Candidate**.
-4. Open the candidate popup. Set a disposable passphrase, accept local encryption and leave Google off. Keep this phrase for step 5. Once 20 sample titles are available, reopen **Extension options** and click **Compare 20 titles**. The page briefly opens the dashboard and popup layout in the same tab. Check for PASS. It verifies every stored field, the rendered order, statuses, filters and the three newest entries.
-5. Fully exit Chrome, then reopen profile A. Unlock through the popup first. In Extension options click **Compare 20 titles** again. Expect a new-session PASS. Save the JSON report. A session marker rejects a repeated click in the same session. A reload can also reset this marker, so record that you actually exited.
+4. Open the candidate popup. Choose **Use Stubby without Google**. Once 20 sample titles are available, reopen **Extension options** and click **Compare 20 titles**. The page briefly opens the dashboard and popup layout in the same tab. Check for PASS. It verifies every stored field, the rendered order, statuses, filters and the three newest entries.
+5. Fully exit Chrome, then reopen profile A. In Extension options click **Compare 20 titles** again. Expect a new-session PASS. Save the JSON report. A session marker rejects a repeated click in the same session. A reload can also reset this marker, so record that you actually exited.
 6. With the network off, open the toolbar popup and dashboard, change a sample's status and reopen both. Check the updated status. Do this after the comparison because a status edit changes the reference data. Restore networking.
 
 ## Profile B · Clean installation and profile isolation
 
 1. Keep the sample titles in A. In a second empty test profile load the **same upgraded Watchlist-QA directory** through chrome://extensions. Confirm the same extension ID and the candidate name. Keep this profile separate from A.
-2. Open the candidate popup and set up an empty encrypted list using a test phrase. Open Extension options and click **Test a clean install** once. Expect PASS for zero initial records, rejection of an invalid year, a successful save with spaces around 2014, all three flipboard labels, a popup edit and a reopened dashboard. Save this profile's JSON. Revisit A to confirm its original collection is separate.
-3. Click Lock, unlock again with Google enabled, then follow the live Google checks below in B. Test the toolbar popup itself, beyond the popup layout already exercised as a tab.
+2. Open the candidate popup and choose **Use Stubby without Google**. Open Extension options and click **Test a clean install** once. Expect PASS for zero initial records, rejection of an invalid year, a successful save with spaces around 2014, all three flipboard labels, a popup edit and a reopened dashboard. Save this profile's JSON. Revisit A to confirm its original collection is separate.
+3. Enable Google Search integration in dashboard settings, then follow the live Google checks below in B. Test the toolbar popup itself, beyond the popup layout already exercised as a tab.
 
 ## Short live pass
 

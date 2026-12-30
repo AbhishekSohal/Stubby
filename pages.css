@@ -240,11 +240,6 @@ button.media-title:hover { text-decoration:underline; text-decoration-color:var(
 }
 
 /* Keep the search disclosure visible before any scrolling list. */
-.privacy-note { flex:none; margin:12px 0 0; color:var(--muted); font:13px/1.5 var(--sans); }
-.privacy-note a { color:var(--ink); text-underline-offset:3px; text-decoration-color:var(--brand); }
-.privacy-note a:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
-.popup .privacy-note { margin:0 15px 6px; font-size:12px; }
-
 /* The same consent form works in a 340px popup and on the dashboard. */
 #access { margin:auto; padding:20px; max-width:31rem; font-size:13px; }
 .dashboard #access { margin:7vh auto; border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:clamp(18px,4vw,34px); font-size:15px; }
@@ -256,6 +251,20 @@ button.media-title:hover { text-decoration:underline; text-decoration-color:var(
 #access-error { color:var(--danger); margin-bottom:10px; }
 #access a { color:inherit; }
 #access button { padding:8px 12px; }
-.access-tools { display:flex; align-items:center; justify-content:flex-end; gap:12px; padding:7px 0; font:12px var(--mono); color:var(--muted); }
-.popup .access-tools { padding:7px 14px 0; }
-#lock { min-height:29px; padding:3px 10px; color:var(--ink); }
+#welcome { display:grid; gap:12px; line-height:1.5; }
+#welcome button { min-height:40px; }
+.disclosure,#preferences p { color:var(--muted); font-size:13px; line-height:1.55; }
+footer a,#preferences a,#access a { color:var(--ink); text-underline-offset:3px; }
+footer a:focus-visible,#preferences a:focus-visible,#access a:focus-visible { outline:2px solid var(--ring); outline-offset:3px; }
+.popup footer a { font-size:11px; padding:8px 0; }
+.title-row,.settings-head,.setting { display:flex; align-items:center; gap:12px; }
+#settings { color:var(--muted); background:transparent; border-color:transparent; padding:7px; margin-bottom:10px; }
+#settings .icon { width:20px; height:20px; }
+#preferences { background:var(--paper); color:var(--ink); border:1px solid var(--strong); border-radius:10px; width:min(420px,92vw); padding:24px; }
+#preferences::backdrop { background:#0009; }
+.settings-head { justify-content:space-between; padding-bottom:14px; border-bottom:1px solid var(--line); }
+.settings-head h2 { font:30px var(--serif); }
+#close-settings { font-size:21px; line-height:1; padding:6px 11px; }
+.setting { margin:20px 0 8px; cursor:pointer; font-weight:600; }
+#allow-google { width:18px; height:18px; min-height:0; margin:0; accent-color:var(--brand); }
+#preferences #access-state { margin:12px 0; color:var(--ink); }

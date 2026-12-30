@@ -1,6 +1,6 @@
 # Watchlist · Requirements Traceability Matrix
 
-**V1.13 update.** The [consent and storage design](V1.13.md) and the amendment below supersede earlier automatic Google activation and readable persistence descriptions. The domain model stays unchanged.
+**V1.13 · 0.4.2.** See the [consent and upgrade guide](V1.13.md). Google integration starts off. Readable local records remain the default. This supersedes the experimental 0.4.0 design.
 
 **Baseline 1.0 · 21 December 2026 · Current work V1.13 · Amendment C · 30 December 2026 · Owner Abhishek Sohal**
 
@@ -341,8 +341,8 @@ USER2 — developer confirmed V1.2 complete in chat, exact per-test logs not sup
 
 | SRS | Decision | Automated coverage | Pending installed evidence |
 |---|---|---|---|
-| CONSENT-13 | ADR-12 | Worker sender restrictions, inactive page detector and teardown | Cancel, first use, revocation across Google and dashboard tabs |
-| STORE-13 | ADR-12 | Session loss, new tickets, wrong phrase, damaged snapshot, stale edits | Native popup unlock, full restart, protected storage inspection and fresh timings |
-| MIGRATE-13 | ADR-12 | Exact 20, interrupted cleanup, quota failure, conflict and 1,000 readable records plus one invalid entry | Same-path signed-out test with 0.3.0, then restart |
+| CONSENT-13 | ADR-13 | Restricted senders, idle detector, persistent choice, stale tickets and cached pages | Revoke across open Google tabs, restart and re-enable |
+| STORE-13 | ADR-13 | Empty profile and exact 20 records before and after restart | Fresh install, offline edit and V1.12 upgrade |
+| MIGRATE-13 | ADR-13 | Wrong phrase, damaged vault, quota, conflict, interrupted conversion and 1,000 records | Convert a disposable 0.4.0 list at the same path and restart |
 
 [Production-worker tests](../tests/vault.test.cjs) · [Manual procedure](V1.13.md) · [Build](../release/evidence/build.json)

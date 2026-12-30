@@ -236,7 +236,7 @@ function openPage(chrome, logger, network, query, title, subtitle, { pathname = 
             disconnect() { delete this.target.signal; }
         }
     });
-    // Exercise the post-unlock UI with the in-memory repository. The
+    // Exercise the post-consent UI with the in-memory repository. The
     // separate vault suite drives the real production worker and gates.
     for (const script of scripts) {
         if (script === "ui/access.js") vm.runInContext("startWatchlistPage()",context);

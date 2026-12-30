@@ -1,6 +1,6 @@
 # Watchlist · Architecture Decision Records
 
-**V1.13 update.** The [consent and storage design](V1.13.md) and the amendment below supersede earlier automatic Google activation and readable persistence descriptions. The domain model stays unchanged.
+**V1.13 · 0.4.2.** See the [consent and upgrade guide](V1.13.md). Google integration starts off. Readable local records remain the default. This supersedes the experimental 0.4.0 design.
 
 **Baseline 1.0 · 21 December 2026 · Current work V1.13 · Amendment C · 30 December 2026 · Owner Abhishek Sohal**
 
@@ -477,6 +477,8 @@ For an exact title with only a Movie or Film label, offer an empty year input. A
 
 **Trade-off.** The user must check the year before saving. Repeating a valid save with the same title, type and year preserves the record and its status. Older records under different title text keep their existing IDs. See the [panel tests](../tests/panel-variants.test.cjs).
 
-## ADR-12 · Session consent and passphrase protection
+## ADR-13 · Local access and persistent Google consent
 
-**30 December 2026 · Local candidate.** Extends ADR-06, ADR-07 and ADR-11. Keep the existing Chrome permission footprint. Gate both the content controller and worker requests. Offer local-only use by default. Use an authenticated encrypted snapshot with a derived session key to protect title-based keys as well as values. No remote recovery service. The costs include an unlock after restart, full-snapshot updates, temporary migration space and irreversible loss if the phrase is forgotten. Evaluate fresh timings and install disclosures before release. See [implementation and risks](V1.13.md).
+**30 December 2026 · Candidate 0.4.2.** Preserve one readable record per title. An obligatory unlock interrupted the quick-save flow and introduced a lost-passphrase recovery problem. Users of the experimental vault must authorize a one-time conversion to readable storage. V1 offers no protection against someone with access to the Chrome profile.
+
+Enable Google Search only on explicit opt-in and remember the choice locally. A new grant identifier rejects stale actions after revocation and re-enabling. The worker separately checks the sender and allowed operation. This preference does not remove Chrome site permissions. Revisit account authentication in V3.4. See [risks and tests](V1.13.md).

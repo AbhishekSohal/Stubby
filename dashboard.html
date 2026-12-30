@@ -16,24 +16,30 @@
 </head>
 <body data-page="dashboard" class="dashboard">
 <section id="access" aria-labelledby="access-title">
-    <p class="eyebrow">Stubby · Private watchlist</p>
+    <p class="eyebrow">Stubby · Personal film archive</p>
     <h1 id="access-title">Opening Stubby…</h1>
     <p id="access-error" role="alert" hidden></p>
+    <div id="welcome" hidden>
+        <p>Save films and shows straight from Google Search. Search for <strong>my watchlist</strong> to see your list there.</p>
+        <p class="disclosure">When enabled, Stubby reads every Google query and title panel locally, including searches unrelated to films. Google page scripts can read entries shown there.</p>
+        <button type="button" id="enable-search" class="primary">Enable Google Search</button>
+        <button type="button" id="local-only">Use Stubby without Google</button>
+        <p class="disclosure">Your list is saved locally without encryption. Change this choice anytime in Dashboard settings. <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a></p>
+    </div>
     <form id="access-form" hidden method="post" autocomplete="off">
-        <p id="setup-note">Use a unique passphrase of 12+ characters. <strong>If you forget it, your list cannot be recovered.</strong></p>
-        <label>Passphrase<input id="phrase" type="password" autocomplete="off" required minlength="12" maxlength="512"></label>
-        <label id="repeat-label">Confirm passphrase<input id="repeat" type="password" autocomplete="off" maxlength="512"></label>
-        <label class="choice"><input type="checkbox" required id="accept-local"><span>I agree to encrypt titles, details, dates and viewing progress in this profile. <span id="migration-note">Stubby replaces existing entries after verifying the encrypted copy.</span></span></label>
-        <label class="choice"><input type="checkbox" id="allow-google"><span><strong>Enable Google integration.</strong> Stubby reads queries, including unrelated searches, and title panels locally. Google page scripts can see saved states and displayed entries.</span></label>
-        <p>Lock or restart Chrome to end access. <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a></p>
-        <div><button type="submit" id="unlock" class="primary">Unlock</button> <button type="button" id="cancel-access">Cancel</button></div>
+        <p>This profile has an encrypted 0.4.0 list. Enter its original passphrase once to switch to local storage. Keep the extension installed if you cannot open it.</p>
+        <label>Previous passphrase<input id="phrase" type="password" autocomplete="off" required minlength="12" maxlength="512"></label>
+        <label class="choice"><input type="checkbox" required id="accept-local"><span>Save a readable copy in this profile and remove the encrypted copy after verification. An interrupted conversion may leave both copies.</span></label>
+        <div><button type="submit" class="primary">Convert list</button> <button type="button" id="cancel-access">Cancel</button></div>
     </form>
     <button type="button" id="retry-access" hidden>Try again</button>
 </section>
 <main class="shell" hidden>
-    <div class="access-tools"><span id="access-state" role="status"></span><button type="button" id="lock" title="Lock and change Google access">Lock</button></div>
     <header class="masthead">
-        <div><p class="eyebrow">Stubby · Personal film archive</p><h1 id="page-title" tabindex="-1">My Watchlist</h1></div>
+        <div><p class="eyebrow">Stubby · Personal film archive</p><div class="title-row"><h1 id="page-title" tabindex="-1">My Watchlist</h1>
+            <button id="settings" type="button" title="Settings" aria-label="Settings" aria-haspopup="dialog" aria-controls="preferences">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l.5 2.5 2.7 1.6 2.5-.8 2 3.4-2 1.8v3l2 1.8-2 3.4-2.5-.8-2.7 1.6L14 22h-4l-.5-2.5-2.7-1.6-2.5.8-2-3.4 2-1.8v-3l-2-1.8 2-3.4 2.5.8 2.7-1.6Z"/></svg>
+            </button></div></div>
         <div id="filters" class="filters" role="group" aria-label="Filter by watch status">
             <button id="all-tab" aria-pressed="true">All <span id="total-count">—</span></button>
             <button id="plan-tab" aria-pressed="false">To watch <span id="pending-count">—</span></button>
@@ -41,7 +47,6 @@
             <button id="watched-tab" aria-pressed="false">Watched <span id="watched-count">—</span></button>
         </div>
     </header>
-    <p class="privacy-note">When enabled, Stubby reads the Google query and title panel locally. Google page scripts can read entries shown there. <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a></p>
     <p id="summary" class="sr-only" role="status">Loading watchlist…</p>
     <section id="board" aria-label="Showtime" hidden>
         <div class="board-head">
@@ -109,7 +114,14 @@
         <div id="list-heading" class="sr-only" hidden><h2>Saved titles</h2></div>
         <div id="watchlist"><p class="loading">Loading watchlist…</p></div>
     </section>
-    <footer><span>Saved in this browser</span><span id="caption" role="status"></span></footer>
+    <footer><span>Saved in this browser · <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a></span><span id="caption" role="status"></span></footer>
+    <dialog id="preferences" aria-labelledby="settings-title">
+        <div class="settings-head"><h2 id="settings-title">Settings</h2><button type="button" id="close-settings" aria-label="Close settings">×</button></div>
+        <label class="setting"><input type="checkbox" id="allow-google" aria-describedby="search-info" disabled> Google Search integration</label>
+        <p id="search-info">When enabled, Stubby reads every Google query and title panel locally, including searches unrelated to films. Google page scripts can read entries shown there.</p>
+        <p id="access-state" role="status"></p>
+        <p>Saved in this browser without encryption. <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a></p>
+    </dialog>
 </main>
 </body>
 </html>

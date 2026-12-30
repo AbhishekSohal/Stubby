@@ -1,6 +1,6 @@
 # Watchlist · Software Requirements Specification
 
-**V1.13 update.** The [consent and storage design](V1.13.md) and the amendment below supersede earlier automatic Google activation and readable persistence descriptions. The domain model stays unchanged.
+**V1.13 · 0.4.2.** See the [consent and upgrade guide](V1.13.md). Google integration starts off. Readable local records remain the default. This supersedes the experimental 0.4.0 design.
 
 **Baseline 1.0 · 21 December 2026 · Current work V1.13 · Amendment C · 30 December 2026 · Owner Abhishek Sohal**
 
@@ -409,10 +409,10 @@ See [UI verification](RTM.md#e-v112-verification) and the [installed checklist](
 - **FR-01.3, FR-01.7 and FR-02.7.** When a complete movie heading ends in Part and a positive number, allow the same number in digits with or without Part. Support the English forms one through ten. Only Part One allows the base title alone. Keep the full panel title for display and identity. Apply the existing checks for qualifiers, mismatched parts and delayed panel updates.
 - **ADD-01 and FR-01.7.** A single matching title and a subtitle consisting only of Movie or Film can open manual year entry below the panel. Match the full normalized title with an optional movie or film qualifier. Start with a blank year. Validate the year as in the dashboard, recheck the live panel and require explicit activation before saving. Do not infer a year from other page text. Complete panels keep the standard flow. Hidden, conflicting or incomplete fields without this explicit label offer no action.
 
-### V1.13 · Local privacy amendment · 30 December 2026
+### V1.13 · Local privacy amendment · 0.4.2
 
-- **CONSENT-13** · Before setup or unlock, offer Cancel and an explicit local agreement. Require an independent opt-in per session before inspecting Google queries or panels. Keep local use available without Google. Lock hides open views and ends access.
-- **STORE-13** · Encrypt local media identifiers and records. Require the correct passphrase after a full restart. Reject stale or unauthorized commands even if a prior control survives.
-- **MIGRATE-13** · Confirm and verify the encrypted copy before removing readable media records. Preserve unrelated data. Stop on conflict or authentication failure. Explain loss of recovery and one-way conversion before use.
+- **CONSENT-13** · Google defaults off. Require an explicit opt-in before reading queries or panels. Remember it across restarts. Ask once on first open and permit withdrawal in dashboard settings. Stop scans and remove controls on withdrawal.
+- **STORE-13** · Fresh and V1.12 profiles must allow immediate offline use without credentials. Preserve readable records and disclose the lack of encryption. Reject stale Google commands.
+- **MIGRATE-13** · Only an existing 0.4.0 vault requires conversion. Ask for the original phrase and explicit consent. Verify the readable copy before removing the vault. Preserve unrelated records and stop on conflicts.
 
-These supplement the existing V1 catalogue. The original 57 automated V1 mappings do not count these additional acceptance checks.
+These checks supplement the original 57 automated V1 mappings.

@@ -11,15 +11,7 @@
     const opened=path==="/checks.html";
     if(!opened && (location.hash!=="#qa10" || !sessionStorage.getItem(plan))) return;
     let phase="Read test state";
-    // This isolated QA page only compares synthetic records after manual unlock.
-    const read=async()=>{
-        const raw=await local.get(null);
-        if(legacy || !raw.stubbyVault) return raw;
-        const vault=makeVault({local,session});
-        const state=await vault.current();
-        if(!state) throw new Error("Unlock the QA candidate in the popup first");
-        return vault.withRecords(state,area=>area.get(null));
-    };
+    const read=()=>local.get(null);
     const requireThat=(value,message)=>{if(!value) throw new Error(message);};
     const history=()=>JSON.parse(localStorage.getItem(log)||"[]");
     const message=text=>{get("status").textContent=text;};

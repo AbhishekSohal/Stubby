@@ -1,6 +1,6 @@
 # Stubby · V1.12 beta review
 
-**V1.13 · 0.4.0 · 30 December 2026.** Local testing only. Follow the [current consent and migration instructions](../docs/V1.13.md) and [current package fingerprints](evidence/build.json). The V1.12 material below is historical. Do not use its store text or installed results to sign off this version.
+**V1.13 · 0.4.2 · 30 December 2026.** Local testing only. Follow the [current consent and migration instructions](../docs/V1.13.md) and [current package fingerprints](evidence/build.json). The V1.12 material below is historical. Do not use its store text or installed results to sign off this version.
 
 **Desktop Chrome · 0.3.0 · Local testing only · Public release on hold**
 

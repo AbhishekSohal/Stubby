@@ -4,7 +4,7 @@
 
 Opt in to save a movie or series from Google Search. Type **my watchlist** on Google to find it again, or open the Chrome toolbar popup to see your three newest saves.
 
-**Desktop Chrome · V1.13 beta candidate · Manifest V3 · 0.4.0 · Encrypted local storage**
+**Desktop Chrome · V1.13 beta candidate · Manifest V3 · 0.4.2 · Local storage and optional Google integration**
 
 This is a local beta candidate. [V1.13 guide and migration warning](docs/V1.13.md) · [Release status](release/SIGNOFF.md) · [Privacy](privacy.html)
 
@@ -15,7 +15,7 @@ This is a local beta candidate. [V1.13 guide and migration warning](docs/V1.13.m
 Read the [privacy notice](privacy.html) before installing. With Google enabled, Stubby reads the submitted Google query and title panel locally on matching results pages. Page scripts can read controls and entries shown there. Only proceed if you agree. For a trial, use sample titles in a temporary, signed-out profile.
 
 1. Use this repository’s root for development. To test only what ships, run `python tools/release.py` from the root and extract the ZIP in `dist/` into a new folder. In `chrome://extensions`, enable **Developer mode**, choose **Load unpacked** and select the chosen folder containing [manifest.json](manifest.json). Leave any everyday installation in its original profile. [Detailed instructions](docs/INSTALL.md) cover upgrades and troubleshooting.
-2. Open the popup to create a passphrase. There is no recovery. Accept local storage. Enable Google for this session if you want search controls. You can use **Lock** and unlock again to change this choice. With Google enabled, search for **Interstellar movie** on www.google.com. When a matching English panel appears, select **Add to Watchlist**. If the panel is missing, open the toolbar popup and click **+** to enter the title, year and type yourself.
+2. Open the popup and choose **Enable Google Search** or **Use Stubby without Google**. Records are readable in this Chrome profile. Use the settings gear beside **My Watchlist** in the dashboard to change Google Search integration. This choice lasts until you switch it off. With Google enabled, search for **Interstellar movie** on www.google.com. When a matching English panel appears, select **Add to Watchlist**. If the panel is missing, open the toolbar popup and click **+** to enter the title, year and type yourself.
 3. Open the popup and change Interstellar to **Watching**. Search **my watchlist** on Google. The same title should show its updated status.
 4. Open **Dashboard** to filter, sort, pick a title or manage the full list. You can reopen the popup and dashboard offline.
 
@@ -47,11 +47,11 @@ node tests/run.cjs
 
 The first command runs the documented example and checks the message permissions against the worker. The second runs the V1 regression suite on disposable data and writes a fresh report. The earlier [V1.12 candidate run](release/evidence/panels/matrix.md) is historical. Rebuild the runtime ZIP with `python tools/release.py` using Python 3.9 or newer. [Browser checks](tests/browser/GUIDE.md) cover installation, real Google results, multiple Chrome profiles and restart behavior. The [evidence review](docs/REVIEW.md) identifies what remains unverified.
 
-**Follow one title through the code.** Read [the component map](docs/HLD.md), then [the two-tab save walkthrough](docs/LLD.md). Compare the decrypted record with [The Bear example](docs/DATA-MODEL.md). To replay an earlier detection bug safely, run `node tests/learn-v1.10.cjs`.
+**Follow one title through the code.** Read [the component map](docs/HLD.md), then [the two-tab save walkthrough](docs/LLD.md). Compare the saved record with [The Bear example](docs/DATA-MODEL.md). To replay an earlier detection bug safely, run `node tests/learn-v1.10.cjs`.
 
 ## Project status
 
-V1.13 adds consent, locking and migration. Test in an isolated profile first. Converted lists cannot be opened with the older build. The search phrase, dashboard, local model and permissions stay the same. The popup and dashboard link to a local privacy page. Installed acceptance, tester feedback and store review remain open. No release has been submitted or published.
+V1.13 adds persistent Google consent. Only the experimental 0.4.0 vault requires a one-time conversion with the old passphrase. Test with samples first. The search phrase, dashboard, local model and permissions stay the same. The popup and dashboard link to a local privacy page. Installed acceptance, tester feedback and store review remain open. No release has been submitted or published.
 
 | Milestone | Scope |
 |---|---|

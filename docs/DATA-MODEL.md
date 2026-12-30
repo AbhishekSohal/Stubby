@@ -1,6 +1,6 @@
 # Data model · What survives a restart?
 
-**V1.13** · See the [privacy and migration update](V1.13.md) first. Older examples show the post-unlock model. The live worker now checks consent and stores one encrypted snapshot.
+**V1.13 · 0.4.2.** See the [consent and upgrade guide](V1.13.md). Google integration starts off. Readable local records remain the default. This supersedes the experimental 0.4.0 design.
 
 [Overview](../README.md) · [Save walkthrough](LLD.md) · [Media rules](../domain/media.js) · [Repository](../repositories/chrome-watchlist-repository.js)
 

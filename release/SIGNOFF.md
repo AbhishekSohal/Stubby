@@ -1,6 +1,6 @@
 # Stubby · V1.12 release record
 
-**V1.13 · 0.4.0 · 30 December 2026.** Local testing only. Follow the [current consent and migration instructions](../docs/V1.13.md) and [current package fingerprints](evidence/build.json). The V1.12 material below is historical. Do not use its store text or installed results to sign off this version.
+**V1.13 · 0.4.2 · 30 December 2026.** Local testing only. Follow the [current consent and migration instructions](../docs/V1.13.md) and [current package fingerprints](evidence/build.json). The V1.12 material below is historical. Do not use its store text or installed results to sign off this version.
 
 **Owner** — Abhishek Sohal  
 **Decision on 29 December 2026** — Candidate prepared. Hold public release. No exception has been approved.
@@ -87,4 +87,4 @@ If data is lost, titles are exposed unexpectedly, or a core save or retrieval pa
 
 ## V1.13 · Local verification record
 
-0.4.0 replaces the plaintext storage path and automatically active Google controller. Review [the changed assumptions and upgrade procedure](../docs/V1.13.md). The [production-worker tests](../tests/vault.test.cjs) use simulated Chrome APIs. Release remains on hold for installed consent and migration checks, live searches, timings, external feedback, storage and privacy review, support and store assets. No publisher approval, tag or publication is implied.
+0.4.2 retains the V1.12 record format and requires explicit Google opt-in. Tests of 0.4.0 do not cover this build. Review [the changed assumptions and upgrade procedure](../docs/V1.13.md). The [production-worker tests](../tests/vault.test.cjs) use simulated Chrome APIs. Release remains on hold for installed consent and migration checks, live searches, timings, external feedback, storage and privacy review, support and store assets. No publisher approval, tag or publication is implied.

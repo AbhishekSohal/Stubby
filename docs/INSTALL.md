@@ -7,15 +7,15 @@ Read the [beta disclosure](../release/START-HERE.md) and [privacy policy](../pri
 ## First installation
 
 1. Extract the beta ZIP into a folder you intend to keep. At the top level, look for [manifest.json](../manifest.json), [popup.html](../popup.html), [dashboard.html](../dashboard.html) and the `background` directory together. Avoid the separate test builds.
-2. Visit `chrome://extensions`. Switch on **Developer mode**, click **Load unpacked** and choose that folder. Chrome should list **Stubby** version **0.4.0**.
-3. Click Chrome's Extensions menu and pin the watchlist if you want a toolbar shortcut. Open the popup and follow the [consent and passphrase guide](V1.13.md). After unlocking, choose **Open Dashboard**. A fresh profile should show an empty collection.
-4. For Google checks, unlock with Google enabled. Refresh any Google results tabs that were already open. Use the English results page on `https://www.google.com/search`. The extension needs access to this site for the button and embedded list.
+2. Visit `chrome://extensions`. Switch on **Developer mode**, click **Load unpacked** and choose that folder. Chrome should list **Stubby** version **0.4.2**.
+3. Click Chrome's Extensions menu and pin the watchlist if you want a toolbar shortcut. Open the popup and follow the [consent and upgrade guide](V1.13.md). Choose **Open Dashboard**. A fresh profile should show an empty collection.
+4. For Google checks, choose **Enable Google Search** on first open or enable it in dashboard settings. Refresh any Google results tabs that were already open. Use the English results page on `https://www.google.com/search`. The extension needs access to this site for the button and embedded list.
 
 Chrome describes [loading and reloading unpacked extensions](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world) in its developer guide.
 
 ## Already running Watchlist PoC?
 
-For a trial, leave the working installation alone. Test the new beta separately using an unsigned temporary profile. The beta changes the name, icons, visible privacy disclosures and packaged files. It retains the domain record format inside a different encrypted storage format. The profile cannot be downgraded after conversion. Use only sample data in this beta.
+For a trial, leave the working installation alone. Test the new beta separately using an unsigned temporary profile. The beta changes the name, icons, visible privacy disclosures and packaged files. It reads 0.3.0 records in place. An encrypted 0.4.0 profile requires explicit conversion to readable records. Use only sample data in this beta.
 
 For an intentional in-place update after testing, keep the same Chrome profile and unpacked directory. Check local changes before replacing files, use **Reload** on the existing extension and refresh open Google tabs. Verify the extension ID and collection afterward. Loading a second folder can create a second installation with a separate list.
 

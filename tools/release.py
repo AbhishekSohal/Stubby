@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "Stubby-V1.13-Beta.zip"
-VERSION = "0.4.0"
+VERSION = "0.4.2"
 FILES = (
     "background/vault.js", "background/commands.js", "google/access.js", "ui/access.js",
     "manifest.json", "popup.html", "dashboard.html", "pages.css", "pages.js",
