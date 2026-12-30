@@ -42,7 +42,18 @@ async function convertBetaList({local, session}, {phrase, accepted}) {
     const salt = box?.salt;
     if (typeof salt !== "string" || decode(salt).length !== 16) throw new Error("Invalid salt");
     const records = await open(box, {salt,secret:await derive(phrase,salt)});
-    const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+    // Chrome storage can reorder JSON object keys at any depth.
+    function same(a, b) {
+        if (a === b) return true;
+        if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return false;
+        if (Array.isArray(a) || Array.isArray(b)) {
+            return Array.isArray(a) && Array.isArray(b) && a.length === b.length &&
+                a.every((value, i) => same(value, b[i]));
+        }
+        const keys = Object.keys(a);
+        return keys.length === Object.keys(b).length &&
+            keys.every(k => Object.hasOwn(b, k) && same(a[k], b[k]));
+    }
     const before = await local.get(null);
     if (!same(box,before[field])) throw new Error("Vault changed");
     const missing = {};

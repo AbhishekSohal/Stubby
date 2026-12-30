@@ -220,3 +220,31 @@ test("Welcome · A prior grant is kept and an absent preference never opts in",a
     assert.equal((await fresh.send(access("CHECK"),google+"film")).result,null);
     assert.equal((await fresh.send(access("STATE"))).result.welcome,true);
 });
+
+const mediaKey="media:movie:2014:interstellar";
+const original={title:"Interstellar",year:2014,details:[{name:"Nolan",id:1},null]};
+const reordered={details:[{id:1,name:"Nolan"},null],title:"Interstellar",year:2014};
+const orderBox=oldBox({[mediaKey]:original});
+test("Conversion order · Verify reordered Chrome storage reads after writing",async()=>{
+    const b=browser({stubbyVault:orderBox}), area=b.chrome.storage.local, {set}=area;
+    area.set=async data=>{
+        assert.deepEqual(structuredClone(data[mediaKey]),original);
+        await set({[mediaKey]:reordered});
+    };
+    assert((await b.send(convert())).ok);
+    assert.deepEqual(b.db,{[mediaKey]:reordered});
+});
+test("Conversion order · Retry with reordered nested fields",async()=>{
+    const b=browser({stubbyVault:orderBox,[mediaKey]:reordered});
+    assert((await b.send(convert())).ok);
+    assert.deepEqual(b.db,{[mediaKey]:reordered});
+});
+test("Conversion order · Reject changed values, fields, types and array order",async()=>{
+    for(const change of [{year:"2014"},{year:2015},{extra:null},{details:[null,reordered.details[0]]},
+        {details:[{id:1},null]},{details:{"0":reordered.details[0],"1":null}}]){
+        const initial={stubbyVault:orderBox,[mediaKey]:{...reordered,...change}};
+        const b=browser(initial);
+        assert.equal((await b.send(convert())).ok,false);
+        assert.deepEqual(b.db,initial);
+    }
+});
