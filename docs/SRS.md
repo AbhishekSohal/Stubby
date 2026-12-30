@@ -389,3 +389,20 @@ A confirmed Remove or Undo must update the initiating view even if the change no
 FR-02.7 and FR-01.7 apply when the query changes before the result does. In a single document, if the user drops a matching year and Google still displays the previously qualified edition, the first activation may only choose the visible year. Saving requires a separate explicit Add for that year and a fresh check of the query and panel. If the result changes before Add, the old control must do nothing.
 
 A matching new edition, an explicit matching year and a fresh ordinary title search keep one-click Add. A conflicting year gives no action. Check both orders of arrival, unchanged results, Back and the existing TV aliases. See [T-014](RTM.md) for evidence and outstanding live checks.
+
+### V1.12 · UI acceptance clarifications · 30 December 2026
+
+The existing requirements and four-version plan remain in effect.
+
+- On an eligible search result, leave space beside the title and put Add below a crowded heading. Both Google controls follow a readable opaque page background when mounted, with the system preference as fallback. Verify narrow widths and mixed themes in Chrome.
+- An empty collection offers Google and manual entry and explains the **my watchlist** shortcut. The popup identifies Stubby and keeps the three newest entries. A collapsed Google preview states how many readable entries are visible whenever more are available.
+- Manual entry trims surrounding spaces before checking the existing four-digit year format (1000–9999). Editing clears the previous error. Escape on either removal confirmation button cancels without writing and returns focus to Remove.
+- When Google receives two quick status selections, keep the selector usable while saving. Verify the last successful status after reopening the dashboard. A failed final write must show an error and recover the persisted value when the list is readable.
+- The dashboard distinguishes an automatic display (**From your list**), a deliberate choice or manual addition (**Your selection**) and an eligible random choice (**Tonight’s pick**). Picking a title does not update progress.
+
+See [UI verification](RTM.md#e-v112-verification) and the [installed checklist](../release/SIGNOFF.md#ui-retest).
+
+### V1.12 · Google panel variants · 30 December 2026
+
+- **FR-01.3, FR-01.7 and FR-02.7.** When a complete movie heading ends in Part and a positive number, allow the same number in digits with or without Part. Support the English forms one through ten. Only Part One allows the base title alone. Keep the full panel title for display and identity. Apply the existing checks for qualifiers, mismatched parts and delayed panel updates.
+- **ADD-01 and FR-01.7.** A single matching title and a subtitle consisting only of Movie or Film can open manual year entry below the panel. Match the full normalized title with an optional movie or film qualifier. Start with a blank year. Validate the year as in the dashboard, recheck the live panel and require explicit activation before saving. Do not infer a year from other page text. Complete panels keep the standard flow. Hidden, conflicting or incomplete fields without this explicit label offer no action.

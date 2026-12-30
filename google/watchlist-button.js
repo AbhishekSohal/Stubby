@@ -1,9 +1,12 @@
 // One instance per accepted result. Its state and pending reads belong to that result.
-function createWatchlistAction({ media, fields, key, confirmYear }) {
+function createWatchlistAction({ media, fields, key, confirmYear, manualTitle }) {
+    const displayTitle = manualTitle ?? media.title;
+    let selected = media;
     const query = getSearchQuery();
     const { title, header } = fields;
     const host = document.createElement("span");
     host.id = "watchlist-action";
+    const unbindTheme = bindGoogleTheme(host);
     const shadow = host.attachShadow({ mode: "open" });
     const style = document.createElement("style");
     style.textContent = `
@@ -34,11 +37,19 @@ function createWatchlistAction({ media, fields, key, confirmYear }) {
         button:focus-visible { outline: 2px solid #e05a2b; outline-offset: 3px; }
         [role="status"] { position: absolute; width: 1px; height: 1px;
             clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
-        @media (prefers-color-scheme: dark) {
-            button { color: #11100e; background: #e05a2b; }
-            button[data-state="saved"] { background: #38261d; color: #f2ece1; border-color: #ae5c3c; }
-            button[data-state="error"] { background: #482527; color: #ffd5d0; border-color: #ad6767; }
-        }
+        :host([data-manual]) { align-items: center; flex-wrap: wrap; gap: 8px;
+            font: 13px/1.4 system-ui, sans-serif; color: #38261d; }
+        :host([data-manual][data-theme="dark"]) { color: #f2ece1; }
+        .release-year { box-sizing: border-box; width: 78px; min-height: 34px; padding: 6px 9px;
+            border: 1px solid #927e69; border-radius: 4px; background: #fffdf7; color: #231d16;
+            font: 14px/1.4 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+        :host([data-theme="dark"]) .release-year { background: #1a1815; color: #f2ece1; }
+        .release-year:focus-visible { outline: 2px solid #e05a2b; outline-offset: 2px; }
+        .year-error:empty { display: none; }
+        .year-error:not(:empty) { flex-basis: 100%; }
+        :host([data-theme="dark"]) button { color: #11100e; background: #e05a2b; }
+        :host([data-theme="dark"]) button[data-state="saved"] { background: #38261d; color: #f2ece1; border-color: #ae5c3c; }
+        :host([data-theme="dark"]) button[data-state="error"] { background: #482527; color: #ffd5d0; border-color: #ad6767; }
     `;
     const button = document.createElement("button");
     button.type = "button";
@@ -46,7 +57,42 @@ function createWatchlistAction({ media, fields, key, confirmYear }) {
     const status = document.createElement("span");
     status.setAttribute("role", "status");
     status.setAttribute("aria-live", "polite");
-    shadow.append(style, button, status);
+    shadow.append(style);
+    const year = manualTitle ? document.createElement("input") : null;
+    const error = manualTitle ? document.createElement("span") : null;
+    if (year) {
+        host.dataset.manual = "true";
+        const label = document.createElement("label");
+        label.htmlFor = "release-year";
+        label.textContent = "Release year";
+        year.id = year.className = "release-year";
+        year.inputMode = "numeric";
+        year.placeholder = "YYYY";
+        year.autocomplete = "off";
+        year.value = "";
+        error.id = error.className = "year-error";
+        error.setAttribute("role", "alert");
+        year.setAttribute("aria-describedby", error.id);
+        year.addEventListener("input", () => {
+            if (year.disabled) return;
+            error.textContent = "";
+            year.setAttribute("aria-invalid", "false");
+            if (selected) {
+                selected = undefined;
+                ++readVersion;
+                display("ready");
+            }
+        });
+        year.addEventListener("keydown", event => {
+            event.stopPropagation();
+            if (event.key !== "Enter" || event.isComposing) return;
+            event.preventDefault();
+            if (!event.repeat) return activate(event);
+        });
+        shadow.append(label, year);
+    }
+    shadow.append(button, status);
+    if (error) shadow.append(error);
 
     let state;
     let readVersion = 0;
@@ -58,13 +104,16 @@ function createWatchlistAction({ media, fields, key, confirmYear }) {
         const row = title.parentElement;
         if (!row || !header.isConnected) return;
         const css = getComputedStyle(row);
+        const gap = css.columnGap?.endsWith("px") ? Number.parseFloat(css.columnGap) || 0 : 0;
+        const spacing = Math.max(10, gap);
         const room = Math.min(header.parentElement?.clientWidth || header.clientWidth,
             window.innerWidth - title.getBoundingClientRect().left);
-        const inline = row !== header && css.display.includes("flex") &&
+        const inline = !year && row !== header && css.display.includes("flex") &&
             css.flexDirection === "row" && !row.closest('a,button,[role="button"]') &&
-            title.scrollWidth + 200 <= room;
+            title.scrollWidth + 200 + spacing <= room;
         if (inline) {
             host.dataset.layout = "beside";
+            host.style.marginInlineStart = (spacing - gap) + "px";
             if (title.nextElementSibling !== host) title.after(host);
             // The header can be narrower than the column, e.g. when Google
             // adds more controls. Check the actual layout after inserting.
@@ -72,15 +121,17 @@ function createWatchlistAction({ media, fields, key, confirmYear }) {
                 title.scrollWidth <= title.clientWidth + 1) return;
         }
         host.dataset.layout = "below";
+        host.style.marginInlineStart = "";
         if (host.parentElement !== header) header.append(host);
     }
 
     function live() {
-        return host.isConnected && button.isConnected && query === getSearchQuery();
+        return host.isConnected && button.isConnected && (!year || year.isConnected) &&
+            query === getSearchQuery();
     }
 
     function matches(match) {
-        return live() && key === match.key && confirmYear === match.confirmYear &&
+        return live() && key === match.key && manualTitle === match.manualTitle && confirmYear === match.confirmYear &&
             title === match.fields.title &&
             header === match.fields.header && fields.subtitle === match.fields.subtitle &&
             (host.dataset.layout === "beside" ? title.nextElementSibling === host : host.parentElement === header);
@@ -89,10 +140,10 @@ function createWatchlistAction({ media, fields, key, confirmYear }) {
     function display(next) {
         const labels = {
             checking: "Checking watchlist…",
-            chooseYear: "Use " + media.year + " edition?",
+            chooseYear: "Use " + media?.year + " edition?",
             ready: confirmYear ? "Add " + media.year + " to Watchlist" : "Add to Watchlist",
             saving: "Saving…",
-            saved: confirmYear ? media.year + " · Added to Watchlist" : "Added to Watchlist",
+            saved: confirmYear || year ? selected?.year + " · Added to Watchlist" : "Added to Watchlist",
             readError: "Check failed · Retry", saveError: "Save failed · Retry",
             quotaError: "Storage full · Retry", recordError: "Unreadable entry · Recheck",
             connectionError: "Check status · Retry"
@@ -102,11 +153,16 @@ function createWatchlistAction({ media, fields, key, confirmYear }) {
         button.dataset.state = next.endsWith("Error") ? "error" : next;
         button.disabled = ["checking", "saving", "saved"].includes(next);
         button.setAttribute("aria-busy", String(next === "checking" || next === "saving"));
-        button.setAttribute("aria-label", labels[next] + " — " + media.title);
-        status.textContent = media.title + " — " + labels[next];
+        if (year) year.disabled = button.disabled;
+        button.setAttribute("aria-label", labels[next] + " — " + displayTitle);
+        status.textContent = displayTitle + " — " + labels[next];
     }
 
     async function refresh() {
+        if (!selected) {
+            if (state !== "ready") display("ready");
+            return;
+        }
         // The write can trigger storage.onChanged before its promise settles.
         if (state === "saving") {
             refreshAfterSave = true;
@@ -114,7 +170,7 @@ function createWatchlistAction({ media, fields, key, confirmYear }) {
         }
         const version = ++readVersion;
         try {
-            const saved = await isMediaSaved(media);
+            const saved = await isMediaSaved(selected);
             if (version === readVersion && live()) {
                 display(saved ? "saved" : confirmYear ? "chooseYear" : "ready");
             }
@@ -130,7 +186,8 @@ function createWatchlistAction({ media, fields, key, confirmYear }) {
         if (event.key === "Enter" && event.repeat) event.preventDefault();
     });
 
-    button.addEventListener("click", async event => {
+    button.addEventListener("click", activate);
+    async function activate(event) {
         event.stopPropagation();
         if (button.disabled || event.isTrusted === false || (confirmYear && event.detail > 1)) return;
         const current = currentPageMatch();
@@ -142,12 +199,25 @@ function createWatchlistAction({ media, fields, key, confirmYear }) {
             display("checking");
             return refresh();
         }
+        if (year) {
+            try {
+                selected = WatchlistCollection.manualInput(current.manualTitle, year.value, "movie");
+                year.value = String(selected.year);
+                year.setAttribute("aria-invalid", "false");
+                error.textContent = "";
+            } catch (invalid) {
+                error.textContent = invalid.message;
+                year.setAttribute("aria-invalid", "true");
+                year.focus({ preventScroll: true });
+                return;
+            }
+        }
         ++readVersion;
         display("saving");
         try {
             // false means another tab already saved this ID. Either outcome
             // now refers to an existing entry. Never reset its watch status.
-            await saveMedia(current.media);
+            await saveMedia(current.media ?? selected);
             if (live()) display("saved");
         } catch (error) {
             // If the reply was lost the write might already have happened.
@@ -164,16 +234,21 @@ function createWatchlistAction({ media, fields, key, confirmYear }) {
                 await refresh();
             }
         }
-    });
+    }
 
-    display("checking");
+    display(year ? "ready" : "checking");
     place();
     // The page observer sees host removal, but not changes inside a shadow root.
     const inside = new MutationObserver(scheduleReconcile);
     inside.observe(shadow, { childList: true });
-    return { key, matches, refresh, place, destroy() {
-        ++readVersion;
-        inside.disconnect();
-        host.remove();
-    } };
+    return {
+        get key() { return key ?? (selected && "media:" + generateMediaId(selected)); },
+        matches, refresh, place,
+        destroy() {
+            ++readVersion;
+            unbindTheme?.();
+            inside.disconnect();
+            host.remove();
+        }
+    };
 }

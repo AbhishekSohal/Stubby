@@ -324,7 +324,10 @@ test("T-059 · Local assets, both themes, reduced motion and existing manifest s
     assert.doesNotMatch(source, /#14232c|#86e8b8|#87dfbd|#202b34|#0f172a|#1e293b|https?:\/\/|\.innerHTML\b|\bfetch\(/i);
     assert.match(read("pages.css"), /prefers-color-scheme: dark/);
     assert.match(read("pages.css"), /prefers-reduced-motion:reduce/);
-    assert.match(read("google/watchlist-view.js"), /prefers-color-scheme: dark/);
+    assert.match(read("content.js"), /prefers-color-scheme: dark/);
+    for (const file of ["google/watchlist-view.js", "google/watchlist-button.js"]) {
+        assert.match(read(file), /data-theme="dark"/);
+    }
     assert(read("fonts/OFL.txt").length > 0);
     assert(fs.statSync(path.join(__dirname,"../fonts/BarlowCondensed_700Bold.ttf")).size > 0);
 });

@@ -11,7 +11,7 @@ function createFlipboard(onSelect) {
         ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
     let visible = [];
     let selected = null;
-    let isPick = false;
+    let selection = "auto";
     let shown = [];
     let generation = 0;
 
@@ -69,8 +69,9 @@ function createFlipboard(onSelect) {
         if (animate || get("board-title").textContent !== entry.title || !shown.length) {
             draw(entry.title, animate);
         }
-        get("board-label").textContent = isPick && entry.status !== "watched"
-            ? "Tonight’s pick" : "Your selection";
+        if (selection === "random" && entry.status === "watched") selection = "auto";
+        get("board-label").textContent = selection === "random" ? "Tonight’s pick"
+            : selection === "manual" ? "Your selection" : "From your list";
         get("board-meta").textContent = WatchlistCollection.describe(entry);
         get("position").textContent = number(visible.indexOf(entry) + 1) + " / " + number(visible.length);
         get("steppers").hidden = visible.length < 2;
@@ -88,7 +89,7 @@ function createFlipboard(onSelect) {
     function select(id, random = false) {
         if (!visible.some(m => m.id === id)) return;
         selected = id;
-        isPick = random;
+        selection = random ? "random" : "manual";
         fold(false);
         render(true);
         onSelect(id);
@@ -114,7 +115,7 @@ function createFlipboard(onSelect) {
             if (!visible.some(m => m.id === selected)) {
                 const first = visible.find(m => m.status !== "watched");
                 selected = (first || visible[0])?.id || null;
-                isPick = Boolean(first);
+                selection = "auto";
             }
             render();
             onSelect(selected);

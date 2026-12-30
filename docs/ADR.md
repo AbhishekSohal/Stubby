@@ -456,3 +456,21 @@ See the [recovery tests](../tests/sync-recovery.test.cjs) and [release record](.
 For an unsaved match in that state, ask whether to use the displayed year. Choosing it only reveals the year-specific Add action. On the next activation recheck the submitted query, key, live fields and attachment. A matching different edition gets its own control. A mismatched explicit year still suppresses the action. The choice and qualifier stay out of messages and storage.
 
 **Trade-off.** An unchanged result can require one extra action. People can still save that edition without reloading. A fresh document has no preceding panel to compare. No additional timer, permission or network request is needed. See [navigation tests](../tests/edition-navigation.test.cjs) and [installed checks](../release/SIGNOFF.md).
+
+### ADR-05 and ADR-07 · Rapid status changes and keyboard control · 30 December 2026
+
+A disabled Google selector can lose keyboard focus after the first arrow press. The embedded list now keeps the selector enabled and marks it busy. Only Remove waits for that row to settle. The existing worker still serializes commands. Each request has its own identity, so an early reply cannot replace a newer pending choice. A failed final change triggers a read to recover any earlier successful write. A failed read leaves the existing retry notice. The popup and dashboard retain their existing write locks.
+
+This keeps each trusted selection in order at the cost of possible intermediate writes. A debounce could lose the last change when a tab closes. Reusing the existing queue avoids a second ordering mechanism. No schema, permission or server change is needed.
+
+The two Google views use static shadow styles and a light or dark attribute. At mount, a simple brightness estimate uses the opaque background of the body or root. Unknown and transparent backgrounds follow the OS. An in-place theme change on an opaque page may need a refresh. Static styles preserve the offline lab’s stylesheet check. See the [UI tests](../tests/ui-polish.test.cjs).
+
+### ADR-03 · Numbered films and missing release years · 30 December 2026
+
+**Evidence.** A search for dune 3 produced a heading ending in Part Three. A separate matching movie heading had only the word Movie below it. Full-title comparison rejected the first case, and automatic parsing correctly lacked an identity for the second.
+
+**Decision.** Generate comparison variants only for a terminal numbered Part on a complete movie panel. Require the correct installment and allow the base name by itself only for the first part. Use the original panel heading for storage. This avoids general prefix matching and movie-specific exceptions.
+
+For an exact title with only a Movie or Film label, offer an empty year input. A user-supplied year completes the existing manual movie command. Never extract the year from a generated summary, trailer, query or current date. Read the live panel again on activation and reject a changed panel. Keep the draft in the active control only.
+
+**Trade-off.** The user must check the year before saving. Repeating a valid save with the same title, type and year preserves the record and its status. Older records under different title text keep their existing IDs. See the [panel tests](../tests/panel-variants.test.cjs).

@@ -47,8 +47,27 @@ test("Beta · Only three UI scripts changed between the first candidate and the 
 test("Beta · The edition fix changes only the Google route, detector and action", () => {
     const sync = json("release/evidence/before-editions.json").runtime;
     assert.deepEqual(sync, json("release/evidence/sync/report.json").runtime);
-    assert.deepEqual(Object.keys(runtime).sort(), Object.keys(sync).sort());
-    const changes = Object.keys(sync).filter(name => runtime[name] !== sync[name]).sort();
+    const editions = json("release/evidence/before-ui.json").runtime;
+    assert.deepEqual(editions, json("release/evidence/editions/report.json").runtime);
+    assert.deepEqual(Object.keys(editions).sort(), Object.keys(sync).sort());
+    const changes = Object.keys(sync).filter(name => editions[name] !== sync[name]).sort();
+    assert.deepEqual(changes, ["content.js", "google/media-detector.js", "google/watchlist-button.js"]);
+});
+
+test("Beta · UI refinements preserve the worker, storage, detector, domain, manifest and assets", () => {
+    const editions = json("release/evidence/before-ui.json").runtime;
+    const ui = json("release/evidence/before-panels.json").runtime;
+    assert.deepEqual(ui, json("release/evidence/ui/report.json").runtime);
+    assert.deepEqual(Object.keys(ui).sort(), Object.keys(editions).sort());
+    const changes = Object.keys(editions).filter(name => ui[name] !== editions[name]).sort();
+    assert.deepEqual(changes, ["content.js", "dashboard.html", "google/watchlist-button.js",
+        "google/watchlist-view.js", "pages.css", "pages.js", "popup.html", "ui/controls.js", "ui/flipboard.js"]);
+});
+
+test("Beta · Panel handling changes only the Google route, detector and action", () => {
+    const ui = json("release/evidence/before-panels.json").runtime;
+    assert.deepEqual(Object.keys(runtime).sort(), Object.keys(ui).sort());
+    const changes = Object.keys(ui).filter(name => runtime[name] !== ui[name]).sort();
     assert.deepEqual(changes, ["content.js", "google/media-detector.js", "google/watchlist-button.js"]);
     for (const [file,hash] of Object.entries(runtime)) assert.equal(sha(file),hash,file);
     assert(!manifest.options_page && !manifest.options_ui && !manifest.key);

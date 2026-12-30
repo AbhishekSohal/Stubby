@@ -186,6 +186,7 @@ button.media-title:hover { text-decoration:underline; text-decoration-color:var(
 .confirm-remove { background:var(--danger-bg); border-color:currentColor; }
 .empty,.loading { padding:32px 15px; text-align:center; }
 .empty h2 { font:400 24px/1.2 var(--serif); margin-bottom:9px; }
+.empty p + p { margin-top:8px; }
 .empty p,.loading { font-size:13px; color:var(--muted); }
 .dashboard footer { margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
 

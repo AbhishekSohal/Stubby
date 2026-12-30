@@ -96,9 +96,9 @@ test("T-041 T-047 · Guide checks all fields, rejects a same-session repeat and 
     assert.match(await a.run(candidate,"compare"),/^FAIL/);
     assert.equal(record.updatedAt,"2090-01-01T00:00:00.000Z");
 });
-test("T-031 T-047 · Clean guide edits through the candidate UI and refuses occupied stores",async()=>{
+test("T-031 T-047 T-053 T-057 · Clean guide edits through the candidate UI and refuses occupied stores",async()=>{
     const b=makeProfile();
-    assert.match(await b.run(candidate,"clean"),/^PASS · Clean profile/);
+    assert.match(await b.run(candidate,"clean"),/^PASS · Clean profile .*invalid and padded years, flipboard labels/);
     const originalState=structuredClone(b.db);
     assert.equal(b.db["media:movie:2014:qa fixture"].status,"watching");
     assert.match(await b.run(candidate,"clean"),/^FAIL/);

@@ -37,6 +37,16 @@ const WatchlistControls = (() => {
         return node;
     }
 
+    function bindRemovalEscape(actions, cancel, confirm, dismiss) {
+        actions.addEventListener("keydown", event => {
+            if (event.key !== "Escape" || event.isTrusted === false || cancel.hidden ||
+                !actions.isConnected || (event.target !== cancel && event.target !== confirm)) return;
+            event.preventDefault();
+            event.stopPropagation();
+            dismiss();
+        });
+    }
+
     function statusControl() {
         const picker = element("div", "picker");
         const select = element("select", "status-select");
@@ -112,5 +122,5 @@ const WatchlistControls = (() => {
         return { bar, offer, clear };
     }
 
-    return { element, button, statusControl, setStatus, undoBar, warning, failureText };
+    return { element, button, bindRemovalEscape, statusControl, setStatus, undoBar, warning, failureText };
 })();
