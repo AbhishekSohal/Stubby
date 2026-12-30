@@ -1,0 +1,8 @@
+Automated run passed 194 tests, four smoke groups and 57 V1 mappings.
+The archived edition build record matches the previous ZIP and regression report.
+All 27 current runtime files match the new package record and regression report.
+Previous SHA-256 633834848d530c8393d01f01e208e4b0436ae3abf57555454cc7dda285b3d8ea
+Current SHA-256 ac5314291c0539aecf9ec0539527bb553cbe874da350f893478b63356a8d562f
+Changed runtime files — content.js, dashboard.html, google/watchlist-button.js, google/watchlist-view.js, pages.css, pages.js, popup.html, ui/controls.js, ui/flipboard.js
+Verifier rejected extra candidate as expected.
+Verifier rejected altered candidate as expected.

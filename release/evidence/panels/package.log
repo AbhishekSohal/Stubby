@@ -1,0 +1,8 @@
+Automated run passed 208 tests, four smoke groups and 57 V1 mappings.
+The archived UI build record matches the previous ZIP and regression report.
+All 27 current runtime files match the new package record and regression report.
+Previous SHA-256 ac5314291c0539aecf9ec0539527bb553cbe874da350f893478b63356a8d562f
+Current SHA-256 04a5cefdf6c477bc89e84a33a8ef76ccbf5755ba9ea402debf886a03f8f56546
+Changed runtime files — content.js, google/media-detector.js, google/watchlist-button.js
+Verifier rejected extra candidate as expected.
+Verifier rejected altered candidate as expected.

@@ -84,7 +84,7 @@ const tvLabels = new Set([
 
 function matchesCategory(label, types) {
     if (!label) return true;
-    return label.toLowerCase().split("/").every(part =>
+    return label.toLowerCase().replace(/[\u2010\u2011]/g, "-").split("/").every(part =>
         mediaGenres.has(part.trim()) || types.has(part.trim())
     );
 }
@@ -117,16 +117,41 @@ function parseMediaPanel(panel) {
     return { title: panel.title, year, type: "movie", duration: detail };
 }
 
+function mediaWords(text) {
+    return text.normalize("NFKC").toLowerCase()
+        .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
+}
+
+// Only a terminal "Part N" on a movie permits shorthand. Never drop a
+// later installment number or remove other words from the displayed title.
+function moviePartAliases(title) {
+    const part = title.match(/^(.+) part ([a-z]+|[1-9]\d?)$/);
+    if (!part) return [];
+    const [, base, suffix] = part;
+    const names = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+    const number = Number(suffix) || names.indexOf(suffix);
+    if (number < 1) return [];
+    const aliases = [base + " " + number, base + " part " + number];
+    if (names[number]) aliases.push(base + " part " + names[number]);
+    if (number === 1) aliases.push(base);
+    return aliases;
+}
+
+// A missing year cannot identify a saved record. Offer manual completion
+// only for one explicit movie label with a matching full title.
+function manualMovieTitle(query, panel) {
+    if (!panel?.title || !/^(?:movie|film)$/i.test(panel.subtitle)) return null;
+    const title = mediaWords(panel.title);
+    const search = mediaWords(query);
+    if (!title || isWatchlistQuery(query)) return null;
+    return [title, title + " movie", title + " film"].includes(search) ? panel.title : null;
+}
+
 // Match whole normalized titles, including title numbers such as "1917".
 // A matching year or type can qualify the title, but cannot replace it.
 function matchMediaQuery(query, media) {
-    function words(text) {
-        return text.normalize("NFKC").toLowerCase()
-            .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
-    }
-
-    const search = words(query);
-    const title = words(media.title);
+    const search = mediaWords(query);
+    const title = mediaWords(media.title);
     if (!title) return null;
     if (search === title) return { media, yearQualified: false };
 
@@ -146,8 +171,15 @@ function matchMediaQuery(query, media) {
 
     // "bear series" can match "The Bear" with a TV panel. A bare "bear"
     // is ambiguous. Only shorten the comparison, never the saved title.
-    return matchQualifiedTitle(title) ||
+    const qualified = matchQualifiedTitle(title) ||
         (title.startsWith("the ") ? matchQualifiedTitle(title.slice(4)) : null);
+    if (qualified || media.type !== "movie") return qualified;
+    for (const alias of moviePartAliases(title)) {
+        if (search === alias) return { media, yearQualified: false };
+        const match = matchQualifiedTitle(alias);
+        if (match) return match;
+    }
+    return null;
 }
 
 function queryMatchesMedia(query, media) {

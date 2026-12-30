@@ -114,3 +114,11 @@ Run `node --test tests/sync-recovery.test.cjs` to exercise these cases with disp
 | Bad storage data | [media.js](../domain/media.js) and `listWithDiagnostics` | The caller receives readable entries and the skipped count. A failed storage read is a different error from an empty list. |
 
 Run `node tests/check-docs.cjs` to see the three queued actions, the stored key and the permission checks using disposable data.
+
+## Why a quick second selection matters
+
+In [the Google list](../google/watchlist-view.js), press Down twice on **To watch**. The first change requests **Watching** and the second requests **Watched**. The worker processes requests in order. A storage notification can still arrive while another choice is pending.
+
+The row tracks two values. The saved entry comes from the latest successful list read. The pending choice drives the selector while a save is in flight. Only the latest request can release the busy state. If the second save fails, a fresh read can recover **Watching**. Restoring the original **To watch** unconditionally would lose the first successful change on screen.
+
+Run `node --test tests/ui-polish.test.cjs` to see successful writes, failures at each position, a delayed response and a rejected synthetic change.

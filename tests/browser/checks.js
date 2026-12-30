@@ -93,11 +93,24 @@
             requireThat(Object.keys(await read()).length===0 && rows().length===0 && Number(get("total-count").textContent)===0,"Nonempty");
             get("add-title").click();
             get("manual-title").value="QA fixture";
-            get("manual-year").value="2014";
+            phase="Clean profile · Reject an invalid year before any write";
+            const form=get("manual"),year=get("manual-year"),error=get("form-error");
             get("manual-type").value="movie";
-            get("manual").requestSubmit();
+            year.value="201x";
+            form.requestSubmit();
+            requireThat(!error.hidden && error.textContent && !form.hidden,"Missing year error");
+            requireThat(Object.keys(await read()).length===0,"Invalid title was stored");
+            phase="Clean profile · Clear the error and save a padded year";
+            year.value=" 2014 ";
+            form.dispatchEvent(new Event("input",{bubbles:true}));
+            requireThat(error.hidden && !error.textContent,"Stale year error");
+            form.requestSubmit();
             await until(()=>titles()[0]==="QA fixture" && get("manual").hidden);
             requireThat(rows().length===1 && firstSelect().value==="plan_to_watch","Add failed");
+            phase="Clean profile · Distinguish a manual addition from a random pick";
+            await until(()=>get("board-label").textContent==="Your selection");
+            get("shuffle").click();
+            requireThat(get("board-label").textContent==="Tonight’s pick","Wrong shuffle label");
             return go(mode,"popup");
         }
         const key="media:movie:2014:qa fixture";
@@ -117,7 +130,8 @@
         phase="Clean profile · Reopen the dashboard and check persistence";
         requireThat(db[key].status==="watching" && firstSelect().value==="watching" &&
             Number(get("watching-count").textContent)===1,"Wrong status");
-        finish("PASS","Clean profile · Empty start, form save, popup edit and reopened dashboard");
+        requireThat(get("board-label").textContent==="From your list","Wrong initial label on reopen");
+        finish("PASS","Clean profile · Empty start, invalid and padded years, flipboard labels, popup edit and reopened dashboard");
     }
     async function start(action){
         for(const id of ["seed","clean","compare"]) get(id).disabled=true;

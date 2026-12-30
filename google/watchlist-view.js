@@ -4,6 +4,7 @@ function createWatchlistView() {
     const host = document.createElement("section");
     host.id = "watchlist-container";
     host.setAttribute("aria-label", "My Watchlist");
+    const unbindTheme = bindGoogleTheme(host);
     const shadow = host.attachShadow({ mode: "open" });
     const style = document.createElement("style");
     style.textContent = `
@@ -27,18 +28,16 @@ function createWatchlistView() {
             --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
             --grain: #31190008;
         }
-        @media (prefers-color-scheme: dark) {
-            :host {
-                color-scheme: dark;
-                --canvas: #11100e; --paper: #1a1815; --soft: #1e1b17; --ink: #f2ece1;
-                --muted: #9e988c; --line: #2e2a24; --strong: #433d35;
-                --brand: #e05a2b; --on-brand: #11100e; --ring: #e05a2b;
-                --plan: #8ca6be; --plan-bg: #252a2e;
-                --active: #e5a93b; --active-bg: #362b1a;
-                --done: #78b186; --done-bg: #222b20;
-                --danger: #f39a7a; --danger-bg: #382019;
-                --grain: #ffffff08;
-            }
+        :host([data-theme="dark"]) {
+            color-scheme: dark;
+            --canvas: #11100e; --paper: #1a1815; --soft: #1e1b17; --ink: #f2ece1;
+            --muted: #9e988c; --line: #2e2a24; --strong: #433d35;
+            --brand: #e05a2b; --on-brand: #11100e; --ring: #e05a2b;
+            --plan: #8ca6be; --plan-bg: #252a2e;
+            --active: #e5a93b; --active-bg: #362b1a;
+            --done: #78b186; --done-bg: #222b20;
+            --danger: #f39a7a; --danger-bg: #382019;
+            --grain: #ffffff08;
         }
         * { box-sizing:border-box; }
         [hidden] { display:none !important; }
@@ -53,7 +52,9 @@ function createWatchlistView() {
         h2 { font:400 25px/1.15 var(--serif); letter-spacing:-.5px; }
         h3 { font-size:15px; font-weight:600; line-height:1.35; }
         .summary,.details,.empty,.footer { color:var(--muted); font-size:12px; }
-        .summary { padding:0 16px 14px; }
+        .summary-row { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between;
+            gap:4px 10px; padding:0 16px 14px; }
+        .preview-count { color:var(--muted); font:12px/1.45 var(--mono); }
         .details { margin-top:4px; font:12px/1.5 var(--mono); }
         .media-row,.empty,.footer,.undo-bar { padding:13px 16px; border-top:1px solid var(--line); }
         .media-row:hover { background:var(--soft); }
@@ -114,6 +115,10 @@ function createWatchlistView() {
     heading.append(title, open);
     const summary = element("p", "summary", "Loading watchlist…");
     summary.setAttribute("role", "status");
+    const summaryRow = element("div", "summary-row");
+    const preview = element("span", "preview-count");
+    preview.hidden = true;
+    summaryRow.append(summary, preview);
     const message = element("div", "message");
     message.setAttribute("role", "alert");
     const error = element("div", "error");
@@ -133,7 +138,7 @@ function createWatchlistView() {
     expand.hidden = true;
     const privacy = element("span", "", "Saved locally · This page can read displayed titles");
     footer.append(privacy, expand);
-    panel.append(heading, summary, error, notice, message, undo.bar, rows, footer);
+    panel.append(heading, summaryRow, error, notice, message, undo.bar, rows, footer);
     shadow.append(style, panel);
 
     const previewSize = 3;
@@ -176,10 +181,12 @@ function createWatchlistView() {
         const { picker, select } = statusControl();
         setStatus({ picker, select }, media.status);
         select.setAttribute("aria-label", "Watch status for " + media.title + " (" + media.year + ")");
-        const cancel = makeButton("Cancel", "cancel", () => {
+        function dismiss() {
+            if (!connected()) return;
             confirmRemoval(false);
             remove.focus({ preventScroll: true });
-        });
+        }
+        const cancel = makeButton("Cancel", "cancel", dismiss);
         const remove = makeButton("Remove", "remove", () => {
             if (cancel.hidden) {
                 confirmRemoval(true);
@@ -188,14 +195,9 @@ function createWatchlistView() {
             }
             confirmRemoval(false);
             remove.focus({ preventScroll: true });
-            return change(async () => {
-                const removed = await removeMedia(media.id);
-                if (connected()) {
-                    if (removed) undo.offer(removed);
-                    if (snapshot.some(entry => entry.id === media.id)) await refresh();
-                }
-            });
+            return removeEntry();
         });
+        WatchlistControls.bindRemovalEscape(actions, cancel, remove, dismiss);
         function confirmRemoval(value) {
             picker.hidden = value;
             cancel.hidden = !value;
@@ -204,40 +206,61 @@ function createWatchlistView() {
             remove.setAttribute("aria-label", remove.textContent + " — " + media.title);
         }
 
-        async function change(operation) {
+        async function removeEntry() {
             message.replaceChildren();
-            const hadFocus = shadow.activeElement === select;
             select.disabled = remove.disabled = true;
             try {
-                await operation();
+                const removed = await removeMedia(media.id);
+                if (!connected()) return;
+                if (removed) undo.offer(removed);
+                if (snapshot.some(entry => entry.id === media.id)) await refresh();
             } catch (reason) {
-                if (connected()) {
-                    if (reason.code === "MISSING" || lastReadFailed) await refresh();
-                    if (!connected()) return;
-                    message.textContent = WatchlistControls.failureText(reason, "Could not update this title. Try again.");
-                    if (row.isConnected) setStatus({ picker, select }, media.status);
-                }
+                if (!connected()) return;
+                if (reason.code === "MISSING" || lastReadFailed) await refresh();
+                if (connected()) message.textContent = WatchlistControls.failureText(reason,
+                    "Could not update this title. Try again.");
             } finally {
                 select.disabled = remove.disabled = false;
-                if (hadFocus && !shadow.activeElement && document.activeElement === document.body && connected()) {
-                    controls.get(media.id)?.select.focus({ preventScroll: true });
-                }
             }
         }
-        select.addEventListener("change", event => {
+
+        // Keep the native select focused for successive arrow keys. The worker
+        // orders writes. Only the latest edit owns this row's pending display.
+        let pendingStatus = null;
+        select.addEventListener("change", async event => {
             if (select.disabled || picker.hidden || !row.isConnected || !connected()) return;
             if (event.isTrusted === false) {
-                setStatus({ picker, select }, media.status);
+                setStatus({ picker, select }, pendingStatus?.value ?? media.status);
                 return;
             }
             const before = media;
-            const status = select.value;
-            picker.dataset.status = status;
-            return change(async () => {
-                await updateMediaStatus(before.id, status);
-                // Require a fresh snapshot even if the old one matched the selection.
-                if (connected() && (media === before || media.status !== status)) await refresh();
-            });
+            const edit = { value: select.value };
+            const current = () => pendingStatus === edit && row.isConnected && connected();
+            pendingStatus = edit;
+            picker.dataset.status = edit.value;
+            select.setAttribute("aria-busy", "true");
+            remove.disabled = true;
+            message.replaceChildren();
+            try {
+                await updateMediaStatus(before.id, edit.value);
+                // A no-op write may have no notification. Reuse a matching fresh read.
+                if (current() && (media === before || media.status !== edit.value)) await refresh();
+                if (current() && !lastReadFailed) setStatus({ picker, select }, media.status);
+            } catch (reason) {
+                if (!current()) return;
+                // Earlier writes may have succeeded even if this one failed.
+                await refresh();
+                if (current()) {
+                    setStatus({ picker, select }, media.status);
+                    message.textContent = WatchlistControls.failureText(reason, "Could not update this title. Try again.");
+                }
+            } finally {
+                if (pendingStatus === edit) {
+                    pendingStatus = null;
+                    remove.disabled = false;
+                    select.setAttribute("aria-busy", "false");
+                }
+            }
         });
         confirmRemoval(false);
         function update(next) {
@@ -253,7 +276,8 @@ function createWatchlistView() {
                 details.textContent = WatchlistCollection.describe(media);
             }
             if (renamed || !cancel.hidden) confirmRemoval(false);
-            if (old.status !== media.status || select.value !== media.status || picker.dataset.status !== media.status) {
+            if (!pendingStatus && (old.status !== media.status || select.value !== media.status ||
+                picker.dataset.status !== media.status)) {
                 setStatus({ picker, select }, media.status);
             }
         }
@@ -279,6 +303,8 @@ function createWatchlistView() {
         expand.textContent = expanded ? "Collapse watchlist" : "Expand watchlist";
         expand.setAttribute("aria-expanded", String(expanded));
         const visible = expanded ? entries : entries.slice(0, previewSize);
+        preview.hidden = visible.length === entries.length;
+        preview.textContent = preview.hidden ? "" : "Showing " + visible.length + " of " + entries.length;
         // Reuse the controls for the same saved ID. A status edit changes
         // neither membership nor order, so leave the container attached.
         const next = new Map();
@@ -298,7 +324,8 @@ function createWatchlistView() {
             state.append(makeButton("Check again", "retry", refresh));
             rows.replaceChildren(state);
         } else rows.replaceChildren(element("p", "empty",
-            "Search for a movie or TV show, then choose Add to Watchlist to save it here."));
+            "Choose Add to Watchlist on a movie or TV show, or use + Add title on the dashboard. " +
+            "Search for “my watchlist” to return here."));
 
         // Never take focus from Google's search box.
         if (previous) {
@@ -340,6 +367,7 @@ function createWatchlistView() {
     inside.observe(shadow, { childList: true });
     return { connected, place, refresh, destroy() {
         ++renderVersion;
+        unbindTheme?.();
         inside.disconnect();
         host.remove();
     } };

@@ -109,10 +109,11 @@ function removalControls(row, actions) {
         cancel.hidden = confirm.hidden = false;
         cancel.focus({ preventScroll: true });
     });
-    const cancel = button("Cancel", "cancel-remove", () => {
+    function dismiss() {
         reset();
         remove.focus({ preventScroll: true });
-    });
+    }
+    const cancel = button("Cancel", "cancel-remove", dismiss);
     const confirm = button("Remove now", "confirm-remove", () => {
         if (row.busy || confirm.hidden) return;
         const { id, title } = row.entry;
@@ -131,6 +132,7 @@ function removalControls(row, actions) {
     }
     reset();
     Object.assign(row, { remove, confirm, cancel, reset });
+    WatchlistControls.bindRemovalEscape(actions, cancel, confirm, dismiss);
     actions.append(remove, cancel, confirm);
 }
 
@@ -215,7 +217,11 @@ function emptyState() {
             button("Check again", "recheck", refreshWatchlist));
     } else {
         empty.append(element("h2", "", "Your watchlist is empty"),
-            element("p", "", "Search Google for a movie or TV show, then choose Add to Watchlist."));
+            element("p", "", "Search Google for a movie or TV show, then choose Add to Watchlist."),
+            element("p", "", isPopup
+                ? "To add a title manually, use + in the popup."
+                : "To enter a title manually, choose + Add title."),
+            element("p", "", "Search Google for “my watchlist” to see your saved titles."));
     }
     return empty;
 }
@@ -316,6 +322,10 @@ function wireDashboard() {
     cancel.addEventListener("click", () => toggle(false));
     form.addEventListener("keydown", event => {
         if (event.key === "Escape" && !save.disabled) toggle(false);
+    });
+    form.addEventListener("input", () => {
+        error.hidden = true;
+        error.textContent = "";
     });
     form.addEventListener("submit", async event => {
         event.preventDefault();

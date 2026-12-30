@@ -6,6 +6,26 @@ let listView = null;
 let reconcileTimer = null;
 let unsubscribe = null;
 
+// Google can override the OS theme. Sample the page once when mounting each
+// control. Transparent or unfamiliar surfaces fall back to the OS preference.
+function bindGoogleTheme(host) {
+    for (const surface of [document.body, document.documentElement]) {
+        if (!surface) continue;
+        const color = getComputedStyle(surface).backgroundColor;
+        const rgb = color?.match(/^rgb\(\s*(\d+),\s*(\d+),\s*(\d+)\s*\)$/);
+        if (rgb) {
+            const [, r, g, b] = rgb;
+            host.dataset.theme = 299 * r + 587 * g + 114 * b < 128000 ? "dark" : "light";
+            return;
+        }
+    }
+    const preference = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => { host.dataset.theme = preference.matches ? "dark" : "light"; };
+    apply();
+    preference.addEventListener?.("change", apply);
+    return () => preference.removeEventListener?.("change", apply);
+}
+
 // Unrelated searches need the detector for later navigation, but no storage
 // subscription. Keep a single listener only while a watchlist view is active.
 function syncSubscription() {
@@ -36,7 +56,12 @@ function currentPageMatch() {
     const fields = readPanelElements();
     const panel = readPanel(document, fields);
     const match = detectMediaMatch(query, panel, lastAcceptedPanel);
-    if (!match) return null;
+    if (!match) {
+        // A draft has no storage key and must not replace the last complete
+        // panel used to guard against a delayed edition change.
+        const manualTitle = manualMovieTitle(query, panel);
+        return manualTitle ? { manualTitle, fields, snapshot: lastAcceptedPanel } : null;
+    }
     const { media, yearQualified } = match;
     const key = "media:" + generateMediaId(media);
 
