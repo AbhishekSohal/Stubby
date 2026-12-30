@@ -50,9 +50,9 @@ function makeBrowser() {
         }
     };
     const worker = vm.createContext({ chrome, URL, console: logger, fetch:network });
-    const workerFile = manifest.background.service_worker;
+    const workerFile = "tests/plain-worker.js";
     worker.importScripts = (...paths) => paths.forEach(p =>
-        run(path.posix.join(path.posix.dirname(workerFile), p), worker));
+        run(path.posix.join("background", p), worker));
     run(workerFile, worker);
 
     return { db, tabs, errors, messages, chrome, logs, requests, listeners: () => events.size,
@@ -236,7 +236,13 @@ function openPage(chrome, logger, network, query, title, subtitle, { pathname = 
             disconnect() { delete this.target.signal; }
         }
     });
-    for (const script of scripts) run(script, context);
+    // Exercise the post-consent UI with the in-memory repository. The
+    // separate vault suite drives the real production worker and gates.
+    for (const script of scripts) {
+        if (script === "ui/access.js") vm.runInContext("startWatchlistPage()",context);
+        else if (script === "google/access.js") vm.runInContext("startGoogle()",context);
+        else run(script, context);
+    }
     function tick() {
         const fn = pending;
         pending = undefined;

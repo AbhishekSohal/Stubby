@@ -1,11 +1,13 @@
 # Stubby · V1.12 release record
 
+**V1.13 · 0.4.2 · 30 December 2026.** Local testing only. Follow the [current consent and migration instructions](../docs/V1.13.md) and [current package fingerprints](evidence/build.json). The V1.12 material below is historical. Do not use its store text or installed results to sign off this version.
+
 **Owner** — Abhishek Sohal  
 **Decision on 29 December 2026** — Candidate prepared. Hold public release. No exception has been approved.
 
 **30 December 2026 update** — The panel revision includes the UI improvements and same-title navigation fix and remains a local test candidate. Live Google navigation, installed Chrome checks and store review are still open.
 
-Current package **0.3.0** · [27 file fingerprints](evidence/build.json) · [automated results](evidence/panels/matrix.md) · [browser instructions](START-HERE.md)
+Current package **0.3.0** · [27 file fingerprints](evidence/before-vault.json) · [automated results](evidence/panels/matrix.md) · [browser instructions](START-HERE.md)
 
 ## Evidence and decision
 
@@ -23,7 +25,7 @@ Current package **0.3.0** · [27 file fingerprints](evidence/build.json) · [aut
 
 ### Panel retest
 
-The [current build](evidence/build.json) and [earlier UI build](evidence/before-panels.json) both show 0.3.0. Check the fingerprint. Reload the same unpacked folder, then refresh the Google results tabs. Installed results are pending. Record the actual heading and subtitle for any mismatch.
+The [current build](evidence/before-vault.json) and [earlier UI build](evidence/before-panels.json) both show 0.3.0. Check the fingerprint. Reload the same unpacked folder, then refresh the Google results tabs. Installed results are pending. Record the actual heading and subtitle for any mismatch.
 
 1. Search **interstellar**. If already saved, expect one **Added to Watchlist** control. Otherwise expect one Add button.
 2. Search **dune**, then **dune 1**. For a full *Dune: Part One* panel the same saved entry should appear under both queries. Change to **dune 3**. Never offer Part One under that query. Add *Dune: Part Three* once its matching panel appears. Check for two distinct titles on the dashboard.
@@ -32,7 +34,7 @@ The [current build](evidence/build.json) and [earlier UI build](evidence/before-
 
 ### UI retest
 
-Use the [current fingerprint](evidence/build.json) to distinguish this ZIP from the [edition build](evidence/before-ui.json). Both show version 0.3.0. Record the actual results below. The [automated tests](../tests/ui-polish.test.cjs) use simulated inputs.
+Use the [current fingerprint](evidence/before-vault.json) to distinguish this ZIP from the [edition build](evidence/before-ui.json). Both show version 0.3.0. Record the actual results below. The [automated tests](../tests/ui-polish.test.cjs) use simulated inputs.
 
 1. Start empty. Check the name and **+** tooltip in the popup. Follow the manual route. Reject `201x`, correct it to ` 2014 ` with surrounding spaces and save one title. Confirm that the old error clears and the stored year is 2014.
 2. Reopen the dashboard. Check **From your list** on open, **Your selection** after choosing a row and **Tonight’s pick** after pressing Pick for me. Compare the statuses before and after.
@@ -42,7 +44,7 @@ Use the [current fingerprint](evidence/build.json) to distinguish this ZIP from 
 
 ### Same-title navigation
 
-Use unsaved samples. The [sync build](evidence/before-editions.json) and [current build](evidence/build.json) have the same Chrome version. Identify the ZIP by fingerprint. Run `node --test tests/edition-navigation.test.cjs` for deterministic delays. Record installed observations separately.
+Use unsaved samples. The [sync build](evidence/before-editions.json) and [current build](evidence/before-vault.json) have the same Chrome version. Identify the ZIP by fingerprint. Run `node --test tests/edition-navigation.test.cjs` for deterministic delays. Record installed observations separately.
 
 1. On Google, start with **Dune 2021** and search for **Dune** in the same tab. If the same document still shows the 2021 panel, **Use 2021 edition?** must leave the list unchanged. Wait for the new result. If the panel remains at 2021, only **Add 2021 to Watchlist** should save it. Try keyboard activation too.
 2. If the year changes before Add, the old action must no longer save. Use the current action and compare the visible year with the only new dashboard entry. Repeat with **Dune 1984** as the explicit second query. No Add should appear for a conflicting year.
@@ -50,7 +52,7 @@ Use unsaved samples. The [sync build](evidence/before-editions.json) and [curren
 
 ### Synchronization retest
 
-Compare the [prior build](evidence/before-sync.json) with the [current build](evidence/build.json) by fingerprint. Both use 0.3.0 for local testing.
+Compare the [prior build](evidence/before-sync.json) with the [current build](evidence/before-vault.json) by fingerprint. Both use 0.3.0 for local testing.
 
 1. In the popup, dashboard and embedded list, change a sample from To watch to Watching and back. Compare totals, filters and the reopened dashboard.
 2. Remove a sample in the dashboard and the embedded list. Check the row and counts before and after Undo. Move focus to Search during Undo and verify that typing stays there.
@@ -58,7 +60,7 @@ Compare the [prior build](evidence/before-sync.json) with the [current build](ev
 
 ### PR #1 retest
 
-The [original beta](evidence/before-pr1.json) and [its test results](evidence/run/report.json) remain available for comparison. The revision keeps 0.3.0 for local testing. Compare the ZIP fingerprint with the [current record](evidence/build.json) before testing. Use a new build directory if an earlier ZIP is present.
+The [original beta](evidence/before-pr1.json) and [its test results](evidence/run/report.json) remain available for comparison. The revision keeps 0.3.0 for local testing. Compare the ZIP fingerprint with the [current record](evidence/before-vault.json) before testing. Use a new build directory if an earlier ZIP is present.
 
 1. Change a sample title from To watch to Watching, then back to To watch in each view. Reopen the dashboard to check the saved status and totals. The [automated checks](../tests/management.test.cjs) also simulate a missed notification between these selections.
 2. After removing a sample title, activate Undo and immediately focus Search. Check that typing stays in Search. Repeat with keyboard focus left on Undo and check that Dismiss receives focus. Also try another control inside the Google list.
@@ -82,3 +84,7 @@ If data is lost, titles are exposed unexpectedly, or a core save or retrieval pa
 | | | | | |
 
 **No tester results have been entered.** Empty rows indicate missing evidence. An upload, store review and a publicly available build are distinct outcomes.
+
+## V1.13 · Local verification record
+
+0.4.2 retains the V1.12 record format and requires explicit Google opt-in. Tests of 0.4.0 do not cover this build. Review [the changed assumptions and upgrade procedure](../docs/V1.13.md). The [production-worker tests](../tests/vault.test.cjs) use simulated Chrome APIs. Release remains on hold for installed consent and migration checks, live searches, timings, external feedback, storage and privacy review, support and store assets. No publisher approval, tag or publication is implied.

@@ -1,5 +1,7 @@
 # Stubby · Chrome Web Store draft
 
+**V1.13 · 0.4.2 · 30 December 2026.** Local testing only. Follow the [current consent and migration instructions](../docs/V1.13.md) and [current package fingerprints](evidence/build.json). The V1.12 material below is historical. Do not use its store text or installed results to sign off this version.
+
 **Decision on 29 December 2026 · Hold submission.** Review the exact build, policy, support contact and screenshots with the publisher. No live listing, legal clearance, account verification or reviewer approval is claimed.
 
 ## Proposed listing

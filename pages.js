@@ -404,24 +404,26 @@ function wirePopup() {
     add.addEventListener("click", () => launch(add, "dashboard.html#add"));
 }
 
-for (const [status, id] of Object.entries(tabs)) {
-    byId(id).addEventListener("click", () => {
-        filters.status = status;
-        render();
+function startWatchlistPage() {
+    for (const [status, id] of Object.entries(tabs)) {
+        byId(id).addEventListener("click", () => {
+            filters.status = status;
+            render();
+        });
+    }
+    retry.addEventListener("click", async () => {
+        if (retry.getAttribute("aria-disabled") === "true") return;
+        retry.setAttribute("aria-disabled", "true");
+        retry.textContent = "Retrying…";
+        await refreshWatchlist();
+        retry.textContent = "Retry";
+        retry.setAttribute("aria-disabled", "false");
     });
+    if (isPopup) wirePopup();
+    else wireDashboard();
+    subscribeWatchlistChanges(refreshWatchlist);
+    window.addEventListener("pageshow", event => {
+        if (event.persisted) refreshWatchlist();
+    });
+    refreshWatchlist();
 }
-retry.addEventListener("click", async () => {
-    if (retry.getAttribute("aria-disabled") === "true") return;
-    retry.setAttribute("aria-disabled", "true");
-    retry.textContent = "Retrying…";
-    await refreshWatchlist();
-    retry.textContent = "Retry";
-    retry.setAttribute("aria-disabled", "false");
-});
-if (isPopup) wirePopup();
-else wireDashboard();
-subscribeWatchlistChanges(refreshWatchlist);
-window.addEventListener("pageshow", event => {
-    if (event.persisted) refreshWatchlist();
-});
-refreshWatchlist();

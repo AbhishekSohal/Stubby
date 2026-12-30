@@ -34,9 +34,10 @@ function syncSubscription() {
         unsubscribe = null;
     } else if (!unsubscribe) {
         unsubscribe = subscribeWatchlistChanges(keys => {
+            if (!running) return;
             if (getSearchQuery() !== activeQuery) return scheduleReconcile();
             if (listView) return listView.refresh();
-            if (action && keys.includes(action.key)) return action.refresh();
+            if (action && (keys.includes("*") || keys.includes(action.key))) return action.refresh();
         });
     }
 }
@@ -51,6 +52,7 @@ function clearInjectedUI() {
 // The same check runs before rendering and immediately before a save.
 // Only reconciliation commits the snapshot. A stale click cannot change it.
 function currentPageMatch() {
+    if (!running) return;
     const query = getSearchQuery();
     if (query !== activeQuery || !query.trim() || isWatchlistQuery(query)) return null;
     const fields = readPanelElements();
@@ -73,6 +75,7 @@ function currentPageMatch() {
 }
 
 function reconcilePage() {
+    if (!running) return;
     try { reconcileView(); }
     finally { syncSubscription(); }
 }
@@ -110,6 +113,7 @@ function reconcileView() {
 
 // Coalesce mutations so a single results update does not create many buttons.
 function scheduleReconcile() {
+    if (!running) return;
     if (reconcileTimer !== null) return;
     reconcileTimer = setTimeout(() => {
         reconcileTimer = null;
@@ -128,26 +132,43 @@ function onPageMutations(records) {
     scheduleReconcile();
 }
 
-const observer = new MutationObserver(onPageMutations);
-observer.observe(document.documentElement, {
-    childList: true,
-    subtree: true,
-    characterData: true,
-    attributes: true,
-    attributeFilter: ["data-attrid", "hidden", "aria-hidden", "role"]
-});
-
-window.addEventListener("popstate", scheduleReconcile);
-window.addEventListener("resize", () => action?.place());
-window.addEventListener("pageshow", event => {
-    if (!event.persisted) return;
+let running = false;
+let observer;
+let poll;
+function resizeAction() { action?.place(); }
+function resumeGoogle(event) {
+    if (!running || !event.persisted) return;
     const previous = action || listView;
     reconcilePage();
-    // A newly created view already requested its initial read.
     if (previous && previous === (action || listView)) previous.refresh();
-});
-setInterval(() => {
-    if (getSearchQuery() !== activeQuery) scheduleReconcile();
-}, 500);
-
-reconcilePage();
+}
+function startGoogle() {
+    if (running) return;
+    running = true;
+    observer = new MutationObserver(onPageMutations);
+    observer.observe(document.documentElement, {
+        childList: true, subtree: true, characterData: true, attributes: true,
+        attributeFilter: ["data-attrid", "hidden", "aria-hidden", "role"]
+    });
+    window.addEventListener("popstate", scheduleReconcile);
+    window.addEventListener("resize", resizeAction);
+    window.addEventListener("pageshow", resumeGoogle);
+    poll = setInterval(() => {
+        if (running && getSearchQuery() !== activeQuery) scheduleReconcile();
+    }, 500);
+    reconcilePage();
+}
+function stopGoogle() {
+    if (!running) return;
+    running = false;
+    observer.disconnect();
+    clearInterval(poll);
+    clearTimeout(reconcileTimer);
+    reconcileTimer = null;
+    window.removeEventListener("popstate", scheduleReconcile);
+    window.removeEventListener("resize", resizeAction);
+    window.removeEventListener("pageshow", resumeGoogle);
+    clearInjectedUI();
+    syncSubscription();
+    activeQuery = lastAcceptedPanel = null;
+}

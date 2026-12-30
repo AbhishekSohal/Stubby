@@ -1,6 +1,6 @@
-# Stubby V1.12 · Chrome checks
+# Stubby V1.13 · Chrome checks
 
-This diagnostic kit uses a different name and test pages. Use the clean beta separately for the actual icon, privacy page, layout and store screenshots. Before loading either build, review how Stubby processes Google queries and the matching panel locally, saves titles and statuses in this profile and exposes entries shown in Google to the page. Proceed only if you agree. Use synthetic data.
+Only use synthetic records. The diagnostic kit keeps its sample reference in readable localStorage to compare migration. This diagnostic kit uses a different name and test pages. Use the clean beta separately for the actual icon, privacy page, layout and store screenshots. Before loading either build, review how Stubby processes Google queries and the matching panel locally, saves titles and statuses in this profile and exposes entries shown in Google to the page. Proceed only if you agree. Use synthetic data.
 
 Use **two temporary, unsigned Chrome profiles** for this exercise. Keep your everyday extension and the earlier Performance Lab untouched. All test titles are synthetic. The test refuses to seed occupied storage, and never clears any list.
 
@@ -9,15 +9,15 @@ Use **two temporary, unsigned Chrome profiles** for this exercise. Keep your eve
 1. Extract the archive. Make a new empty folder named **Watchlist-QA** outside your project. Copy the **contents** of **01-original** into it. You should see manifest.json directly inside Watchlist-QA.
 2. In the first test profile, go to **chrome://extensions**, enable Developer mode and **Load unpacked** from **Watchlist-QA**. Open **Details → Extension options** on **Watchlist QA Original**. Click **Save 20 sample titles** once and wait for PASS.
 3. Close the options tab. Copy the **contents** of **02-candidate** into that same Watchlist-QA folder, replacing matching files. Click **Reload** on the existing extension. Keep its path, ID and profile. Its name should become **Watchlist QA Candidate**.
-4. Reopen **Extension options** and click **Compare 20 titles**. The page briefly opens the dashboard and popup layout in the same tab. Check for PASS. It verifies every stored field, the rendered order, statuses, filters and the three newest entries.
+4. Open the candidate popup. Choose **Use Stubby without Google**. Once 20 sample titles are available, reopen **Extension options** and click **Compare 20 titles**. The page briefly opens the dashboard and popup layout in the same tab. Check for PASS. It verifies every stored field, the rendered order, statuses, filters and the three newest entries.
 5. Fully exit Chrome, then reopen profile A. In Extension options click **Compare 20 titles** again. Expect a new-session PASS. Save the JSON report. A session marker rejects a repeated click in the same session. A reload can also reset this marker, so record that you actually exited.
 6. With the network off, open the toolbar popup and dashboard, change a sample's status and reopen both. Check the updated status. Do this after the comparison because a status edit changes the reference data. Restore networking.
 
 ## Profile B · Clean installation and profile isolation
 
 1. Keep the sample titles in A. In a second empty test profile load the **same upgraded Watchlist-QA directory** through chrome://extensions. Confirm the same extension ID and the candidate name. Keep this profile separate from A.
-2. Open Extension options and click **Test a clean install** once. Expect PASS for zero initial records, rejection of an invalid year, a successful save with spaces around 2014, all three flipboard labels, a popup edit and a reopened dashboard. Save this profile's JSON. Revisit A to confirm its original collection is separate.
-3. Follow the live Google checks below in B. Test the toolbar popup itself, beyond the popup layout already exercised as a tab.
+2. Open the candidate popup and choose **Use Stubby without Google**. Open Extension options and click **Test a clean install** once. Expect PASS for zero initial records, rejection of an invalid year, a successful save with spaces around 2014, all three flipboard labels, a popup edit and a reopened dashboard. Save this profile's JSON. Revisit A to confirm its original collection is separate.
+3. Enable Google Search integration in dashboard settings, then follow the live Google checks below in B. Test the toolbar popup itself, beyond the popup layout already exercised as a tab.
 
 ## Short live pass
 

@@ -1,5 +1,7 @@
 # High-level design · One profile, three views
 
+**V1.13 · 0.4.2.** See the [consent and upgrade guide](V1.13.md). Google integration starts off. Readable local records remain the default. This supersedes the experimental 0.4.0 design.
+
 [Overview](../README.md) · [Code walkthrough](LLD.md) · [Record format](DATA-MODEL.md) · [Decision register](ADR.md)
 
 **Design question** — How can a title saved on Google appear in an open dashboard while the toolbar popup is closed?

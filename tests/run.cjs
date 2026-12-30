@@ -58,7 +58,7 @@ function srsIDs(srs) {
 module.exports={tags,collect,catalogue,srsIDs};
 if(require.main===module) {
     out=fs.mkdtempSync(path.join(root,"regression-"));
-    console.log("V1.12 · Running unit and integration suites on disposable data…");
+    console.log("V1.13 · Running unit and integration suites on disposable data…");
     const raw=execute("suite",["--test","--test-concurrency=2","--test-reporter=tap",...files]);
     const rows=catalogue();
     const {cases,mapping}=collect(raw,rows);
@@ -82,12 +82,12 @@ if(require.main===module) {
     execute("lesson",["tests/learn-v1.10.cjs"]);
     const smokeCount=(smoke.match(/^PASS /gm)||[]).length;
     const ok=complete && smokeCount===4 && groups.every(g=>g.pass);
-    const result={stage:"V1.12",node:process.version,platform:process.platform,arch:process.arch,
+    const result={stage:"V1.13",node:process.version,platform:process.platform,arch:process.arch,
         runtime:runtime(),automated:ok?"PASS":"FAIL",chrome:"Separate installed checks required",
         suites:files,groups,tests:cases.length,passed,smokeCount,requirementsWithPassingTests:green,
         validCatalogue:scope,excluded:["T-036","T-037"],mapping,cases};
     save("report.json",JSON.stringify(result,null,2)+"\n");
-    const md=["# V1.12 · Automated test evidence","",
+    const md=["# V1.13 · Automated test evidence","",
         "Node "+process.version+" · "+process.platform+" "+process.arch+" · **"+result.automated+"**","",
         passed+" of "+cases.length+" test cases and "+smokeCount+" smoke groups passed. See report.json for runtime file fingerprints and all test names.","",
         "Each row records the linked automated subset. Installed acceptance, keyboard checks and live Google behavior require separate evidence. T-036 and T-037 belong to later versions.","",

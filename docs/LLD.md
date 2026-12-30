@@ -1,5 +1,7 @@
 # Low-level design · Follow a save
 
+**V1.13 · 0.4.2.** See the [consent and upgrade guide](V1.13.md). Google integration starts off. Readable local records remain the default. This supersedes the experimental 0.4.0 design.
+
 [Component map](HLD.md) · [Record format](DATA-MODEL.md) · [Checks and limitations](REVIEW.md)
 
 Start with the question **Where is The Bear actually saved?** The button calls a client function. The line that persists the record lives in [ChromeWatchlistRepository.save](../repositories/chrome-watchlist-repository.js).
@@ -64,7 +66,9 @@ The manual form uses `WatchlistCollection.manualInput` and then the same `saveMe
 
 ## Worker message contract
 
-Every request has `channel: "watchlist"` and an `action`. The table lists the additional top-level fields. The reply is `{ ok: true, result }` or `{ ok: false, code }` for a recognized channel from this extension. A dash means no additional fields. The **Title page** column describes a single Google title result. **Embedded** is the saved-list query.
+Popup and dashboard send `{channel:"watchlist", action:"LIST"}` without a ticket. Google content scripts first send `{channel:"access", action:"CHECK"}` and receive the current grant in `result` only if enabled. Every Google watchlist command includes the top-level `ticket`, for example `{channel:"watchlist", action:"LIST", ticket:sessionTicket}` on the embedded list. Missing or stale grants return `FORBIDDEN`. The worker also checks sender and action. Only extension views can send access actions `STATE`, `GOOGLE` with a boolean `enabled` (initial welcome decisions include `initial: true` and cannot override an existing choice), or `CONVERT` with the old phrase and explicit acceptance.
+
+Every watchlist request has `channel: "watchlist"` and an `action`. The table lists the additional top-level fields. The reply is `{ ok: true, result }` or `{ ok: false, code }` for a recognized channel from this extension. A dash means no additional fields. The **Title page** column describes a single Google title result. **Embedded** is the saved-list query.
 
 | Action | Extra fields | Title page | Embedded | Popup | Dashboard | Success value |
 |---|---|---|---|---|---|---|

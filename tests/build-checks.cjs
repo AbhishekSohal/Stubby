@@ -33,5 +33,5 @@ function build(out){
     }
     return out;
 }
-if(require.main===module) console.log(build(path.resolve(process.argv[2]||"../Stubby-V1.12-Chrome-Checks")));
+if(require.main===module) console.log(build(path.resolve(process.argv[2]||"../Stubby-V1.13-Chrome-Checks")));
 module.exports={build};

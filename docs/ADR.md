@@ -1,6 +1,8 @@
 # Watchlist · Architecture Decision Records
 
-**Baseline 1.0 · 21 December 2026 · Current work V1.12 · Amendment B · 29 December 2026 · Owner Abhishek Sohal**
+**V1.13 · 0.4.2.** See the [consent and upgrade guide](V1.13.md). Google integration starts off. Readable local records remain the default. This supersedes the experimental 0.4.0 design.
+
+**Baseline 1.0 · 21 December 2026 · Current work V1.13 · Amendment C · 30 December 2026 · Owner Abhishek Sohal**
 
 [Requirements](SRS.md) · [Traceability and tests](RTM.md) · [Architecture decisions](ADR.md) · [Current build](../README.md) · [Documentation review](REVIEW.md) · [Beta release](../release/SIGNOFF.md)
 
@@ -423,7 +425,7 @@ In V2.7 we propose to pass a saved ID to the page, reload the current record, an
 
 **Decision.** The owner chose Stubby as the extension name. Keep the existing "my watchlist" query, 35mm Cinema interface and three view roles. Chrome tracks the beta as 0.3.0, above the 0.2.0 development build. Use a runtime-only ZIP, a separate source archive and a generator for separate diagnostic copies. The same domain, worker, repository, manifest permissions and Google scripts continue to run. The visible disclosure and static policy use local resources.
 
-**Reason.** Copying the repository into a release would ship test fixtures, internal notes and developer material. An explicit file list makes release contents reviewable. The [builder](../tools/release.py) fixes ZIP ordering, metadata and timestamps, reopens the archive and checks the files against the source and [record](../release/evidence/build.json). The documentation checker now compares against the V1.12 record. The beta test checks the original V1.12 record against the archived V1.10 baseline carried through V1.11, limits the PR #1 changes to the three reviewed UI scripts and checks every current runtime file against its recorded fingerprint.
+**Reason.** Copying the repository into a release would ship test fixtures, internal notes and developer material. An explicit file list makes release contents reviewable. The [builder](../tools/release.py) fixes ZIP ordering, metadata and timestamps, reopens the archive and checks the files against the source and [record](../release/evidence/before-vault.json). The documentation checker now compares against the V1.12 record. The beta test checks the original V1.12 record against the archived V1.10 baseline carried through V1.11, limits the PR #1 changes to the three reviewed UI scripts and checks every current runtime file against its recorded fingerprint.
 
 **Trade-off.** Every new resource needs an explicit packaging review. A fingerprint establishes byte equality against a trusted record. It cannot validate actual Chrome behavior. The clean build still requires a separate trial because the guided kit contains an options page and instrumentation. Keep old records unchanged and capture a new receipt whenever the build changes.
 
@@ -474,3 +476,9 @@ The two Google views use static shadow styles and a light or dark attribute. At 
 For an exact title with only a Movie or Film label, offer an empty year input. A user-supplied year completes the existing manual movie command. Never extract the year from a generated summary, trailer, query or current date. Read the live panel again on activation and reject a changed panel. Keep the draft in the active control only.
 
 **Trade-off.** The user must check the year before saving. Repeating a valid save with the same title, type and year preserves the record and its status. Older records under different title text keep their existing IDs. See the [panel tests](../tests/panel-variants.test.cjs).
+
+## ADR-13 · Local access and persistent Google consent
+
+**30 December 2026 · Candidate 0.4.2.** Preserve one readable record per title. An obligatory unlock interrupted the quick-save flow and introduced a lost-passphrase recovery problem. Users of the experimental vault must authorize a one-time conversion to readable storage. V1 offers no protection against someone with access to the Chrome profile.
+
+Enable Google Search only on explicit opt-in and remember the choice locally. A new grant identifier rejects stale actions after revocation and re-enabling. The worker separately checks the sender and allowed operation. This preference does not remove Chrome site permissions. Revisit account authentication in V3.4. See [risks and tests](V1.13.md).

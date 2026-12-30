@@ -9,9 +9,10 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "Stubby-V1.12-Beta.zip"
-VERSION = "0.3.0"
+NAME = "Stubby-V1.13-Beta.zip"
+VERSION = "0.4.2"
 FILES = (
+    "background/vault.js", "background/commands.js", "google/access.js", "ui/access.js",
     "manifest.json", "popup.html", "dashboard.html", "pages.css", "pages.js",
     "privacy.html", "privacy.css", "storage.js", "content.js",
     "background/message-policy.js", "background/serial-queue.js", "background/service-worker.js",
@@ -84,7 +85,7 @@ def verify(data, bundle):
 
 
 def record(bundle, data):
-    return {"stage": "V1.12", "name": "Stubby", "manifestVersion": VERSION, "archive": NAME,
+    return {"stage": "V1.13", "name": "Stubby", "manifestVersion": VERSION, "archive": NAME,
             "sha256": sha(data), "runtime": {k: sha(v) for k, v in sorted(bundle.items())}}
 
 

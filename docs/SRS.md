@@ -1,6 +1,8 @@
 # Watchlist · Software Requirements Specification
 
-**Baseline 1.0 · 21 December 2026 · Current work V1.12 · Amendment B · 29 December 2026 · Owner Abhishek Sohal**
+**V1.13 · 0.4.2.** See the [consent and upgrade guide](V1.13.md). Google integration starts off. Readable local records remain the default. This supersedes the experimental 0.4.0 design.
+
+**Baseline 1.0 · 21 December 2026 · Current work V1.13 · Amendment C · 30 December 2026 · Owner Abhishek Sohal**
 
 [Requirements](SRS.md) · [Traceability and tests](RTM.md) · [Architecture decisions](ADR.md) · [Current build](../README.md) · [Documentation review](REVIEW.md) · [Beta release](../release/SIGNOFF.md)
 
@@ -406,3 +408,11 @@ See [UI verification](RTM.md#e-v112-verification) and the [installed checklist](
 
 - **FR-01.3, FR-01.7 and FR-02.7.** When a complete movie heading ends in Part and a positive number, allow the same number in digits with or without Part. Support the English forms one through ten. Only Part One allows the base title alone. Keep the full panel title for display and identity. Apply the existing checks for qualifiers, mismatched parts and delayed panel updates.
 - **ADD-01 and FR-01.7.** A single matching title and a subtitle consisting only of Movie or Film can open manual year entry below the panel. Match the full normalized title with an optional movie or film qualifier. Start with a blank year. Validate the year as in the dashboard, recheck the live panel and require explicit activation before saving. Do not infer a year from other page text. Complete panels keep the standard flow. Hidden, conflicting or incomplete fields without this explicit label offer no action.
+
+### V1.13 · Local privacy amendment · 0.4.2
+
+- **CONSENT-13** · Google defaults off. Require an explicit opt-in before reading queries or panels. Remember it across restarts. Ask once on first open and permit withdrawal in dashboard settings. Stop scans and remove controls on withdrawal.
+- **STORE-13** · Fresh and V1.12 profiles must allow immediate offline use without credentials. Preserve readable records and disclose the lack of encryption. Reject stale Google commands.
+- **MIGRATE-13** · Only an existing 0.4.0 vault requires conversion. Ask for the original phrase and explicit consent. Verify the readable copy before removing the vault. Preserve unrelated records and stop on conflicts.
+
+These checks supplement the original 57 automated V1 mappings.

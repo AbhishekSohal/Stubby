@@ -167,7 +167,7 @@
     if(history().length) message(history().at(-1).result+" · "+history().at(-1).check);
     for(const id of ["seed","clean","compare"]) get(id).onclick=()=>start(id);
     get("export").onclick=()=>{
-        const data={stage:"V1.12",userAgent:navigator.userAgent,platform:navigator.platform,
+        const data={stage:"V1.13",userAgent:navigator.userAgent,platform:navigator.platform,
             events:history(),note:"Only the owner can confirm separate profiles, full exit, Chrome channel and live searches."};
         const link=document.createElement("a");
         link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));

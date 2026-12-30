@@ -1,5 +1,7 @@
 # V1.11 · Documentation review and open items
 
+**V1.13 · 0.4.2.** See the [consent and upgrade guide](V1.13.md). Google integration starts off. Readable local records remain the default. This supersedes the experimental 0.4.0 design.
+
 This is the historical V1.11 review. See the [current V1.12 record](../release/SIGNOFF.md) for the new candidate.
 
 **29 December 2026 · Engineering review · Owner Abhishek Sohal**
