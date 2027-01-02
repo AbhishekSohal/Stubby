@@ -239,8 +239,7 @@ button.media-title:hover { text-decoration:underline; text-decoration-color:var(
     .cell::after { display:none; }
 }
 
-/* Keep the search disclosure visible before any scrolling list. */
-/* The same consent form works in a 340px popup and on the dashboard. */
+/* Keep consent visible above the list, even in the 340px popup. */
 #access { margin:auto; padding:20px; max-width:31rem; font-size:13px; }
 .dashboard #access { margin:7vh auto; border:1px solid var(--line); border-radius:8px; background:var(--paper); padding:clamp(18px,4vw,34px); font-size:15px; }
 #access h1 { margin:6px 0 14px; font:400 30px/1.1 var(--serif); }

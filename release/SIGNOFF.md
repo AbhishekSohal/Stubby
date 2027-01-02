@@ -5,7 +5,7 @@
 | Evidence | Result as of 2 January 2027 |
 |---|---|
 | Source | [PR #7](https://github.com/AbhishekSohal/Stubby/pull/7) merged at [`c33a285`](https://github.com/AbhishekSohal/Stubby/commit/c33a285524e50855baa7f58187cddb27d7249244). GitHub showed successful CI. |
-| Build | [31 runtime fingerprints](evidence/build.json) matched the local 0.4.2 package. Its SHA-256 is `d4584cb086e9e422cc5826eee6a0215edb5f660e108eae1248b24b8e914abb76`. This identifies the local ZIP only. |
+| Build | [31 runtime fingerprints](evidence/store-0.4.2.json) matched the local 0.4.2 package. Its SHA-256 is `d4584cb086e9e422cc5826eee6a0215edb5f660e108eae1248b24b8e914abb76`. This identifies the local ZIP only. |
 | Automated checks | 226 cases, four smoke groups and 28 documented command combinations passed locally. |
 | V1.9 and final manual checks | Owner confirmed completion on 31 December. Individual timing and manual logs were not independently captured here. |
 | Public listing | [Listing details](STORE.md) checked separately from installation. |

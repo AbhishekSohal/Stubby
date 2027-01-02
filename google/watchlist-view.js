@@ -1,5 +1,4 @@
-// The embedded list lives in its own shadow root. Only the extension's
-// container is moved or removed. Google's result nodes are never replaced.
+// Move only the shadow host so Google's results stay intact.
 function createWatchlistView() {
     const host = document.createElement("section");
     host.id = "watchlist-container";
@@ -305,8 +304,7 @@ function createWatchlistView() {
         const visible = expanded ? entries : entries.slice(0, previewSize);
         preview.hidden = visible.length === entries.length;
         preview.textContent = preview.hidden ? "" : "Showing " + visible.length + " of " + entries.length;
-        // Reuse the controls for the same saved ID. A status edit changes
-        // neither membership nor order, so leave the container attached.
+        // Status edits preserve order. Reuse the controls to keep keyboard focus.
         const next = new Map();
         let reorder = visible.length !== old.length;
         for (const entry of visible) {

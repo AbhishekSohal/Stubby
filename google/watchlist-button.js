@@ -98,8 +98,7 @@ function createWatchlistAction({ media, fields, key, confirmYear, manualTitle })
     let readVersion = 0;
     let refreshAfterSave = false;
 
-    // Insert a sibling. Adding text inside Google's heading would change the
-    // detected title. If a row is crowded, use the space below the metadata.
+    // Keep the button outside the heading so its label cannot become part of the title.
     function place() {
         const row = title.parentElement;
         if (!row || !header.isConnected) return;
@@ -115,8 +114,7 @@ function createWatchlistAction({ media, fields, key, confirmYear, manualTitle })
             host.dataset.layout = "beside";
             host.style.marginInlineStart = (spacing - gap) + "px";
             if (title.nextElementSibling !== host) title.after(host);
-            // The header can be narrower than the column, e.g. when Google
-            // adds more controls. Check the actual layout after inserting.
+            // Google's own controls can narrow the header. Measure after insertion.
             if (row.scrollWidth <= row.clientWidth + 1 &&
                 title.scrollWidth <= title.clientWidth + 1) return;
         }
@@ -215,13 +213,11 @@ function createWatchlistAction({ media, fields, key, confirmYear, manualTitle })
         ++readVersion;
         display("saving");
         try {
-            // false means another tab already saved this ID. Either outcome
-            // now refers to an existing entry. Never reset its watch status.
+            // Another tab may have saved this title first. Preserve its watch status.
             await saveMedia(current.media ?? selected);
             if (live()) display("saved");
         } catch (error) {
-            // If the reply was lost the write might already have happened.
-            // Check before offering Add again.
+            // A missing reply does not mean the write failed.
             if (live()) {
                 if (error.code === "UNAVAILABLE") display("connectionError");
                 else if (error.code === "UNREADABLE") display("recordError");

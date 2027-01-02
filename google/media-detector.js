@@ -14,14 +14,13 @@ function cleanPanelText(text) {
     return text.replace(/[\u200b\u200e\u200f]/g, "").replace(/\s+/g, " ").trim();
 }
 
-// Google can wrap the title and subtitle separately. On both observed
-// headers their first common container was three parent links up each side.
+// Both observed Google layouts wrap each field up to three levels below the shared header.
 function sharedMediaHeader(title, subtitle) {
     function nearbyContainers(field) {
         const containers = [];
         let parent = field.parentElement;
         while (parent && containers.length < 3) {
-            // Never pair fields just because they belong to the same results page.
+            // Stop before unrelated results can share an ancestor.
             if (parent.matches('html, body, main, [role="main"], #search, #rso, #center_col')) break;
             containers.push(parent);
             // Both fields may share a section, but cannot cross into another one.
@@ -66,8 +65,7 @@ function isMovieRuntime(text) {
     return /^[1-9]\d?\s*(?:h|hrs?|hours?)(?:\s*[0-5]?\d\s*(?:m|mins?|minutes?))?$/i.test(text);
 }
 
-// A duration can also describe a workshop or an album. Require film evidence
-// before accepting a runtime. A season count is itself a strong TV signal.
+// Albums and workshops have durations too. Require film evidence for runtimes.
 const mediaGenres = new Set([
     "documentary", "fantasy", "science fiction", "mystery",
     "action", "adventure", "animation", "anime", "biography", "biopic",
@@ -89,8 +87,7 @@ function matchesCategory(label, types) {
     );
 }
 
-// Pure function. One supported English metadata row produces one candidate
-// or null. Do not guess a missing field from the search or descriptive text.
+// Reject incomplete metadata instead of guessing from the query or description.
 function parseMediaPanel(panel) {
     if (!panel?.title || !panel.subtitle) return null;
     // Middle dot, bullet and Google's visually similar hyphenation point.
