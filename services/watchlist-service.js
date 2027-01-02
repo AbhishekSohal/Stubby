@@ -13,8 +13,7 @@ class WatchlistService {
             const entry = this.media.read(raw);
             if (id === entry.id) return entry;
         } catch (error) {
-            // Only validation failures are bad records. An unexpected program
-            // error must fail the read rather than silently hiding every row.
+            // Skip malformed records only. Propagate unexpected errors.
             if (!(error instanceof TypeError)) throw error;
         }
         throw Object.assign(new Error("Unreadable saved entry"), { code: "UNREADABLE" });
@@ -40,8 +39,7 @@ class WatchlistService {
     }
 
     async listWithDiagnostics() {
-        // A rejected read must propagate. Only an individual invalid record
-        // can be skipped, and callers must know the snapshot is incomplete.
+        // Report partial results for invalid records. A failed storage read must reject.
         const rows = await this.repository.list();
         const entries = [];
         let skipped = 0;

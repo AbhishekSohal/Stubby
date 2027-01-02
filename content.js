@@ -1,4 +1,3 @@
-// Own the current route and exactly one Google view. The worker owns storage.
 let activeQuery = null;
 let lastAcceptedPanel = null;
 let action = null;
@@ -6,8 +5,7 @@ let listView = null;
 let reconcileTimer = null;
 let unsubscribe = null;
 
-// Google can override the OS theme. Sample the page once when mounting each
-// control. Transparent or unfamiliar surfaces fall back to the OS preference.
+// Google can override the OS theme. Use the page color when available.
 function bindGoogleTheme(host) {
     for (const surface of [document.body, document.documentElement]) {
         if (!surface) continue;
@@ -26,8 +24,7 @@ function bindGoogleTheme(host) {
     return () => preference.removeEventListener?.("change", apply);
 }
 
-// Unrelated searches need the detector for later navigation, but no storage
-// subscription. Keep a single listener only while a watchlist view is active.
+// Keep detecting navigation, but subscribe only while a button or list is active.
 function syncSubscription() {
     if (!action && !listView) {
         unsubscribe?.();
@@ -111,7 +108,7 @@ function reconcileView() {
     }
 }
 
-// Coalesce mutations so a single results update does not create many buttons.
+// Batch DOM mutations from the same results update.
 function scheduleReconcile() {
     if (!running) return;
     if (reconcileTimer !== null) return;
@@ -121,8 +118,7 @@ function scheduleReconcile() {
     }, 150);
 }
 
-// A text node in a result snippet cannot create or detach a panel. Keep
-// structural, visibility and routing changes conservative, including mixed batches.
+// Skip a batch only if the query is unchanged and all text edits are outside media fields.
 function onPageMutations(records) {
     if (reconcileTimer !== null) return;
     if (records?.length && activeQuery === getSearchQuery() && records.every(record =>

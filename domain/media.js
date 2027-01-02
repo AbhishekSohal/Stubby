@@ -1,4 +1,3 @@
-// V1.2 standalone domain rules. No DOM, storage access or writes.
 const WatchlistMedia = (() => {
     const statuses = ["plan_to_watch", "watching", "watched"];
 

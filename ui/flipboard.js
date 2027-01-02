@@ -1,5 +1,4 @@
-// The dashboard supplies an already filtered, ordered list. This component
-// owns only the selection and display. It never writes a watch status.
+// The dashboard filters and orders titles. Picking one leaves its watch status unchanged.
 function createFlipboard(onSelect) {
     const get = id => document.getElementById(id);
     const display = get("letters");

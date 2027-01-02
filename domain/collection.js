@@ -33,7 +33,7 @@ const WatchlistCollection = (() => {
         return [entry.year, tv ? "TV Show" : "Movie", extra].filter(Boolean).join(" · ");
     }
 
-    // V1 strategy. Inject a number source in tests. V4 can provide a different chooser.
+    // Avoid repeating the current pick when another unwatched title is available.
     function pickUnwatched(entries, currentId, random = Math.random) {
         const eligible = entries.filter(entry => entry.status !== "watched");
         if (eligible.length < 2) return eligible[0] || null;

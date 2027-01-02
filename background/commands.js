@@ -1,4 +1,3 @@
-// Common command handling, independent of how records are protected.
 async function dispatch(message, area) {
     const repository = new ChromeWatchlistRepository(area);
     const watchlistService = new WatchlistService(repository, WatchlistMedia);
@@ -7,8 +6,7 @@ async function dispatch(message, area) {
         case "ADD": return watchlistService.add(message.media);
         case "LIST": {
             const { entries, skipped } = await watchlistService.listWithDiagnostics();
-            // A legacy record can have other fields. Keep them in storage,
-            // but never include them in the normal list delivered to a view.
+            // Keep extra legacy fields in storage and expose only the fields the views need.
             const visible = entries.map(({ id, title, type, year, duration, seasons,
                 status, dateAdded, updatedAt, watchedAt, schemaVersion }) => ({
                 id, title, type, year, duration, seasons, status, dateAdded, updatedAt, watchedAt, schemaVersion

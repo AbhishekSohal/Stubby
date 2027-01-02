@@ -1,5 +1,4 @@
-// Browser-facing client. Keep known failure codes distinct from arbitrary
-// exception messages, which can contain private data.
+// Expose known error codes only. Raw exceptions can contain private data.
 let sessionTicket = null;
 const watchlistFailures = Object.freeze({
     UNKNOWN: "Unknown watchlist command.",
@@ -66,7 +65,6 @@ async function getWatchlistSnapshot() {
     }
 }
 
-// Preserve the V1.3 array interface for callers that need only valid entries.
 async function getWatchlist() {
     return (await getWatchlistSnapshot()).entries;
 }

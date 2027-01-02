@@ -1,5 +1,4 @@
-// Shared popup and dashboard controller. The snapshot is replaced only by a
-// successful LIST reply. Search, sort, filters and picks are local view state.
+// Only a successful LIST replaces the snapshot. Filters and picks stay local to each view.
 const isPopup = document.body.dataset.page === "popup";
 const POPUP_PREVIEW_SIZE = 3;
 const { element, statusControl, setStatus, button } = WatchlistControls;
@@ -54,8 +53,7 @@ function report(text) {
     message.hidden = !text;
 }
 
-// Only the previous and new selections change, even on a long list.
-// Keep the row reference so a rebuilt row with the same ID is highlighted.
+// A rebuilt row can have the same ID but a different element.
 let highlighted = null;
 function highlight(id) {
     const next = rows.get(id) || null;
@@ -182,8 +180,7 @@ function updateRow(row, entry) {
     }
     const previous = row.entry;
     row.entry = entry;
-    // A fresh LIST materializes new objects. Compare displayed values, not
-    // object identity, before touching text, labels and the native select.
+    // LIST returns fresh objects. Compare values to avoid disrupting the native select.
     if (!previous || previous.title !== entry.title || previous.year !== entry.year) {
         row.title.textContent = entry.title;
         const label = entry.title + " (" + entry.year + ")";
@@ -365,8 +362,7 @@ function wireDashboard() {
         toggle(false);
         clearFilters();
         filters.sort = byId("sort").value = "added";
-        // The storage event can arrive before the response, while old filters
-        // are active. Reconcile once more so the added title is always visible.
+        // Storage events can arrive before filters reset. Render again to reveal the new title.
         await refreshWatchlist();
         const id = generateMediaId(input);
         if (rows.has(id)) board.select(id);

@@ -345,4 +345,4 @@ USER2 — developer confirmed V1.2 complete in chat, exact per-test logs not sup
 | STORE-13 | ADR-13 | Empty profile and exact 20 records before and after restart | Fresh install, offline edit and V1.12 upgrade |
 | MIGRATE-13 | ADR-13 | Wrong phrase, damaged vault, quota, conflict, interrupted conversion and 1,000 records | Convert a disposable 0.4.0 list at the same path and restart |
 
-[Production-worker tests](../tests/vault.test.cjs) · [Manual procedure](V1.13.md) · [Build](../release/evidence/build.json)
+[Production-worker tests](../tests/vault.test.cjs) · [Manual procedure](V1.13.md) · [Build](../release/evidence/store-0.4.2.json)
