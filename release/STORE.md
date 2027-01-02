@@ -1,6 +1,24 @@
-# Stubby · Chrome Web Store draft
+# Stubby · Chrome Web Store
 
-**V1.13 · 0.4.2 · 30 December 2026.** Local testing only. Follow the [current consent and migration instructions](../docs/V1.13.md) and [current package fingerprints](evidence/build.json). The V1.12 material below is historical. Do not use its store text or installed results to sign off this version.
+[Install on desktop Chrome](https://chromewebstore.google.com/detail/stubby/imobianbclhadaebldfhkleacfamlgkl) · [Privacy policy](https://abhisheksohal.github.io/Stubby/privacy.html) · [Support](https://github.com/AbhishekSohal/Stubby/issues)
+
+[GitHub release v0.4.2](https://github.com/AbhishekSohal/Stubby/releases/tag/v0.4.2) · 2 January 2027 · Source commit `c33a285`
+
+## Published listing checked 2 January 2027
+
+- **Stubby 0.4.2** · Entertainment · English · five screenshots · updated 31 December 2026.
+- Store ID `imobianbclhadaebldfhkleacfamlgkl`.
+- The watchlist is stored unencrypted in the local profile. No account, analytics or sync. Uninstalling removes local data.
+- Google Search is optional and off by default. When enabled, Stubby processes queries locally, including unrelated searches, on supported results. The page can read displayed entries. Users can turn this off in dashboard settings.
+- See [installation checks](START-HERE.md), [consent and migration](../docs/V1.13.md) and [release evidence](SIGNOFF.md).
+
+For a future release, compare the actual permissions, data handling, disclosures and public policy against that version before submission.
+
+---
+
+## Archive · V1.12 beta
+
+The following notes preserve earlier decisions. Use the 0.4.2 instructions above for the published version.
 
 **Decision on 29 December 2026 · Hold submission.** Review the exact build, policy, support contact and screenshots with the publisher. No live listing, legal clearance, account verification or reviewer approval is claimed.
 

@@ -1,6 +1,23 @@
-# Stubby · V1.12 beta review
+# Stubby 0.4.2 · Check the store installation
 
-**V1.13 · 0.4.2 · 30 December 2026.** Local testing only. Follow the [current consent and migration instructions](../docs/V1.13.md) and [current package fingerprints](evidence/build.json). The V1.12 material below is historical. Do not use its store text or installed results to sign off this version.
+[Chrome Web Store](https://chromewebstore.google.com/detail/stubby/imobianbclhadaebldfhkleacfamlgkl) · [Privacy](https://abhisheksohal.github.io/Stubby/privacy.html) · [Release record](SIGNOFF.md)
+
+Use desktop Chrome and public sample titles. Leave your usual profile and any unpacked copy intact.
+
+1. Choose **Profile → Add Chrome profile** and continue without an account. Open the store link in that profile. Choose **Add to Chrome**, review the permissions and confirm **Add extension**.
+2. Open `chrome://extensions` and verify one Stubby installation. Check version **0.4.2** and ID `imobianbclhadaebldfhkleacfamlgkl` in Details or its address. Record a different version separately.
+3. Choose **Use Stubby without Google**. The dashboard should be empty. Use **+** to add *The Bear* (2022, TV Show). Mark it **Watching**. Check the popup. Google results should show no Stubby controls.
+4. Fully exit Chrome when safe and reopen the same profile. Check that one entry remains **Watching** and Google integration stays off.
+5. To test the optional integration, read the disclosure and opt in using the dashboard gear. On www.google.com search **Interstellar movie**. On a matching English panel, save the film. Search **my watchlist** and check both titles. If the panel is missing, record that separately.
+6. Turn integration off. Check that Stubby controls disappear on Google, including after reload, and the dashboard retains both titles.
+
+Record the date, OS, Chrome version, installed version, ID, outcomes and any skipped steps in [the release record](SIGNOFF.md). A visible listing alone cannot verify installation. Use [GitHub Issues](https://github.com/AbhishekSohal/Stubby/issues) for reproducible problems with sample data.
+
+---
+
+## Archive · V1.12 beta
+
+The following notes preserve earlier decisions. Use the 0.4.2 instructions above for the published version.
 
 **Desktop Chrome · 0.3.0 · Local testing only · Public release on hold**
 
