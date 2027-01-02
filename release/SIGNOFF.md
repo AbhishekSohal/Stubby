@@ -1,6 +1,27 @@
-# Stubby · V1.12 release record
+# Stubby 0.4.2 · Release record
 
-**V1.13 · 0.4.2 · 30 December 2026.** Local testing only. Follow the [current consent and migration instructions](../docs/V1.13.md) and [current package fingerprints](evidence/build.json). The V1.12 material below is historical. Do not use its store text or installed results to sign off this version.
+**Published on the [Chrome Web Store](https://chromewebstore.google.com/detail/stubby/imobianbclhadaebldfhkleacfamlgkl).** The listing showed version 0.4.2 and an update date of 31 December 2026 when checked on 2 January 2027.
+
+| Evidence | Result as of 2 January 2027 |
+|---|---|
+| Source | [PR #7](https://github.com/AbhishekSohal/Stubby/pull/7) merged at [`c33a285`](https://github.com/AbhishekSohal/Stubby/commit/c33a285524e50855baa7f58187cddb27d7249244). GitHub showed successful CI. |
+| Build | [31 runtime fingerprints](evidence/build.json) matched the local 0.4.2 package. Its SHA-256 is `d4584cb086e9e422cc5826eee6a0215edb5f660e108eae1248b24b8e914abb76`. This identifies the local ZIP only. |
+| Automated checks | 226 cases, four smoke groups and 28 documented command combinations passed locally. |
+| V1.9 and final manual checks | Owner confirmed completion on 31 December. Individual timing and manual logs were not independently captured here. |
+| Public listing | [Listing details](STORE.md) checked separately from installation. |
+| Store install | Awaiting the [fresh-profile check](START-HERE.md). |
+| GitHub release | [Stubby v0.4.2 — First Public Release](https://github.com/AbhishekSohal/Stubby/releases/tag/v0.4.2) was published on 2 January 2027 at `c33a285`. GitHub marked it **Latest** at launch. |
+| External feedback | Awaiting first-hand reports. Use anonymized observations and reference public issue numbers when available. |
+
+## Follow-up log
+
+Append dated results here. For the store test include Chrome and OS versions, Stubby version and ID, first save, restart, Google opt-in and revocation. Keep skipped checks explicit. For feedback distinguish a reproduced bug from a suggestion.
+
+---
+
+## Archive · V1.12 beta
+
+The following notes preserve earlier decisions. Use the 0.4.2 instructions above for the published version.
 
 **Owner** — Abhishek Sohal  
 **Decision on 29 December 2026** — Candidate prepared. Hold public release. No exception has been approved.
@@ -85,6 +106,6 @@ If data is lost, titles are exposed unexpectedly, or a core save or retrieval pa
 
 **No tester results have been entered.** Empty rows indicate missing evidence. An upload, store review and a publicly available build are distinct outcomes.
 
-## V1.13 · Local verification record
+## Archive · V1.13 pre-submission checks
 
 0.4.2 retains the V1.12 record format and requires explicit Google opt-in. Tests of 0.4.0 do not cover this build. Review [the changed assumptions and upgrade procedure](../docs/V1.13.md). The [production-worker tests](../tests/vault.test.cjs) use simulated Chrome APIs. Release remains on hold for installed consent and migration checks, live searches, timings, external feedback, storage and privacy review, support and store assets. No publisher approval, tag or publication is implied.
